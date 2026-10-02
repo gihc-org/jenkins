@@ -1,0 +1,75 @@
+# jenkins/casc/jenkins.yaml
+#
+# KONFIGURATIONS-LAGET: selve Jenkins' indstillinger, indlæst ved opstart af
+# Configuration as Code-pluginnet (JCasC). Alt her ville man ellers klikke
+# sammen i web-UI'et – nu er det kode i git, som kan gennemgås og rulles tilbage.
+#
+# Bevidst afgrænsning: felter som chartets defaultConfig allerede ejer
+# (fx numExecutors, securityRealm og authorizationStrategy) sættes IKKE her.
+# Ellers får vi to steder, der bestemmer det samme, og det giver drift.
+
+jenkins:
+  # Lille hilsen, der beviser at teksten kommer fra git og ikke fra UI'et.
+  systemMessage: "Jenkins-laboratorium (k3s) – konfiguration hentet fra jenkins/casc/jenkins.yaml i git."
+
+  # Den Kubernetes-cloud, som gør at builds kan køre i kortlivede agent-pods.
+  # Det er denne blok, der dækker opslagets "Jenkins Kubernetes deployments".
+  clouds:
+    - kubernetes:
+        name: "k3s"
+        serverUrl: "https://kubernetes.default.svc.cluster.local"
+        namespace: "jenkins"
+        jenkinsUrl: "http://jenkins.jenkins.svc.cluster.local:8080"
+        jenkinsTunnel: "jenkins-agent.jenkins.svc.cluster.local:50000"
+        # Loft over hvor mange agent-pods, der må køre samtidig (RAM-vagt).
+        containerCapStr: "6"
+        connectTimeout: "60"
+        readTimeout: "60"
+        templates:
+          - name: "shell"
+            label: "linux"
+            nodeUsageMode: "NORMAL"
+            serviceAccount: "jenkins-agent"
+            # 0 = fjern agenten, så snart den er ledig (ephemeral).
+            idleMinutes: 0
+            activeDeadlineSeconds: 3600
+            containers:
+              - name: "jnlp"
+                image: "jenkins/inbound-agent:latest-jdk21"
+                workingDir: "/home/jenkins/agent"
+                alwaysPullImage: true
+                # `args` er bevidst udeladt: pluginnet bruger selv standard-args
+                # (^${computer.jnlpmac} ^${computer.name}), og vi undgår dermed
+                # at JCasC fortolker ${...} som miljøvariabler.
+                resourceRequestCpu: "200m"
+                resourceLimitCpu: "1"
+                resourceRequestMemory: "512Mi"
+                resourceLimitMemory: "1536Mi"
+
+# Credentials. Selve den hemmelige værdi kommer fra en miljøvariabel (Secret)
+# og står aldrig i denne fil – det er hele pointen med opslagets sikkerhedskrav.
+credentials:
+  system:
+    domainCredentials:
+      - credentials:
+          - usernamePassword:
+              scope: GLOBAL
+              id: "registry-creds"
+              description: "Login til det lokale container-registry (Fase 3)"
+              username: "lab"
+              password: "${REGISTRY_PASSWORD}"
+
+# Fase 2: delt Groovy-library. Aktiveres, når Gitea (Fase 4) eller et
+# GitHub-repo er på plads.
+#
+# unclassified:
+#   globalLibraries:
+#     libraries:
+#       - name: "lab"
+#         defaultVersion: "trunk"
+#         implicit: false
+#         retriever:
+#           modernSCM:
+#             scm:
+#               git:
+#                 remote: "http://gitea.gitea.svc.cluster.local:3000/lab/shared-library.git"

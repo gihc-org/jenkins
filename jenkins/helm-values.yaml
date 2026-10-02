@@ -1,0 +1,109 @@
+# jenkins/helm-values.yaml
+#
+# DEPLOYMENT-LAGET: hvordan Jenkins-controlleren kører som pod i k3s.
+# Filen læses af Helm-chartet `jenkins/jenkins` (https://charts.jenkins.io).
+#
+# Den besvarer spørgsmål som: hvilket image, hvor meget CPU/RAM, hvor ligger
+# data, hvilket hostnavn svarer UI'et på, hvilke plugins installeres – altså
+# Kubernetes-siden af Jenkins. Selve Jenkins' konfiguration ligger i
+# jenkins/casc/jenkins.yaml og indlæses via JCasC.
+#
+# Installer/opdater sådan (fra repo-roden):
+#
+#   helm upgrade --install jenkins jenkins/jenkins -n jenkins \
+#     -f jenkins/helm-values.yaml \
+#     --set-file 'controller.JCasC.configScripts.lab\.yaml=jenkins/casc/jenkins.yaml'
+#
+# `--set-file` lægger indholdet af JCasC-filen ind i den ConfigMap, chartet
+# selv opretter. Dermed bliver konfigurationen liggende i sin egen fil i git i
+# stedet for at være blandet ind i values.
+
+controller:
+  image:
+    registry: docker.io
+    repository: jenkins/jenkins
+    # lts-jdk21 følger nyeste LTS på Java 21. Pin et konkret build
+    # (fx "<version>-jdk21") når laboratoriet er stabilt, så det er reproducerbart.
+    tag: "lts-jdk21"
+    pullPolicy: IfNotPresent
+
+  # Ingen builds på controlleren – alle builds kører i kortlivede agent-pods.
+  # Agent-pods defineres i JCasC, ikke her.
+  numExecutors: 0
+
+  # Ressourcegrænser. Maskinen har ~7 GB RAM i alt, så controlleren holdes lille.
+  resources:
+    requests:
+      cpu: "250m"
+      memory: "1Gi"
+    limits:
+      cpu: "2"
+      memory: "2Gi"
+
+  # UI'et eksponeres gennem Traefik-ingressen, der følger med k3s.
+  serviceType: ClusterIP
+  ingress:
+    enabled: true
+    ingressClassName: traefik
+    hostName: jenkins.lab.local
+
+  # Ekstra plugins ud over chartets standardliste. Listen holdes lille i starten.
+  # Fase 2: skift til `installPlugins` med fastlåste versioner, når sættet er
+  # stabilt, så miljøet kan genopbygges bit-for-bit.
+  additionalPlugins:
+    - kubernetes
+    - configuration-as-code
+    - job-dsl
+    - workflow-aggregator
+    - git
+    - github
+    - github-branch-source
+    - credentials-binding
+    - timestamper
+    - ws-cleanup
+    # Fase 5: sonar   ·   Fase 6: vault
+
+  # JCasC: her bindes deployment-laget sammen med konfigurations-laget.
+  JCasC:
+    enabled: true
+    # Behold chartets standardkonfiguration (admin-bruger, location m.m.).
+    # Vores egen JCasC lægger sig oveni uden at gentage det, chartet allerede ejer.
+    defaultConfig: true
+
+  # Admin-bruger til det lokale laboratorium. Vi henter den fra en Secret i
+  # stedet for at skrive et password i git (se Fase 0-noten i PLAN.md og
+  # AGENTS.md's secrets-politik).
+  #
+  #   kubectl create secret generic jenkins-admin -n jenkins \
+  #     --from-literal=jenkins-admin-user=admin \
+  #     --from-literal=jenkins-admin-password="$(openssl rand -base64 18)"
+  admin:
+    existingSecret: jenkins-admin
+
+# Persistent hjem, så jobs, plugins og logs overlever en genstart af podden.
+# `local-path` er den storage-provisioner, k3s selv leverer.
+persistence:
+  enabled: true
+  storageClass: local-path
+  accessMode: ReadWriteOnce
+  size: 8Gi
+
+# Controlleren bruger sin egen service account.
+serviceAccount:
+  create: true
+  name: jenkins
+
+# Agent-pods får deres egen, mindre privilegerede service account, så et build
+# ikke kan mere end højst nødvendigt.
+serviceAccountAgent:
+  create: true
+  name: jenkins-agent
+
+rbac:
+  create: true
+  readSecrets: false
+
+# Vi bruger ikke chartets statiske agent-pod-mønster. Agenter oprettes dynamisk
+# af kubernetes-plugin, som konfigureres i JCasC.
+agent:
+  enabled: false
