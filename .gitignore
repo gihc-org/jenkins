@@ -1,0 +1,28 @@
+# Hemmeligheder og lokale miljøfiler – må aldrig committes
+*.env
+.env
+*secrets*.yaml
+*.kubeconfig
+kubeconfig
+!jenkins/helm-values.yaml
+
+# Byggeri, cache og logs
+*.log
+target/
+build/
+dist/
+.venv/
+__pycache__/
+*.class
+
+# Editor og OS
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Personligt kildemateriale – holdes lokalt og committes ikke, så repoet
+# kan deles. Vil du have dem med i historikken, så fjern linjerne her og
+# koer `git add Opslag 2026-09-22_ufst-2-jenkins.toml`.
+Opslag
+2026-09-22_ufst-2-jenkins.toml

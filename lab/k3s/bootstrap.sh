@@ -1,0 +1,118 @@
+#!/usr/bin/env bash
+#
+# Idempotent opsaetning af et enkelt-node k3s-laboratorium til Jenkins.
+#
+# Installerer (hvis de mangler):
+#   - k3s            (server, kubeconfig world-readable)
+#   - helm           (i ~/.local/bin, som allerede er paa PATH)
+# og opretter bagefter de namespaces, laboratoriet bruger.
+#
+# Kraever netadgang og sudo til k3s-installationen.
+#
+# Brug:
+#   ./lab/k3s/bootstrap.sh              # k3s + helm + namespaces
+#   ./lab/k3s/bootstrap.sh --with-hosts # ... og poster *.lab.local i /etc/hosts
+#
+set -euo pipefail
+
+LAB_DOMAIN="lab.local"
+NAMESPACES=(jenkins gitea registry vault monitoring)
+WITH_HOSTS=0
+
+log()  { printf '\033[1;34m==>\033[0m %s\n' "$*"; }
+warn() { printf '\033[1;33m[!]\033[0m %s\n' "$*" >&2; }
+die()  { printf '\033[1;31m[x]\033[0m %s\n' "$*" >&2; exit 1; }
+
+for arg in "$@"; do
+  case "$arg" in
+    --with-hosts) WITH_HOSTS=1 ;;
+    -h|--help)    sed -n '2,20p' "$0"; exit 0 ;;
+    *)            die "Ukendt argument: $arg" ;;
+  esac
+done
+
+need_cmd() { command -v "$1" >/dev/null 2>&1; }
+
+# --- 1. Ressource-check ---------------------------------------------------
+if need_cmd free; then
+  avail_mb="$(free -m | awk '/^Mem:/ {print $7}')"
+  if [ "${avail_mb:-0}" -lt 1500 ]; then
+    warn "Kun ${avail_mb} MB ledig RAM. Luk tunge programmer foer du fortsaetter."
+  fi
+fi
+
+# --- 2. k3s ---------------------------------------------------------------
+if need_cmd k3s || [ -x /usr/local/bin/k3s ]; then
+  log "k3s er allerede installeret – springer over."
+else
+  log "Installerer k3s (server, kubeconfig-mode 644)."
+  curl -sfL https://get.k3s.io | INSTALL_K3S_EXEC="server --write-kubeconfig-mode 644" sh -
+fi
+
+# --- 3. kubeconfig for den aktuelle bruger --------------------------------
+if [ -r /etc/rancher/k3s/k3s.yaml ]; then
+  mkdir -p "${HOME}/.kube"
+  if [ ! -f "${HOME}/.kube/config" ] || ! cmp -s /etc/rancher/k3s/k3s.yaml "${HOME}/.kube/config"; then
+    log "Opdaterer ~/.kube/config ud fra k3s."
+    cp /etc/rancher/k3s/k3s.yaml "${HOME}/.kube/config"
+    chmod 600 "${HOME}/.kube/config"
+  else
+    log "Kubeconfig er allerede i sync."
+  fi
+else
+  warn "Kan ikke laese /etc/rancher/k3s/k3s.yaml – koer evt. med sudo, eller kopier manuelt."
+fi
+
+# --- 4. helm --------------------------------------------------------------
+if need_cmd helm; then
+  log "helm er allerede installeret – springer over."
+else
+  log "Installerer helm i \${HOME}/.local/bin."
+  export HELM_INSTALL_DIR="${HOME}/.local/bin"
+  curl -fsSL https://raw.githubusercontent.com/helm/helm/main/scripts/get-helm-3 | bash
+fi
+
+# --- 5. Vent paa at noden er klar, og opret namespaces --------------------
+if need_cmd kubectl; then
+  log "Venter paa at noden bliver Ready."
+  for _ in $(seq 1 30); do
+    if kubectl get nodes 2>/dev/null | grep -q ' Ready '; then break; fi
+    sleep 2
+  done
+  kubectl get nodes || warn "kubectl kunne ikke naa klyngen endnu."
+
+  for ns in "${NAMESPACES[@]}"; do
+    kubectl create namespace "$ns" --dry-run=client -o yaml | kubectl apply -f - >/dev/null
+  done
+  log "Namespaces klar: ${NAMESPACES[*]}"
+else
+  warn "kubectl blev ikke fundet – springer namespace-oprettelse over."
+fi
+
+# --- 6. Valgfrit: /etc/hosts ---------------------------------------------
+if [ "$WITH_HOSTS" -eq 1 ]; then
+  if grep -q "jenkins.${LAB_DOMAIN}" /etc/hosts 2>/dev/null; then
+    log "/etc/hosts har allerede ${LAB_DOMAIN}-poster."
+  else
+    log "Tilfoejer *.${LAB_DOMAIN} til /etc/hosts (kræver sudo)."
+    sudo tee -a /etc/hosts >/dev/null <<EOF
+
+# Jenkins-laboratorium
+127.0.0.1 jenkins.${LAB_DOMAIN} gitea.${LAB_DOMAIN} vault.${LAB_DOMAIN} sonarqube.${LAB_DOMAIN}
+EOF
+  fi
+fi
+
+cat <<'EOF'
+
+Færdig. Næste skridt (Fase 1 i PLAN.md):
+  1. helm repo add jenkins https://charts.jenkins.io
+  2. Opret admin-secret:
+       kubectl create secret generic jenkins-admin -n jenkins \
+         --from-literal=jenkins-admin-user=admin \
+         --from-literal=jenkins-admin-password="$(openssl rand -base64 18)"
+  3. helm upgrade --install jenkins jenkins/jenkins -n jenkins \
+       -f jenkins/helm-values.yaml \
+       --set-file 'controller.JCasC.configScripts.lab\.yaml=jenkins/casc/jenkins.yaml'
+  4. kubectl get pods -n jenkins -w
+EOF
