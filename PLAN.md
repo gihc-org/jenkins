@@ -38,6 +38,35 @@ selvtest-svarene, noterer hvilket bevis du lagde hvor, og krydser opgaver af.
 
 ---
 
+## Rollback pr. fase
+
+En fase er ikke færdig, før den kan rulles tilbage. Det er den samme
+"You build it, you run it"-tanke: man skal kunne fortryde et deploy.
+Konventionen er:
+
+- Hver fase har et rollback-script i `lab/<komponent>/rollback.sh`, som fjerner
+  præcis det, fasens bootstrap eller install lagde op.
+- Scriptet er **destruktivt med bremser**: det skriver hvad der sker, kræver
+  bekræftelse, og har `--dry-run` til at se handlingerne uden at udføre dem.
+  `--yes` springer bekræftelsen over (til automatisering).
+- Delte hjælpefunktioner (`log`, `warn`, `confirm`, `run` …) ligger i
+  `lab/lib/common.sh`, så alle scripts opfører sig ens.
+- Rollback af en ren kode-fase (fx pipelines) er et `git revert` – ikke et script.
+
+| Fase | Rollback | Data der går tabt |
+| --- | --- | --- |
+| 0 | `lab/k3s/rollback.sh` | Hele k3s-klyngen (intet af værdi endnu) |
+| 1 | `lab/jenkins/rollback.sh` | Jenkins-hjem – kun med `--delete-data` |
+| 2 | `git revert` / slet Jenkinsfile | Ingen |
+| 3 | slet registry-indhold / namespace | Container-images |
+| 4 | `helm uninstall gitea -n gitea` | Git-repos |
+| 5 | `helm uninstall sonarqube nexus` | Analyse- og artefakthistorik |
+| 6 | `helm uninstall vault -n vault` | Secrets |
+| 7 | fjern monitoring-releases | Metrics-historik |
+| 8 | ingen (kun dokumentation) | – |
+
+---
+
 ## 0. Kort anbefaling
 
 1. **Kør Jenkins i k3s på denne maskine** – ikke i Docker Desktop. k3s er
@@ -444,6 +473,8 @@ En fase er færdig, når:
 - konfiguration og kode ligger i git under den rigtige mappe,
 - miljøet kan genopbygges fra git uden manuelle UI-indgreb,
 - der er mindst ét **bevis** (log, skærmbillede, kørende job eller test),
+- fasen har en rollback (script i `lab/<komponent>/rollback.sh` eller
+  `git revert` for rene kode-faser), og den er afprøvet med `--dry-run`,
 - game day'en (hvis fasen har en) er gennemført og har en runbook,
 - der er skrevet en kort note i `docs/logbog.md`.
 

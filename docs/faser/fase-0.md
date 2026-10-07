@@ -12,6 +12,7 @@ Et fungerende k3s-miljø og et git-repo, der kan rumme resten.
 - [x] `./lab/k3s/bootstrap.sh --with-hosts`
 - [x] Bekræftet med `kubectl get nodes`
 - [x] Første commits lagt (se `git log --oneline`)
+- [ ] Rollback afprøvet med `--dry-run` (se nedenfor)
 
 Fang det sidste, så fasen er dokumenteret færdig:
 
@@ -32,6 +33,23 @@ Skriv herunder hvad du lagde hvor:
 
 - Nodes klar (Ready): `<indsæt>`
 - Helm-version: `<indsæt>`
+
+## Rollback
+
+Fasen kan rulles tilbage med [lab/k3s/rollback.sh](../../lab/k3s/rollback.sh).
+Den fjerner namespaces, `*.lab.local`-linjerne i `/etc/hosts`, den
+k3s-genererede kubeconfig og til sidst selve k3s.
+
+```bash
+./lab/k3s/rollback.sh --dry-run     # se hvad der ville ske – kør altid denne først
+./lab/k3s/rollback.sh --keep-k3s    # behold klyngen, fjern kun lab-namespaces + hosts
+./lab/k3s/rollback.sh               # fuld rollback (spørger om bekræftelse)
+```
+
+Bevis for rollback: læg udskriften af `--dry-run` i
+`docs/bevis/fase-0/rollback-dryrun.txt`, og skriv herunder hvad der skete:
+
+- Dry-run gennemført: `<indsæt>`
 
 ## Selvtest
 

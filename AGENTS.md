@@ -62,6 +62,10 @@ Put new work in the directory that matches its kind, following the tree in
 `PLAN.md` section 4. In short:
 
 - `lab/` – cluster and infrastructure bootstrap (k3s, registries, Gitea, Vault).
+- `lab/lib/common.sh` – shared helpers (logging, `confirm`, `run`) that every
+  lab script sources, so bootstrap and rollback behave the same way.
+- `lab/<component>/rollback.sh` – every phase ships a rollback next to its
+  bootstrap. See `PLAN.md` "Rollback pr. fase" for the per-phase table.
 - `jenkins/helm-values.yaml` – Helm chart values, including resource limits.
 - `jenkins/casc/` – JCasC YAML. This is the contract for controller config.
 - `pipelines/` – `*.Jenkinsfile` per sample app.
@@ -88,7 +92,8 @@ Put new work in the directory that matches its kind, following the tree in
 - Bootstrap the cluster with `lab/k3s/bootstrap.sh`, then verify with
   `kubectl get nodes` and `kubectl get pods -A`.
 - Lint what can be linted before declaring work done:
-  `yamllint jenkins/`, `shellcheck lab/**/*.sh`, and
+  `yamllint jenkins/`, `shellcheck -x lab/**/*.sh` (`-x` is required so
+  shellcheck follows the sourced `lab/lib/common.sh`), and
   `mvn -f tests/pom.xml test` (JenkinsPipelineUnit) once those exist.
 
 ## Testing expectations
@@ -120,6 +125,9 @@ Put new work in the directory that matches its kind, following the tree in
 
 - Do **not** run destructive cluster operations (`k3s-uninstall.sh`,
   `kubectl delete namespace`, wiping PVs) without explicit approval. Ask first.
+- Rollback scripts under `lab/` are destructive by design. Always show the
+  owner a `--dry-run` first, state what data would be lost, and get approval
+  before anything runs without `--dry-run`.
 - Do not change host-wide settings or package state beyond what a phase
   requires.
 - Respect the memory budget: check `free -h` before scheduling heavy installs,
@@ -133,3 +141,5 @@ Put new work in the directory that matches its kind, following the tree in
 4. There is at least one artifact that proves it works (log, screenshot,
    passing job, or test).
 5. `docs/logbog.md` has a short entry.
+6. The phase has a rollback (a script under `lab/<component>/rollback.sh`, or a
+   documented `git revert` for code-only phases) and it has been dry-run.

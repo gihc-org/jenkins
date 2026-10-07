@@ -19,9 +19,10 @@ LAB_DOMAIN="lab.local"
 NAMESPACES=(jenkins gitea registry vault monitoring)
 WITH_HOSTS=0
 
-log()  { printf '\033[1;34m==>\033[0m %s\n' "$*"; }
-warn() { printf '\033[1;33m[!]\033[0m %s\n' "$*" >&2; }
-die()  { printf '\033[1;31m[x]\033[0m %s\n' "$*" >&2; exit 1; }
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# shellcheck source-path=SCRIPTDIR
+# shellcheck source=../lib/common.sh
+. "${SCRIPT_DIR}/../lib/common.sh"
 
 for arg in "$@"; do
   case "$arg" in
@@ -30,8 +31,6 @@ for arg in "$@"; do
     *)            die "Ukendt argument: $arg" ;;
   esac
 done
-
-need_cmd() { command -v "$1" >/dev/null 2>&1; }
 
 # --- 1. Ressource-check ---------------------------------------------------
 if need_cmd free; then

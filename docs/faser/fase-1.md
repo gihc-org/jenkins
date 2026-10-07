@@ -68,6 +68,25 @@ Skriv herunder hvad du lagde hvor:
 - JCasC-log uden fejl: `<indsæt>`
 - Genopbygning fra nul lykkedes: `<indsæt>`
 
+## Rollback
+
+Fasen kan rulles tilbage med [lab/jenkins/rollback.sh](../../lab/jenkins/rollback.sh).
+Den afinstallerer Helm-releasen og bevarer som udgangspunkt PVC'en, så en ny
+installation kan genoptage.
+
+```bash
+./lab/jenkins/rollback.sh --dry-run          # se hvad der ville ske
+./lab/jenkins/rollback.sh                    # fjern release, behold Jenkins-hjem
+./lab/jenkins/rollback.sh --delete-data      # fjern også PVC (sletter jobs og historik)
+./lab/jenkins/rollback.sh --delete-namespace # fjern hele namespacet
+```
+
+Bevis for rollback: gem `--dry-run`-udskriften i
+`docs/bevis/fase-1/rollback-dryrun.txt`, og noter her:
+
+- Dry-run gennemført: `<indsæt>`
+- Rigtig rollback gennemført (hvis du prøvede den): `<indsæt>`
+
 ## Selvtest
 
 Svar med egne ord. Slå først op bagefter.
