@@ -43,3 +43,14 @@ forløbet og bruge det til samtaler.
 - Bevis: 706 linjer, ingress-host `jenkins.lab.local`, PVC på `local-path`,
   JCasC-systembeskeden i ConfigMap'en.
 - Næste: opret admin-secret og kør `helm upgrade --install`.
+
+### 2026-10-07 – Planen lagt om: ét skridt ad gangen
+- Byggede: `PLAN.md` er nu et kort overblik (489 → 154 linjer), og de præcise
+  skridt ligger i fase-arkene. `docs/faser/fase-1.md` er skrevet om til otte
+  trin med Gør / Forventet / Hvorfor / Skriv. `docs/arkitektur.md` forklarer
+  hvad en node er, og hvorfor k3s' control plane ikke er pods.
+- Drillede: planen var blevet for lang at læse forfra, og de senere faser tog
+  pladsen fra den fase, vi faktisk er i. Nu læses ét dokument ad gangen, og
+  fase-arkene for 2–9 oprettes først, når vi når dem.
+- Bevis: `PLAN.md`, `docs/faser/fase-1.md`, `docs/arkitektur.md`.
+- Næste: trin 2 i fase-1-arket – opret `jenkins-admin`-secret'en.

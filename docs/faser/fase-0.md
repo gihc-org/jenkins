@@ -1,4 +1,7 @@
-# Fase 0 – Miljø, git og grundlag
+# Fase 0 – Miljø, git og grundlag ✅ færdig
+
+Tilbage til [PLAN.md](../../PLAN.md). Denne fase er afsluttet og står som
+historik; næste skridt står i [fase-1.md](fase-1.md).
 
 Tilbage til [PLAN.md](../../PLAN.md). Svar på selvtest skrives direkte herunder.
 

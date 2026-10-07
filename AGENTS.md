@@ -17,16 +17,20 @@ Context lives in two source files – read them before making design choices:
 - `2026-09-22_ufst-2-jenkins.toml` – the owner's CV and the source of truth for
   prior experience.
 
-`PLAN.md` is the roadmap (Danish). Every task should map to a phase in it. If a
-task does not map to a phase, say so before proceeding. `PLAN.md` defines the
-four parts every phase has: Mål, Opgaver, **Bevis** (the run/output that proves
-the phase works) and **Selvtest** (recall questions the owner answers in their
-own words). Configuration files are input, not evidence.
+`PLAN.md` is the roadmap (Danish). It is deliberately **short**: a map, the
+phase table, the requirement mapping, rollback and definition of done. Every
+task must map to a phase; if one does not, say so before proceeding.
 
-Current state: Phase 0 is done (k3s running, git history started) and Phase 1
-config exists in `jenkins/` but has **not** been validated against a live chart
-(no helm/network in the sandbox). `pipelines/`, `shared-library/`, `apps/` and
-`tests/` have not been built yet.
+The actual hand-holding lives in `docs/faser/fase-N.md`: a numbered list of
+small steps, each with **Gør / Forventet / Hvorfor / Skriv**. Work one step at a
+time and keep those four parts distinct — the owner has asked explicitly for
+this pacing and for continuous documentation of what was done and why.
+Configuration files are input, not evidence; **Bevis** is the run/output.
+
+Current state: Phase 0 is done. Phase 1 is in progress — `helm template`
+validates clean (fixing a plugin conflict), the admin secret and the install are
+the next steps. `pipelines/`, `shared-library/`, `apps/` and `tests/` are not
+built yet.
 
 ## Environment facts
 
@@ -50,8 +54,8 @@ heavier alternatives without asking.
 k3s single node running: Jenkins controller (Helm chart, configured entirely by
 JCasC from git), ephemeral Jenkins agent pods via the Kubernetes plugin, a
 private image registry, Gitea for local Git webhooks, Vault for secrets, and a
-quality gate (SonarQube or a lighter lint fallback). See `PLAN.md` section 3
-for the diagram.
+quality gate (SonarQube or a lighter lint fallback). See the phase table in
+`PLAN.md` and the diagram in `docs/arkitektur.md`.
 
 Design rule: **the environment must be reproducible from git**. Anything set
 in the Jenkins UI by hand is treated as drift and should be moved into JCasC.
@@ -59,7 +63,7 @@ in the Jenkins UI by hand is treated as drift and should be moved into JCasC.
 ## Layout conventions
 
 Put new work in the directory that matches its kind, following the tree in
-`PLAN.md` section 4. In short:
+`docs/arkitektur.md`. In short:
 
 - `lab/` – cluster and infrastructure bootstrap (k3s, registries, Gitea, Vault).
 - `lab/lib/common.sh` – shared helpers (logging, `confirm`, `run`) that every
