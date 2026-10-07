@@ -10,6 +10,10 @@
 # Data der forsvinder ved fuld rollback: hele k3s-klyngen og alt i den
 # (namespaces, volumes, Jenkins-hjem, repos, secrets).
 #
+# Bemærk: --keep-k3s bevarer klyngen, men sletter STADIG lab-namespaces og
+# dermed også alt installeret i dem (Jenkins, Helm-releases, Gitea, Vault …).
+# Vil du kun fjerne Jenkins, så brug lab/jenkins/rollback.sh i stedet.
+#
 # Brug:
 #   ./lab/k3s/rollback.sh --dry-run          # se hvad der ville ske
 #   ./lab/k3s/rollback.sh --keep-k3s         # fjern kun lab-namespaces og hosts
@@ -85,7 +89,10 @@ if [ "$WITH_HOSTS" -eq 1 ] && grep -q "$LAB_DOMAIN" /etc/hosts 2>/dev/null; then
 fi
 
 # --- 3. kubeconfig --------------------------------------------------------
-if [ -f "${HOME}/.kube/config" ]; then
+# Kun når k3s selv fjernes: beholdes klyngen, har vi stadig brug for kubeconfig.
+if [ "$KEEP_K3S" -eq 1 ]; then
+  ok "Beholder ~/.kube/config (k3s kører videre med --keep-k3s)."
+elif [ -f "${HOME}/.kube/config" ]; then
   if [ -r /etc/rancher/k3s/k3s.yaml ] && cmp -s /etc/rancher/k3s/k3s.yaml "${HOME}/.kube/config"; then
     log "Flytter den k3s-genererede ~/.kube/config til config.bak-fase0."
     run mv "${HOME}/.kube/config" "${HOME}/.kube/config.bak-fase0"

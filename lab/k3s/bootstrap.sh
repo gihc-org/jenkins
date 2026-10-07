@@ -74,11 +74,15 @@ fi
 # --- 5. Vent paa at noden er klar, og opret namespaces --------------------
 if need_cmd kubectl; then
   log "Venter paa at noden bliver Ready."
+  node_ready=0
   for _ in $(seq 1 30); do
-    if kubectl get nodes 2>/dev/null | grep -q ' Ready '; then break; fi
+    if kubectl get nodes 2>/dev/null | grep -q ' Ready '; then node_ready=1; break; fi
     sleep 2
   done
-  kubectl get nodes || warn "kubectl kunne ikke naa klyngen endnu."
+  if [ "$node_ready" -ne 1 ]; then
+    die "k3s-API'et svarede ikke inden for 60 sekunder. Kører k3s? Tjek: sudo systemctl status k3s"
+  fi
+  kubectl get nodes
 
   for ns in "${NAMESPACES[@]}"; do
     kubectl create namespace "$ns" --dry-run=client -o yaml | kubectl apply -f - >/dev/null
@@ -100,6 +104,9 @@ if [ "$WITH_HOSTS" -eq 1 ]; then
 127.0.0.1 jenkins.${LAB_DOMAIN} gitea.${LAB_DOMAIN} vault.${LAB_DOMAIN} sonarqube.${LAB_DOMAIN}
 EOF
   fi
+elif ! grep -q "${LAB_DOMAIN}" /etc/hosts 2>/dev/null; then
+  warn "/etc/hosts mangler *.${LAB_DOMAIN}-poster – ingress-navnene vil ikke virke."
+  warn "Kør scriptet igen med --with-hosts for at tilføje dem."
 fi
 
 cat <<'EOF'
