@@ -111,8 +111,12 @@ fi
 
 cat <<'EOF'
 
-Færdig. Næste skridt (Fase 1 i PLAN.md):
-  1. helm repo add jenkins https://charts.jenkins.io
+Færdig. Klyngen og de fem namespaces er klar – de er tomme, indtil Fase 1
+installerer Jenkins. "No resources found" i jenkins-namespacet er derfor
+forventet lige nu; dette script installerer ikke Jenkins.
+
+Næste skridt (Fase 1 i PLAN.md):
+  1. helm repo add jenkins https://charts.jenkins.io --force-update
   2. Opret admin-secret:
        kubectl create secret generic jenkins-admin -n jenkins \
          --from-literal=jenkins-admin-user=admin \
@@ -120,5 +124,7 @@ Færdig. Næste skridt (Fase 1 i PLAN.md):
   3. helm upgrade --install jenkins jenkins/jenkins -n jenkins \
        -f jenkins/helm-values.yaml \
        --set-file 'controller.JCasC.configScripts.lab\.yaml=jenkins/casc/jenkins.yaml'
-  4. kubectl get pods -n jenkins -w
+  4. kubectl get pods -n jenkins        # engangssvar
+
+Tip: kør trin 4 uden -w. Med -w venter kubectl for evigt på ændringer.
 EOF
