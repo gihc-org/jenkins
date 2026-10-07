@@ -46,18 +46,23 @@ jenkins:
                 resourceRequestMemory: "512Mi"
                 resourceLimitMemory: "1536Mi"
 
-# Credentials. Selve den hemmelige værdi kommer fra en miljøvariabel (Secret)
-# og står aldrig i denne fil – det er hele pointen med opslagets sikkerhedskrav.
-credentials:
-  system:
-    domainCredentials:
-      - credentials:
-          - usernamePassword:
-              scope: GLOBAL
-              id: "registry-creds"
-              description: "Login til det lokale container-registry (Fase 3)"
-              username: "lab"
-              password: "${REGISTRY_PASSWORD}"
+# Credentials: aktiveres i Fase 3 sammen med det lokale registry.
+#
+# Blokken er kommenteret ud nu, fordi JCasC fejler ved opstart, hvis
+# ${REGISTRY_PASSWORD} ikke findes som miljøvariabel. Selve den hemmelige værdi
+# skal komme fra en Secret og står aldrig i denne fil – det er hele pointen med
+# opslagets sikkerhedskrav.
+#
+# credentials:
+#   system:
+#     domainCredentials:
+#       - credentials:
+#           - usernamePassword:
+#               scope: GLOBAL
+#               id: "registry-creds"
+#               description: "Login til det lokale container-registry (Fase 3)"
+#               username: "lab"
+#               password: "${REGISTRY_PASSWORD}"
 
 # Fase 2: delt Groovy-library. Aktiveres, når Gitea (Fase 4) eller et
 # GitHub-repo er på plads.

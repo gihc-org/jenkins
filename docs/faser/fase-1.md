@@ -31,9 +31,9 @@ helm upgrade --install jenkins jenkins/jenkins -n jenkins \
 kubectl get pods -n jenkins -w
 ```
 
-> Husk: credentials-blokken i `jenkins/casc/jenkins.yaml` refererer
-> `${REGISTRY_PASSWORD}`. Kommentér den ud (eller sæt variablen), indtil Fase 3,
-> ellers fejler JCasC-importen ved opstart.
+> Credentials-blokken i `jenkins/casc/jenkins.yaml` er allerede kommenteret ud.
+> Den refererer `${REGISTRY_PASSWORD}`, og JCasC fejler ved opstart, hvis
+> variablen ikke findes. Aktiver den i Fase 3, når det lokale registry kommer op.
 
 ## Opgaver
 
