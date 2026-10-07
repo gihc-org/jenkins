@@ -37,7 +37,7 @@ kubectl get pods -n jenkins -w
 
 ## Opgaver
 
-- [ ] Verificér uden klynge: `helm template` (se bevis-kommandoen herunder)
+- [x] Verificér uden klynge: `helm template` (se bevis-kommandoen herunder)
 - [ ] Installér og se controller-podden blive `Running`
 - [ ] Se i loggen, at JCasC blev indlæst uden fejl
 - [ ] Se systembeskeden fra git i UI'et (`jenkins.lab.local`)
@@ -63,7 +63,8 @@ kubectl logs -n jenkins -l app.kubernetes.io/component=jenkins-controller --tail
 
 Skriv herunder hvad du lagde hvor:
 
-- Renderede manifester (beviser at Helm accepterer values): `<indsæt>`
+- Renderede manifester (beviser at Helm accepterer values):
+  `docs/bevis/fase-1/rendered.yaml` – 706 linjer, ingen fejl
 - Pod-status: `<indsæt>`
 - JCasC-log uden fejl: `<indsæt>`
 - Genopbygning fra nul lykkedes: `<indsæt>`

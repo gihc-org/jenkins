@@ -31,3 +31,15 @@ forløbet og bruge det til samtaler.
   gendannede posterne. Alle tre ting er nu rettet eller advaret om.
 - Bevis: `docs/bevis/` (kommer), `git log`.
 - Næste: installer Jenkins igen og fang beviset i `docs/bevis/fase-1/`.
+
+### 2026-10-07 – Fase 1: chartet valideret med helm template
+- Byggede: `helm template` mod det rigtige Jenkins-chart; manifesterne ligger i
+  `docs/bevis/fase-1/rendered.yaml`.
+- Drillede: chartet afbrød først med `[PLUGIN CONFLICT]`, fordi
+  `additionalPlugins` gentog de fire plugins, chartet selv pinner (kubernetes,
+  workflow-aggregator, git, configuration-as-code). Dem er fjernet – nu renderer
+  det rent. Læren: `helm repo add` installerer intet, og konfiguration skal
+  valideres med en kørsel, ikke læses.
+- Bevis: 706 linjer, ingress-host `jenkins.lab.local`, PVC på `local-path`,
+  JCasC-systembeskeden i ConfigMap'en.
+- Næste: opret admin-secret og kør `helm upgrade --install`.

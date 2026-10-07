@@ -47,15 +47,15 @@ controller:
     ingressClassName: traefik
     hostName: jenkins.lab.local
 
-  # Ekstra plugins ud over chartets standardliste. Listen holdes lille i starten.
-  # Fase 2: skift til `installPlugins` med fastlåste versioner, når sættet er
-  # stabilt, så miljøet kan genopbygges bit-for-bit.
+  # Plugins UD OVER chartets standardliste. Chartet pinner selv disse fire i
+  # `installPlugins`: kubernetes, workflow-aggregator, git og
+  # configuration-as-code. De må ikke gentages her – så afbryder chartet med
+  # "[PLUGIN CONFLICT]", hvilket `helm template` fanger med det samme.
+  #
+  # Fase 2: skift til `installPlugins` med en fastlåst, komplet liste, når
+  # sættet er stabilt, så miljøet kan genopbygges bit-for-bit.
   additionalPlugins:
-    - kubernetes
-    - configuration-as-code
     - job-dsl
-    - workflow-aggregator
-    - git
     - github
     - github-branch-source
     - credentials-binding
