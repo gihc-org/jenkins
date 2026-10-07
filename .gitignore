@@ -26,3 +26,7 @@ __pycache__/
 # koer `git add Opslag 2026-09-22_ufst-2-jenkins.toml`.
 Opslag
 2026-09-22_ufst-2-jenkins.toml
+
+# Bevis-filer (docs/bevis/) er output og maa gerne committes, ogsaa naar de
+# ender paa .log. Negationen skal staa efter reglerne ovenfor.
+!docs/bevis/**

@@ -18,11 +18,15 @@ Context lives in two source files – read them before making design choices:
   prior experience.
 
 `PLAN.md` is the roadmap (Danish). Every task should map to a phase in it. If a
-task does not map to a phase, say so before proceeding.
+task does not map to a phase, say so before proceeding. `PLAN.md` defines the
+four parts every phase has: Mål, Opgaver, **Bevis** (the run/output that proves
+the phase works) and **Selvtest** (recall questions the owner answers in their
+own words). Configuration files are input, not evidence.
 
-The repo currently contains only documentation and the two source files. The
-lab itself (`lab/`, `jenkins/`, `pipelines/`, `shared-library/`, `apps/`,
-`tests/`) has **not** been built yet.
+Current state: Phase 0 is done (k3s running, git history started) and Phase 1
+config exists in `jenkins/` but has **not** been validated against a live chart
+(no helm/network in the sandbox). `pipelines/`, `shared-library/`, `apps/` and
+`tests/` have not been built yet.
 
 ## Environment facts
 
@@ -64,7 +68,11 @@ Put new work in the directory that matches its kind, following the tree in
 - `shared-library/` – Groovy shared library (`vars/` and `src/`).
 - `apps/` – small sample applications used as build targets.
 - `tests/` – JenkinsPipelineUnit tests for the shared library.
-- `docs/` – architecture notes, `runbooks/`, and `logbog.md`.
+- `docs/` – `arkitektur.md`, `runbooks/`, `logbog.md`.
+- `docs/faser/fase-N.md` – the per-phase worksheet: task checklist, evidence
+  pointers and the owner's own self-test answers. This is where answers go.
+- `docs/bevis/fase-N/` – captured evidence (logs, rendered manifests,
+  screenshots). Plain output; safe to commit, see `.gitignore`.
 
 ## Conventions
 
@@ -105,7 +113,8 @@ Put new work in the directory that matches its kind, following the tree in
 - Small, focused commits with messages that state the phase, e.g.
   `fase 1: JCasC-basis for Jenkins-controller`.
 - One issue per phase milestone when working with a tracker.
-- The repo has no git history yet; `git init` is part of Phase 0.
+- Phase 0 is committed. Keep using phase-prefixed messages, e.g. a phase-1
+  follow-up would be `fase 1: verificér JCasC mod live chart`.
 
 ## Safety
 

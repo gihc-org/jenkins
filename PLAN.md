@@ -10,6 +10,34 @@
 
 ---
 
+## Sådan bruger du planen
+
+Hver fase har fire faste dele. De betyder noget bestemt:
+
+- **Mål** – hvad der skal virke, når fasen er slut.
+- **Opgaver** – de konkrete handlinger, der fører derhen.
+- **Bevis** – den *kørsel eller det output*, der viser, at fasen virkelig
+  virker. Det er kernen i det hele: **konfiguration er ikke bevis i sig selv.**
+  `helm-values.yaml` og `jenkins.yaml` er *input*-filer; beviset er den kørsel,
+  hvor Jenkins faktisk starter ud fra dem. I Fase 0 er scriptet derfor heller
+  ikke beviset – beviset er outputtet fra `kubectl get nodes` efter du kørte det.
+  Beviset lægges som filer under `docs/bevis/fase-N/` (log-udskrifter, renderede
+  manifester, skærmbilleder) og beskrives i fasens ark.
+- **Selvtest** – et par spørgsmål, du skal kunne svare på *med egne ord*, uden
+  først at slå op. Det er ikke en eksamen eller en gate; det er aktiv
+  genkaldelse, og det er præcis den slags spørgsmål, der kommer i en samtale.
+  Svarer du forkert, er det bare et signal om, hvad du skal læse om.
+
+Du "kører" ikke YAML-filerne direkte. Helm oversætter `helm-values.yaml` til
+Kubernetes-ressourcer, og JCasC-pluginnet læser `jenkins.yaml`, når Jenkins
+starter. Det er selve kørslen, du fanger som bevis.
+
+Hvert fase-ark ligger i `docs/faser/fase-N.md`. Det er der, du skriver
+selvtest-svarene, noterer hvilket bevis du lagde hvor, og krydser opgaver af.
+`docs/logbog.md` er kun til korte, daterede noter undervejs.
+
+---
+
 ## 0. Kort anbefaling
 
 1. **Kør Jenkins i k3s på denne maskine** – ikke i Docker Desktop. k3s er
