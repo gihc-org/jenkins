@@ -54,3 +54,13 @@ forløbet og bruge det til samtaler.
   fase-arkene for 2–9 oprettes først, når vi når dem.
 - Bevis: `PLAN.md`, `docs/faser/fase-1.md`, `docs/arkitektur.md`.
 - Næste: trin 2 i fase-1-arket – opret `jenkins-admin`-secret'en.
+
+### 2026-10-08 – TODO.md som indgang for en ny session
+- Byggede: `TODO.md` med næste skridt, kendte fælder og en start-prompt, så en
+  ny session kan komme i gang uden at læse hele historikken. Status bliver i
+  `PLAN.md`, så den ikke findes to steder.
+- Drillede: de ting, der har kostet tid undervejs — `-w` der blokerer,
+  `--keep-k3s` der sletter namespaces, og credentials-blokken — stod kun i
+  samtalen. Nu står de i filen.
+- Bevis: `TODO.md`, `README.md`, `AGENTS.md`.
+- Næste: trin 2 i fase-1-arket – opret `jenkins-admin`-secret'en.

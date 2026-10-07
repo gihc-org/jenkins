@@ -81,6 +81,9 @@ Put new work in the directory that matches its kind, following the tree in
   pointers and the owner's own self-test answers. This is where answers go.
 - `docs/bevis/fase-N/` – captured evidence (logs, rendered manifests,
   screenshots). Plain output; safe to commit, see `.gitignore`.
+- `TODO.md` – the entry point for a new session: next step, known traps and a
+  ready-to-paste start prompt. It deliberately does **not** repeat status; that
+  lives in `PLAN.md`.
 
 ## Conventions
 

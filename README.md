@@ -12,7 +12,9 @@ CV'et i [`2026-09-22_ufst-2-jenkins.toml`](2026-09-22_ufst-2-jenkins.toml).
 
 | Fil | Indhold |
 | --- | --- |
-| [`PLAN.md`](PLAN.md) | Den faseinddelte plan, mappet til kravene i opslaget. **Start her.** |
+| [`TODO.md`](TODO.md) | Indgang for en ny session: næste skridt, fælder og en start-prompt. **Start her.** |
+| [`PLAN.md`](PLAN.md) | Overblik: mål, status, fase-tabel og kravmapping fra opslaget. |
+| [`docs/faser/`](docs/faser) | Arbejdsarkene med de præcise skridt, ét pr. fase. |
 | [`AGENTS.md`](AGENTS.md) | Instruktioner til coding agents, der arbejder i dette repo. |
 | [`Opslag`](Opslag) | Jobopslaget (kilde). |
 | [`2026-09-22_ufst-2-jenkins.toml`](2026-09-22_ufst-2-jenkins.toml) | CV (kilde). |
