@@ -6,8 +6,15 @@ er indgangen, så en ny session kan komme i gang på et minut.
 
 ## Næste skridt
 
+**Først:** kør trin 1 igen med `--version 5.9.68` (og den image-tag, vi vælger),
+så `docs/bevis/fase-1/rendered.yaml` matcher det, trin 3 installerer.
 **Fase 1, trin 2:** opret `jenkins-admin`-secret'en.
 **Derefter trin 3:** kør `helm upgrade --install`.
+
+Besluttet 2026-10-11: `controller.image.tag` er pinnet til `2.580.1-jdk21`
+(nyeste LTS = chartets `appVersion`) og agent-imaget tilsvarende. Tilbage som
+flydende akse: plugin-versionerne. Se "Idempotens" i
+[`docs/faser/fase-1.md`](docs/faser/fase-1.md).
 
 Begge står med kommandoer og forventet output i
 [`docs/faser/fase-1.md`](docs/faser/fase-1.md).
@@ -29,6 +36,15 @@ Begge står med kommandoer og forventet output i
   timer; baggrunden står i noten i `~/projects/maskine/`.
 - **Konfiguration er input, kørslen er beviset.** Nye beviser lægges i
   `docs/bevis/fase-N/`.
+- `docs/bevis/fase-1/rendered.yaml` er ikke byte-stabil: `helm test`-poddens navn
+  får fire tilfældige tegn ved hver render, så en ny `helm template` giver
+  altid én ændret linje i `git diff`. Filtrér den linje væk (kommandoen står i
+  `docs/faser/fase-1.md`), før du konkluderer at noget reelt er ændret.
+- Maskinen har kun en **JRE** (`openjdk-21-jre`), ikke en JDK — der er ingen
+  `javac`, og `mvn` er heller ikke installeret. Fase 2's `mvn -f tests/pom.xml
+  test` kræver `sudo apt install openjdk-21-jdk-headless maven` først. Java i
+  klyngen kommer fra image-taggene og er upåvirket af maskinens Java; se
+  "Java: tre runtimes, tre steder" i `docs/arkitektur.md`.
 
 ## Start-prompt til næste session
 

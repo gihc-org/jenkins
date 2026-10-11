@@ -127,3 +127,49 @@ kubectl get pods -A -o wide           # NODE-kolonnen viser, hvor hver pod køre
 ps -ef | grep '[k]3s server'          # control plane som host-proces
 ss -ltnp | grep 6443                  # apiserver-lytteren
 ```
+
+## Java: tre runtimes, tre steder
+
+Java optræder tre steder i laboratoriet, og de har intet med hinanden at gøre.
+Det er værd at holde fast, fordi navnet "jdk21" går igen i alle tre, men
+betyder noget forskelligt.
+
+| Runtime | Hvor den ligger | Hvem bestemmer versionen | Hvad den bruges til |
+| --- | --- | --- | --- |
+| Maskinens Java (apt) | `/usr/lib/jvm/java-21-openjdk-amd64` | dig, med `apt install` | kun værktøjer, *du* kører lokalt: `mvn test` på `tests/`, Groovy-scripts |
+| Controllerens Java | bagt ind i `jenkins/jenkins`-imaget | `controller.image.tag` i `jenkins/helm-values.yaml` | at køre Jenkins selv (WAR-filen) |
+| Agent-poddenes Java | bagt ind i `jenkins/inbound-agent`-imaget | imagetaggen i `jenkins/casc/jenkins.yaml` | at køre dine builds — altså den JDK, `apps/`-eksempelappen kompileres med i Fase 3 |
+
+De to sidste kører inde i containere og er derfor upåvirket af, hvad der er
+installeret på maskinen. Containeren har sin egen Java med, fordi imaget er
+bygget med den: `jenkins/jenkins` har den under `/opt/java/openjdk`, og
+agent-imaget har Java med i selve imaget, hvor tag-suffikset (`-jdk21`) vælger
+hvilken. Et build skal kunne *kompilere*, så agenten skal have en JDK-variant —
+en ren JRE ville kun kunne afvikle.
+
+Det giver to praktiske konsekvenser:
+
+- **At skifte Java på maskinen ændrer ikke, hvad Jenkins kører på.** Og omvendt:
+  at pinne controlleren til Java 21 stiller ingen krav til maskinens Java. Det er
+  derfor, "jdk21" i anbefalingen om en fast image-tag er et *container*-valg —
+  ikke et krav fra denne maskine. Det er stadig et godt valg, fordi det matcher
+  agent-imaget og den Java-version, du selv kan teste med lokalt.
+- **Maskinens Java er kun relevant for det, du kører udenfor klyngen.** Den er
+  i øjeblikket kun en JRE (`openjdk-21-jre`), altså nok til at *afvikle* Java,
+  men den kan ikke *kompilere* noget — der er ingen `javac`. Fase 2's
+  `mvn -f tests/pom.xml test` kræver derfor først:
+
+  ```bash
+  sudo apt install openjdk-21-jdk-headless maven   # kræver net og root
+  ```
+
+  k3s, containerd, `kubectl` og `helm` er alle binære filer og bruger ingen Java.
+
+### Sådan tjekker du det selv
+
+```bash
+java -version                        # maskinens runtime (JRE)
+command -v javac                     # tom = ingen compiler på maskinen
+dpkg -l 'openjdk*' | awk '/^ii/{print $2}'   # hvilke pakker der er installeret
+kubectl exec -n jenkins jenkins-0 -c jenkins -- java -version   # containerens Java
+```

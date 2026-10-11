@@ -64,3 +64,54 @@ forløbet og bruge det til samtaler.
   samtalen. Nu står de i filen.
 - Bevis: `TODO.md`, `README.md`, `AGENTS.md`.
 - Næste: trin 2 i fase-1-arket – opret `jenkins-admin`-secret'en.
+
+### 2026-10-11 – Fase 1: mekanikken bag trinnene skrevet ned
+- Byggede: sektionen "Sådan læser du trinnene" i `docs/faser/fase-1.md`:
+  hvad der sker under hvert af de otte trin (render kontra install,
+  opstartsrækkefølgen i StatefulSet'en, ingress kontra port-forward,
+  JCasC-reload) plus en guide til at læse `docs/bevis/fase-1/rendered.yaml`, så
+  bevisfilen ikke er et uigennemskueligt artefakt.
+- Drillede: `rendered.yaml` er ikke byte-stabil — `helm test`-poddens navn får
+  fire tilfældige tegn ved hver render, så en ny kørsel altid giver én linje i
+  `git diff`. Fælden er nu noteret i `TODO.md` og løsningen står i fasearket.
+- Bevis: `docs/faser/fase-1.md`, `docs/faser/fase-1.pdf`.
+- Næste: trin 2 i fase-1-arket – opret `jenkins-admin`-secret'en.
+
+### 2026-10-11 – Fase 1: chart-versionen pinnet
+- Byggede: `--version 5.9.68` i alle helm-kommandoerne (trin 1, 3 og 7 samt
+  diff-snuppet), og afsnittet "Idempotens" i `docs/faser/fase-1.md` med de fire
+  akser: chart-version, controller-image, agent-image og plugins.
+- Drillede: `jenkins/jenkins` uden `--version` binder til nyeste version i det
+  lokale repo-indeks, så samme kommando giver forskelligt resultat over tid.
+  Chartet pinner selv sine fire plugins og sit image (`appVersion` + `tagLabel`
+  = 2.580.1-jdk25 for 5.9.68) — vores `lts-jdk21` erstatter den determinisme
+  med en flydende tag, og `additionalPlugins` er nøgne navne.
+- Bevis: `docs/bevis/fase-1/rendered.yaml` (skal køres igen efter tag-valget),
+  `jenkins/helm-values.yaml`, Chart.yaml i chart 5.9.68.
+- Næste: beslut image-tag, kør trin 1 igen, derefter trin 2.
+
+### 2026-10-11 – Arkitektur: hvilken Java kører hvor
+- Byggede: afsnittet "Java: tre runtimes, tre steder" i `docs/arkitektur.md`.
+  De tre er maskinens apt-Java, controllerens Java (bagt ind i imaget, styret af
+  `controller.image.tag`) og agent-poddenes Java (styret af imagetaggen i JCasC).
+- Drillede: maskinen har kun en **JRE** — `javac` findes ikke, og maven er ikke
+  installeret. Fase 2's `mvn -f tests/pom.xml test` kræver derfor først
+  `sudo apt install openjdk-21-jdk-headless maven`. Fælden er noteret i
+  `TODO.md`, så den ikke først dukker op midt i Fase 2.
+- Bevis: `docs/arkitektur.md`, `dpkg -l 'openjdk*'`, `java -version`.
+- Næste: beslut image-tag, kør trin 1 igen, derefter trin 2.
+
+### 2026-10-11 – Fase 1: image-tags pinnet til LTS på Java 21
+- Byggede: `controller.image.tag: "2.580.1-jdk21"` og
+  `jenkins/inbound-agent:3385.vf1123fb_515da_-1-jdk21` i JCasC. Dermed er
+  chart-version, controller-image og agent-image bundet; kun plugin-versionerne
+  er tilbage som flydende akse.
+- Drillede: `lts-jdk21` så fast ud, men er en flydende tag — og `lts`-navnet
+  siger ikke hvilken version, man får. Opslaget på Docker Hub viste at
+  **2.580.1 er Jenkins' nyeste LTS og samtidig chartets `appVersion`**, så
+  pin'en rammer præcis den kombination chart 5.9.68 er bygget mod, på Java 21.
+  Læren: `helm template` og Docker Hub kan svare på "hvilken version får jeg?"
+  — et tag-navn kan ikke.
+- Bevis: `docs/bevis/fase-1/rendered.yaml` (kørt igen med `--version 5.9.68`),
+  LTS-changeloggen på jenkins.io, tag-listen fra Docker Hub.
+- Næste: trin 2 i fase-1-arket – opret `jenkins-admin`-secret'en.
