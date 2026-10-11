@@ -35,7 +35,11 @@ jenkins:
             activeDeadlineSeconds: 3600
             containers:
               - name: "jnlp"
-                image: "jenkins/inbound-agent:latest-jdk21"
+                # PINNET (2026-10-11): samme agent-linje som chart 5.9.68 pinner
+                # (3385.vf1123fb_515da_-1), i jdk21-varianten. `latest-jdk21`
+                # ville følge nyeste agent uden at sige hvilken, og agentens
+                # Java skal kunne køre de builds, vi senere sender til den.
+                image: "jenkins/inbound-agent:3385.vf1123fb_515da_-1-jdk21"
                 workingDir: "/home/jenkins/agent"
                 alwaysPullImage: true
                 # `args` er bevidst udeladt: pluginnet bruger selv standard-args

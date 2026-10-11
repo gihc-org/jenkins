@@ -125,7 +125,11 @@ data:
                 activeDeadlineSeconds: 3600
                 containers:
                   - name: "jnlp"
-                    image: "jenkins/inbound-agent:latest-jdk21"
+                    # PINNET (2026-10-11): samme agent-linje som chart 5.9.68 pinner
+                    # (3385.vf1123fb_515da_-1), i jdk21-varianten. `latest-jdk21`
+                    # ville følge nyeste agent uden at sige hvilken, og agentens
+                    # Java skal kunne køre de builds, vi senere sender til den.
+                    image: "jenkins/inbound-agent:3385.vf1123fb_515da_-1-jdk21"
                     workingDir: "/home/jenkins/agent"
                     alwaysPullImage: true
                     # `args` er bevidst udeladt: pluginnet bruger selv standard-args
@@ -453,7 +457,7 @@ spec:
               mountPath: /tmp
 
         - name: "init"
-          image: "docker.io/jenkins/jenkins:lts-jdk21"
+          image: "docker.io/jenkins/jenkins:2.580.1-jdk21"
           imagePullPolicy: "IfNotPresent"
           securityContext:
             allowPrivilegeEscalation: false
@@ -481,7 +485,7 @@ spec:
               name: tmp-volume
       containers:
         - name: jenkins
-          image: "docker.io/jenkins/jenkins:lts-jdk21"
+          image: "docker.io/jenkins/jenkins:2.580.1-jdk21"
           imagePullPolicy: "IfNotPresent"
           securityContext:
             allowPrivilegeEscalation: false
@@ -668,7 +672,7 @@ data:
 apiVersion: v1
 kind: Pod
 metadata:
-  name: "jenkins-ui-test-mu86j"
+  name: "jenkins-ui-test-attfg"
   namespace: jenkins
   annotations:
     "helm.sh/hook": test-success
@@ -689,7 +693,7 @@ spec:
         name: tools
   containers:
     - name: jenkins-ui-test
-      image: "docker.io/jenkins/jenkins:lts-jdk21"
+      image: "docker.io/jenkins/jenkins:2.580.1-jdk21"
       command: ["/tools/bats/bin/bats", "-t", "/tests/run.sh"]
       volumeMounts:
       - mountPath: /tests

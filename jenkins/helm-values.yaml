@@ -10,21 +10,32 @@
 #
 # Installer/opdater sådan (fra repo-roden):
 #
-#   helm upgrade --install jenkins jenkins/jenkins -n jenkins \
+#   helm upgrade --install jenkins jenkins/jenkins --version 5.9.68 -n jenkins \
 #     -f jenkins/helm-values.yaml \
 #     --set-file 'controller.JCasC.configScripts.lab\.yaml=jenkins/casc/jenkins.yaml'
 #
 # `--set-file` lægger indholdet af JCasC-filen ind i den ConfigMap, chartet
 # selv opretter. Dermed bliver konfigurationen liggende i sin egen fil i git i
 # stedet for at være blandet ind i values.
+#
+# `--version 5.9.68` binder chart-versionen. Uden den betyder `jenkins/jenkins`
+# "nyeste version i det lokale repo-indeks", og så giver samme kommando
+# forskelligt resultat over tid og på tværs af maskiner. Chart-versionen binder
+# samtidig skabelonerne, de fire plugin-versioner chartet selv pinner, og det
+# `appVersion` (2.580.1) som controller-imaget udledes af.
 
 controller:
   image:
     registry: docker.io
     repository: jenkins/jenkins
-    # lts-jdk21 følger nyeste LTS på Java 21. Pin et konkret build
-    # (fx "<version>-jdk21") når laboratoriet er stabilt, så det er reproducerbart.
-    tag: "lts-jdk21"
+    # PINNET (2026-10-11): 2.580.1 er den nyeste LTS på Jenkins' stable-linje
+    # og samtidig chartets appVersion, så vi kører præcis den kerne, chart 5.9.68
+    # er bygget mod. `-jdk21` er containerens Java — den samme major-version som
+    # agent-imaget. Chartets eget default er `appVersion` + `tagLabel`, altså
+    # 2.580.1-jdk25; vi vælger jdk21 og skriver versionen eksplicit i stedet for
+    # den flydende `lts-jdk21`, der følger "nyeste LTS" uden at sige hvilken.
+    # Versionsløft er sin egen opgave: se "Idempotens" i docs/faser/fase-1.md.
+    tag: "2.580.1-jdk21"
     pullPolicy: IfNotPresent
 
   # Ingen builds på controlleren – alle builds kører i kortlivede agent-pods.
