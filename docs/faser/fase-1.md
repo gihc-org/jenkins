@@ -434,6 +434,13 @@ Står der `docker.io/jenkins/jenkins:2.580.1-jdk21`, kører podden det,
 konfigurationen foreskriver. Står der `lts-jdk21`, er podden fra før pin'en, og
 den skal rulles med `kubectl rollout restart statefulset/jenkins -n jenkins`.
 
+**Udfald:** podden kører `docker.io/jenkins/jenkins:2.580.1-jdk21` og
+`docker.io/kiwigrid/k8s-sidecar:2.11.2` — de samme to images, som
+`rendered.yaml` foreskriver. `AGE 47h` er derfor ikke en forsinket rollout:
+revision 1 og 2 havde identisk pod-template, fordi begge kørsler brugte de
+pinnede values, og så havde StatefulSet'en intet at rulle ud. Det er
+idempotensen fra afsnittet ovenfor bekræftet i virkeligheden.
+
 ## Trin 5 – Log ind i UI'et ⬜
 
 **Gør:** hent passwordet (kommandoen fra trin 2), og åbn

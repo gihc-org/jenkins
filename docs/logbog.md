@@ -149,5 +149,8 @@ forløbet og bruge det til samtaler.
   `kubectl`-output, men er korrekt, når en upgrade kører med uændrede values: så
   rører StatefulSet'en ikke podden. Noten i trin 4 viser hvordan man skiller de
   to ad, og hvordan man tjekker hvilket image der faktisk kører.
+- Tjekket: podden kører `docker.io/jenkins/jenkins:2.580.1-jdk21` og sidecar'en
+  `docker.io/kiwigrid/k8s-sidecar:2.11.2` — samme images som `rendered.yaml`
+  foreskriver. Altså ingen forsinket rollout, men to ens revisioner.
 - Bevis: `docs/bevis/fase-1/pods.txt`, `docs/faser/fase-1.md` trin 4.
 - Næste: trin 5 – log ind i UI'et og bekræft systembeskeden fra git i trin 6.

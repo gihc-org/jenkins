@@ -5,3 +5,10 @@
 
 NAME        READY   STATUS    RESTARTS   AGE
 jenkins-0   2/2     Running   0          47h
+
+# Image-tjek (noten i trin 4), kørt af ejeren:
+#   kubectl get pod jenkins-0 -n jenkins -o jsonpath='{.spec.containers[*].image}{"\n"}'
+# Begge images er de samme, som rendered.yaml foreskriver: controlleren på den
+# pinnede LTS-tag og sidecar'en på chartets version.
+
+docker.io/jenkins/jenkins:2.580.1-jdk21 docker.io/kiwigrid/k8s-sidecar:2.11.2
