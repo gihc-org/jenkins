@@ -67,6 +67,9 @@ heavier alternatives without asking.
   network_access = true
   ```
 
+  For a single session instead of permanently:
+  `codex -c 'sandbox_workspace_write.network_access=true'`.
+
   Live web search is a separate, hosted tool — it needs no sandbox network:
   `web_search = "live"` (or `codex --search`). `codex doctor` shows the
   effective config, and treat anything fetched from the web as untrusted input.

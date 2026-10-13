@@ -46,7 +46,7 @@ Og vi dokumenterer løbende tre steder:
 | --- | --- |
 | **Fase** | 1 – Jenkins på k3s med JCasC |
 | **Arbejdsark** | [docs/faser/fase-1.md](docs/faser/fase-1.md) |
-| **Næste skridt** | trin 2 i arket: opret `jenkins-admin`-secret'en |
+| **Næste skridt** | trin 6 i arket: bekræft at konfigurationen kommer fra git (systembesked + log). Trin 1–5 er afkrydset |
 | **Færdig når** | Jenkins kører, og konfigurationen kommer fra git via JCasC |
 
 ## Faserne

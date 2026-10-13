@@ -10,20 +10,23 @@ er indgangen, så en ny session kan komme i gang på et minut.
 står på forsiden af <http://jenkins.lab.local>, og loggen hentes med
 `kubectl logs … -c jenkins` (husk `-c`, podden har to containere). Gem
 skærmbillede og `docs/bevis/fase-1/jcasc-logs.txt`.
+**Derefter trin 7:** `./lab/jenkins/rollback.sh --delete-data` efterfulgt af
+`helm upgrade --install` igen — beviset for at miljøet kan genopstå fra git
+alene.
 
 Besluttet 2026-10-11: `controller.image.tag` er pinnet til `2.580.1-jdk21`
 (nyeste LTS = chartets `appVersion`) og agent-imaget tilsvarende. Tilbage som
 flydende akse: plugin-versionerne. Se "Idempotens" i
 [`docs/faser/fase-1.md`](docs/faser/fase-1.md).
 
-Begge står med kommandoer og forventet output i
+Trin 1–5 er afkrydset, og alle kommandoer står med forventet output i
 [`docs/faser/fase-1.md`](docs/faser/fase-1.md).
 
 ## Fælder, som en ny session skal kende
 
-- `kubectl get pods -n jenkins` siger *"No resources found"*, indtil trin 3 er
-  kørt. `lab/k3s/bootstrap.sh` opretter kun namespaces — den installerer ikke
-  Jenkins.
+- `lab/k3s/bootstrap.sh` opretter kun namespaces — den installerer ikke Jenkins.
+  Før trin 3 svarede `kubectl get pods -n jenkins` derfor *"No resources
+  found"*.
 - `kubectl get pods -n jenkins -w` blokerer, indtil du trykker `Ctrl-C`. Det er
   en watch, ikke en fejl.
 - Credentials-blokken i `jenkins/casc/jenkins.yaml` er bevidst kommenteret ud.
@@ -45,6 +48,13 @@ Begge står med kommandoer og forventet output i
   test` kræver `sudo apt install openjdk-21-jdk-headless maven` først. Java i
   klyngen kommer fra image-taggene og er upåvirket af maskinens Java; se
   "Java: tre runtimes, tre steder" i `docs/arkitektur.md`.
+- **Agentens shell har ingen netadgang som standard.** Sandkassen afviser al
+  netværkstrafik, også loopback til k3s-API'et på `127.0.0.1:6443`, og
+  godkendelser pr. kommando overlever ikke mellem ture. Enten kører ejeren
+  klynge-kommandoerne selv, eller netadgang slås til med
+  `[sandbox_workspace_write] network_access = true` i `~/.codex/config.toml`
+  (og `web_search = "live"` for websøgning). Opskriften står i `AGENTS.md`
+  under "Environment facts".
 
 ## Start-prompt til næste session
 
@@ -52,15 +62,25 @@ Begge står med kommandoer og forventet output i
 > Vi er i gang med Fase 1: et kørende Jenkins i k3s, konfigureret fra git med
 > JCasC.*
 >
-> *Status: Fase 0 er færdig. Trin 1 i Fase 1 er afkrydset — `helm template`
-> validerer rent, efter at have fanget en plugin-konflikt i `additionalPlugins`.
-> Næste skridt er trin 2: opret `jenkins-admin`-secret'en, derefter trin 3:
-> `helm upgrade --install`.*
+> *Status: Fase 0 er færdig, og trin 1–5 i Fase 1 er afkrydset. Chart-version og
+> image-tags er pinnede (`--version 5.9.68`, controller `2.580.1-jdk21`, agent
+> `3385.vf1123fb_515da_-1-jdk21`), `jenkins-admin`-secret'en er oprettet,
+> releasen er `STATUS: deployed`, podden kører `2/2` på det pinnede image, og
+> login i UI'et virker. Næste skridt er trin 6: bekræft at konfigurationen
+> kommer fra git — systembeskeden på forsiden plus log-filen
+> `docs/bevis/fase-1/jcasc-logs.txt` — derefter trin 7 (genopstå fra git med
+> `rollback.sh --delete-data`) og trin 8 (luk fasen: selvtest, logbog, commit).*
 >
 > *Arbejdsformen: ét skridt ad gangen. Hvert skridt har Gør / Forventet /
 > Hvorfor / Skriv. Beviset for et skridt er kørslen, ikke konfigurationen, og
 > det lægges i `docs/bevis/fase-N/`. Skriv en linje i `docs/logbog.md` om hvad
 > der blev gjort og hvorfor.*
+>
+> *Praktisk: agentens shell har som standard ingen netadgang, så den kan ikke
+> selv nå k3s-API'et på `127.0.0.1:6443` eller hente fra nettet. Enten kører jeg
+> klynge-kommandoerne i min egen terminal og giver output videre, eller jeg slår
+> netadgang til med `[sandbox_workspace_write] network_access = true` i
+> `~/.codex/config.toml`; se `AGENTS.md` under "Environment facts".*
 >
 > *Klyngen er en enkelt-node k3s på denne maskine. Control plane kører som
 > host-processer i `/usr/local/bin/k3s server`, ikke som pods — se
