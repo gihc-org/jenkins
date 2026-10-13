@@ -1,0 +1,29 @@
+# Output af trin 3, kørt af ejeren 2026-10-13:
+#   helm upgrade --install jenkins jenkins/jenkins --version 5.9.68 -n jenkins \
+#     -f jenkins/helm-values.yaml \
+#     --set-file 'controller.JCasC.configScripts.lab\.yaml=jenkins/casc/jenkins.yaml'
+# REVISION er 2, fordi der lå en release i forvejen (se `helm history jenkins -n jenkins`).
+
+Release "jenkins" has been upgraded. Happy Helming!
+NAME: jenkins
+LAST DEPLOYED: Tue Oct 13 20:44:54 2026
+NAMESPACE: jenkins
+STATUS: deployed
+REVISION: 2
+NOTES:
+1. Get your 'admin' user password by running:
+  kubectl exec --namespace jenkins -it svc/jenkins -c jenkins -- /bin/cat /run/secrets/additional/chart-admin-password && echo
+2. Visit http://jenkins.lab.local
+
+3. Login with the password from step 1 and the username: admin
+4. Configure security realm and authorization strategy
+5. Use Jenkins Configuration as Code by specifying configScripts in your values.yaml file, see documentation: http://jenkins.lab.local/configuration-as-code and examples: https://github.com/jenkinsci/configuration-as-code-plugin/tree/master/demos
+
+For more information on running Jenkins on Kubernetes, visit:
+https://cloud.google.com/solutions/jenkins-on-container-engine
+
+For more information about Jenkins Configuration as Code, visit:
+https://jenkins.io/projects/jcasc/
+
+
+NOTE: Consider using a custom image with pre-installed plugins

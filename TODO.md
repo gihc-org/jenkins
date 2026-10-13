@@ -6,10 +6,11 @@ er indgangen, så en ny session kan komme i gang på et minut.
 
 ## Næste skridt
 
-**Fase 1, trin 3:** kør `helm upgrade --install` med `--version 5.9.68`. Trin 1
-er kørt igen med de pinnede tags, og `jenkins-admin`-secret'en blev oprettet
-2026-10-13.
-**Derefter trin 4:** følg podden med `kubectl get pods -n jenkins -w`.
+**Fase 1, trin 4:** følg podden med `kubectl get pods -n jenkins -w` (afbryd med
+`Ctrl-C`, når den er `2/2 Running`), og gem
+`kubectl get pods -n jenkins > docs/bevis/fase-1/pods.txt`.
+**Derefter trin 5:** log ind på <http://jenkins.lab.local> med `admin` og
+passwordet fra trin 2.
 
 Besluttet 2026-10-11: `controller.image.tag` er pinnet til `2.580.1-jdk21`
 (nyeste LTS = chartets `appVersion`) og agent-imaget tilsvarende. Tilbage som

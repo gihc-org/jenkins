@@ -1,6 +1,6 @@
 # Fase 1 – Jenkins på k3s med JCasC
 
-← [PLAN.md](../../PLAN.md) · **Status: i gang** · Næste: trin 3
+← [PLAN.md](../../PLAN.md) · **Status: i gang** · Næste: trin 4
 
 **Målet med fasen:** Jenkins kører i klyngen, og hele dets konfiguration kommer
 fra git via JCasC. Når fasen er slut, kan vi slette deploymentet og bygge det op
@@ -201,6 +201,47 @@ Filen må gerne committes: admin-credentials kommer fra en Secret, som kun
 *refereres* ved navn (`existingSecret`), så der ligger ingen hemmeligheder i
 renderet.
 
+### Sådan læser du Helm-chartets NOTES
+
+Efter `helm upgrade --install` printer chartet en fast NOTES-blok. Den er
+skrevet til *alle*, der installerer chartet — også dem, der ikke bruger JCasC —
+så flere af punkterne beskriver arbejde, vi allerede har gjort i git.
+
+| Punkt | Hvad det betyder her |
+| --- | --- |
+| 1. Hent passwordet | Læser den samme værdi som trin 2's `jsonpath`-kommando, bare inde fra podden (`/run/secrets/additional/chart-admin-password`) |
+| 2. Besøg URL'en | `http://jenkins.lab.local` — ingressen fra `helm-values.yaml` plus posten i `/etc/hosts` |
+| 3. Login | Brugernavnet `admin` kommer fra nøglen `jenkins-admin-user` i din Secret |
+| 4. Security realm og authorization strategy | Chartets generiske råd. Begge dele er allerede sat via JCasC — se nedenfor |
+| 5. JCasC via `configScripts` i din `values.yaml` | Præcis det trin 3 gør. "values.yaml" er chartets values-fil, altså `jenkins/helm-values.yaml` |
+
+Punkt 4 svarer på to forskellige spørgsmål. `securityRealm` er
+*autentificering*: hvem er du, og hvordan beviser du det (Jenkins' egen
+brugerdatabase, LDAP, OIDC/SSO …). `authorizationStrategy` er *autorisering*:
+hvad må en identitet, når den først er lukket ind (matrix, projektroller, eller
+"alle indloggede må alt"). Uden JCasC ville man svare på begge i
+opsætningsguiden ved første login.
+
+Hos os er svaret allerede givet, og det er derfor guiden ikke dukker op:
+chartets `defaultConfig: true` leverer en JCasC-fil med `securityRealm: local`
+(brugeren fra din Secret, `allowsSignup: false`) og
+`authorizationStrategy: loggedInUsersCanDoAnything`, og chartets
+`apply_config.sh` slår opsætningsguiden fra. Se det i
+`docs/bevis/fase-1/rendered.yaml`. Det er også derfor
+`jenkins/casc/jenkins.yaml` bevidst *ikke* sætter de to felter — to steder der
+bestemmer det samme giver drift. `loggedInUsersCanDoAnything` betyder "enhver,
+der kan logge ind, må alt", hvilket er fint i et lukket laboratorium og det
+første, man strammer i produktion.
+
+Punkt 5 er trin 3, beskrevet generisk. `controller.JCasC.configScripts` er en map
+fra filnavn til YAML-indhold; chartet lægger hver post i en ConfigMap, mønter
+den på `/var/jenkins_home/casc_configs`, og JCasC læser den ved opstart. Man kan
+skrive indholdet direkte i `values.yaml` — det er det, chartet hentyder til —
+men vi sender det med `--set-file` fra `jenkins/casc/jenkins.yaml`, så
+konfigurationen har sin egen fil i git i stedet for at ligge begravet i values.
+Nøglenavnet i ConfigMap'en får et ekstra `.yaml` (`lab.yaml.yaml`), fordi chartet
+selv tilføjer suffikset.
+
 ### Idempotens: hvorfor `--version` og en fast tag
 
 `jenkins/jenkins` er en **reference**, ikke en version. Uden `--version` binder
@@ -292,6 +333,15 @@ kubectl get secret jenkins-admin -n jenkins \
   -o jsonpath='{.data.jenkins-admin-password}' | base64 -d; echo
 ```
 
+Chartets egen NOTES foreslår en anden vej til samme værdi — den læser filen inde
+i podden, som er den Secret, du netop projicerede ind. Værdien er den samme;
+fordelen ved den første er, at den også virker, når Jenkins ikke kører:
+
+```bash
+kubectl exec -n jenkins svc/jenkins -c jenkins -- \
+  /bin/cat /run/secrets/additional/chart-admin-password; echo
+```
+
 Vil du have et bevis for *at* secret'en findes, uden at trække værdien ud i
 terminalen, viser denne kun nøglenavnene:
 
@@ -314,7 +364,7 @@ genskaber Secret'en efter en wipe, uden at chartet eller `existingSecret` ændre
 sig. Mønstret i fuld længde står i `docs/arkitektur.md` under
 "Secrets: nu og i produktion".
 
-## Trin 3 – Installér Jenkins ⬜
+## Trin 3 – Installér Jenkins ✅ (2026-10-13)
 
 **Gør**
 
@@ -324,7 +374,10 @@ helm upgrade --install jenkins jenkins/jenkins --version 5.9.68 -n jenkins \
   --set-file 'controller.JCasC.configScripts.lab\.yaml=jenkins/casc/jenkins.yaml'
 ```
 
-**Forventet:** `STATUS: deployed` og `REVISION: 1`.
+**Forventet:** `STATUS: deployed`. `REVISION` er 1 første gang — og højere, hvis
+der lå en release i forvejen, for `upgrade --install` opdaterer hellere end at
+fejle. Fik du `REVISION: 2`, er det altså ikke en fejl, men et tidligere forsøg:
+`helm history jenkins -n jenkins` viser begge revisioner med chart-version.
 
 **Hvorfor:** `upgrade --install` betyder "opret hvis den ikke findes, opdater
 hvis den gør" — samme kommando kan køres igen og igen. Det er derfor,
@@ -335,6 +388,10 @@ konfigurationen kan leve i git.
 ```bash
 helm status jenkins -n jenkins > docs/bevis/fase-1/helm-install.txt
 ```
+
+Kørt 2026-10-13 med `REVISION: 2`; outputtet ligger i
+`docs/bevis/fase-1/helm-install.txt`. `helm status jenkins -n jenkins` kan
+supplere filen med den kanoniske status-visning.
 
 ## Trin 4 – Se podden blive klar ⬜
 
@@ -462,6 +519,10 @@ Svar herunder, med egne ord, uden at slå op først.
 - JCasC-plugin: <https://plugins.jenkins.io/configuration-as-code/>
 - JCasC-dokumentation og demoer:
   <https://github.com/jenkinsci/configuration-as-code-plugin>
+- JCasC-eksempler — den mappe chartets NOTES peger på:
+  <https://github.com/jenkinsci/configuration-as-code-plugin/tree/master/demos>
+- Jenkins-sikkerhed, hvor security realm og authorization strategy er forklaret:
+  <https://www.jenkins.io/doc/book/security/>
 - **På din egen kørende Jenkins:**
   `https://jenkins.lab.local/configuration-as-code/reference` viser *alle*
   felter, netop din version understøtter. Det er den autoritative opslagsbog, når

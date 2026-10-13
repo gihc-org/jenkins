@@ -127,3 +127,16 @@ forløbet og bruge det til samtaler.
 - Bevis: kørslen i terminalen (`secret/jenkins-admin created`), trin 2 i
   `docs/faser/fase-1.md`, "Secrets: nu og i produktion" i `docs/arkitektur.md`.
 - Næste: trin 3 i fase-1-arket – `helm upgrade --install`.
+
+### 2026-10-13 – Fase 1 trin 3: Jenkins installeret
+- Byggede: `helm upgrade --install jenkins jenkins/jenkins --version 5.9.68` med
+  `helm-values.yaml` og JCasC-filen via `--set-file`. `STATUS: deployed`.
+- Drillede: svaret sagde `REVISION: 2` — der lå en release fra et tidligere
+  forsøg, så kommandoen opdaterede i stedet for at oprette. Det er præcis den
+  idempotens, `upgrade --install` er valgt for, og `helm history jenkins -n
+  jenkins` viser begge revisioner. Chartets NOTES-blok er generisk og beskriver
+  ting, vi allerede har gjort eller sat i git; den er nu gennemgået punkt for
+  punkt i fasearket, inklusive hvad security realm og authorization strategy er,
+  og hvorfor opsætningsguiden ikke dukker op.
+- Bevis: `docs/bevis/fase-1/helm-install.txt`, `docs/faser/fase-1.md` trin 3.
+- Næste: trin 4 – se podden blive `2/2 Running` og gem `pods.txt`.
