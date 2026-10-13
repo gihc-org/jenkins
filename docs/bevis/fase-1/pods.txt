@@ -1,0 +1,7 @@
+# Output af trin 4, kørt af ejeren:
+#   kubectl get pods -n jenkins -w
+# 2/2 fordi den anden container er config-reload-sidecar'en; 0 restarts er målet.
+# AGE siger hvornår *podden* blev oprettet — sammenlign med `helm history`.
+
+NAME        READY   STATUS    RESTARTS   AGE
+jenkins-0   2/2     Running   0          47h

@@ -6,10 +6,11 @@ er indgangen, så en ny session kan komme i gang på et minut.
 
 ## Næste skridt
 
-**Fase 1, trin 4:** følg podden med `kubectl get pods -n jenkins -w` (afbryd med
-`Ctrl-C`, når den er `2/2 Running`), og gem
-`kubectl get pods -n jenkins > docs/bevis/fase-1/pods.txt`.
-**Derefter trin 5:** log ind på <http://jenkins.lab.local> med `admin` og
+**Først:** bekræft at podden kører det pinnede image —
+`kubectl get pod jenkins-0 -n jenkins -o jsonpath='{.spec.containers[*].image}'`.
+Den er `2/2 Running`, men `AGE 47h` skal holdes op mod `helm history jenkins -n
+jenkins`; se noten i trin 4.
+**Fase 1, trin 5:** log ind på <http://jenkins.lab.local> med `admin` og
 passwordet fra trin 2.
 
 Besluttet 2026-10-11: `controller.image.tag` er pinnet til `2.580.1-jdk21`

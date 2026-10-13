@@ -140,3 +140,14 @@ forløbet og bruge det til samtaler.
   og hvorfor opsætningsguiden ikke dukker op.
 - Bevis: `docs/bevis/fase-1/helm-install.txt`, `docs/faser/fase-1.md` trin 3.
 - Næste: trin 4 – se podden blive `2/2 Running` og gem `pods.txt`.
+
+### 2026-10-13 – Fase 1 trin 4: podden er oppe
+- Byggede: intet nyt — `kubectl get pods -n jenkins -w` viser `jenkins-0` som
+  `2/2 Running`, 0 restarts, med outputtet gemt i `docs/bevis/fase-1/pods.txt`.
+- Drillede: `AGE` viste 47h, altså hvornår *podden* blev oprettet — ikke hvornår
+  releasen blev opdateret. Det er den slags forskel, der ser forkert ud i et
+  `kubectl`-output, men er korrekt, når en upgrade kører med uændrede values: så
+  rører StatefulSet'en ikke podden. Noten i trin 4 viser hvordan man skiller de
+  to ad, og hvordan man tjekker hvilket image der faktisk kører.
+- Bevis: `docs/bevis/fase-1/pods.txt`, `docs/faser/fase-1.md` trin 4.
+- Næste: trin 5 – log ind i UI'et og bekræft systembeskeden fra git i trin 6.

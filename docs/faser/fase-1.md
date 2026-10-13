@@ -1,6 +1,6 @@
 # Fase 1 – Jenkins på k3s med JCasC
 
-← [PLAN.md](../../PLAN.md) · **Status: i gang** · Næste: trin 4
+← [PLAN.md](../../PLAN.md) · **Status: i gang** · Næste: trin 5
 
 **Målet med fasen:** Jenkins kører i klyngen, og hele dets konfiguration kommer
 fra git via JCasC. Når fasen er slut, kan vi slette deploymentet og bygge det op
@@ -393,7 +393,7 @@ Kørt 2026-10-13 med `REVISION: 2`; outputtet ligger i
 `docs/bevis/fase-1/helm-install.txt`. `helm status jenkins -n jenkins` kan
 supplere filen med den kanoniske status-visning.
 
-## Trin 4 – Se podden blive klar ⬜
+## Trin 4 – Se podden blive klar ✅
 
 **Gør**
 
@@ -416,6 +416,23 @@ genstart — men det betyder også, at den starter langsommere end en simpel pod
 ```bash
 kubectl get pods -n jenkins > docs/bevis/fase-1/pods.txt
 ```
+
+**Læs `AGE`-kolonnen.** Den siger, hvornår *podden* blev oprettet — ikke hvornår
+releasen blev opdateret. `helm upgrade` uden `--wait` vender tilbage, før
+rollout'en er færdig, så de to tal kan være vidt forskellige. Er `AGE` ældre end
+den seneste revision i `helm history jenkins -n jenkins`, er der ikke rullet
+noget ud. Det er *korrekt*, når values er uændrede — en upgrade uden ændringer
+rører ikke podden, fordi pod-template og `checksum/config` er de samme — og et
+advarselstegn, når de ikke er. Tjek hvad der faktisk kører:
+
+```bash
+kubectl get pod jenkins-0 -n jenkins \
+  -o jsonpath='{.spec.containers[*].image}{"\n"}'
+```
+
+Står der `docker.io/jenkins/jenkins:2.580.1-jdk21`, kører podden det,
+konfigurationen foreskriver. Står der `lts-jdk21`, er podden fra før pin'en, og
+den skal rulles med `kubectl rollout restart statefulset/jenkins -n jenkins`.
 
 ## Trin 5 – Log ind i UI'et ⬜
 
