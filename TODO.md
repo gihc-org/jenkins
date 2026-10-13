@@ -6,10 +6,10 @@ er indgangen, så en ny session kan komme i gang på et minut.
 
 ## Næste skridt
 
-**Først:** kør trin 1 igen med `--version 5.9.68` (og den image-tag, vi vælger),
-så `docs/bevis/fase-1/rendered.yaml` matcher det, trin 3 installerer.
-**Fase 1, trin 2:** opret `jenkins-admin`-secret'en.
-**Derefter trin 3:** kør `helm upgrade --install`.
+**Fase 1, trin 3:** kør `helm upgrade --install` med `--version 5.9.68`. Trin 1
+er kørt igen med de pinnede tags, og `jenkins-admin`-secret'en blev oprettet
+2026-10-13.
+**Derefter trin 4:** følg podden med `kubectl get pods -n jenkins -w`.
 
 Besluttet 2026-10-11: `controller.image.tag` er pinnet til `2.580.1-jdk21`
 (nyeste LTS = chartets `appVersion`) og agent-imaget tilsvarende. Tilbage som

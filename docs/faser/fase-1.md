@@ -1,6 +1,6 @@
 # Fase 1 – Jenkins på k3s med JCasC
 
-← [PLAN.md](../../PLAN.md) · **Status: i gang** · Næste: trin 2
+← [PLAN.md](../../PLAN.md) · **Status: i gang** · Næste: trin 3
 
 **Målet med fasen:** Jenkins kører i klyngen, og hele dets konfiguration kommer
 fra git via JCasC. Når fasen er slut, kan vi slette deploymentet og bygge det op
@@ -268,7 +268,7 @@ noget rammer klyngen — fx plugin-konflikten, vi fandt her.
 **Skriv:** `docs/bevis/fase-1/rendered.yaml` (706 linjer, ingen fejl). Kørt igen
 2026-10-11 med de pinnede tags: 710 linjer, og diff'en viste kun image-linjerne.
 
-## Trin 2 – Opret admin-secret'en ⬜
+## Trin 2 – Opret admin-secret'en ✅ (2026-10-13)
 
 **Gør**
 
@@ -291,6 +291,28 @@ passwordet. Hent det frem sådan, når du skal logge ind:
 kubectl get secret jenkins-admin -n jenkins \
   -o jsonpath='{.data.jenkins-admin-password}' | base64 -d; echo
 ```
+
+Vil du have et bevis for *at* secret'en findes, uden at trække værdien ud i
+terminalen, viser denne kun nøglenavnene:
+
+```bash
+kubectl get secret jenkins-admin -n jenkins \
+  -o go-template='{{range $k,$v := .data}}{{$k}}{{"\n"}}{{end}}'
+```
+
+**Hvad dette skridt ikke løser:** værdien ligger base64-kodet i k3s' datastore —
+kodning, ikke kryptering, og `--secrets-encryption` er ikke slået til som
+standard. Den er statisk, der er ingen revisionslog over hvem der læste den, og
+oprettelsen er en manuel kommando, altså ikke noget git kan genskabe.
+
+Konsekvensen dukker op i **trin 7**: `rollback.sh --delete-data` sletter
+namespacet og dermed også Secret'en, så en genopbygning kræver, at dette skridt
+køres igen — med et *nyt* password. "Miljøet kan genopbygges fra git" er derfor
+sandt for alt undtagen credentials, og det er præcis den afgrænsning **fase 6**
+(Vault) lukker: Vault som kilde med audit-log, og en `ExternalSecret` i git der
+genskaber Secret'en efter en wipe, uden at chartet eller `existingSecret` ændrer
+sig. Mønstret i fuld længde står i `docs/arkitektur.md` under
+"Secrets: nu og i produktion".
 
 ## Trin 3 – Installér Jenkins ⬜
 

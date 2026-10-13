@@ -71,11 +71,16 @@ større opsætning ville man have separate control-plane-noder og worker-noder.
 
 | Komponent | Hvor | Kan ses med |
 | --- | --- | --- |
-| kube-apiserver, scheduler, controller-manager, etcd | Inde i processen `/usr/local/bin/k3s server` | `ps -ef \| grep '[k]3s server'` |
+| kube-apiserver, scheduler, controller-manager, datastore | Inde i processen `/usr/local/bin/k3s server` | `ps -ef \| grep '[k]3s server'` |
 | kubelet | Samme proces (port 10250) | `ss -ltnp` |
 | containerd | Indbygget i k3s, ikke systemd-unit'en `containerd` | `containerd-shim`-processer under `/var/lib/rancher/k3s/data/…` |
 | coredns, traefik, metrics-server, local-path-provisioner | Rigtige pods i `kube-system` | `kubectl get pods -n kube-system` |
 | Jenkins, Gitea, Vault … | Pods i deres egne namespaces (senere faser) | `kubectl get pods -A` |
+
+Datastoren er ikke nødvendigvis etcd: en standard k3s-installation bruger SQLite
+via kine (`/var/lib/rancher/k3s/server/db/state.db`), og embedded etcd bruges
+kun, hvis serveren blev startet med `--cluster-init`. Det er samme fil, som
+secrets ender i — se "Secrets: nu og i produktion" nedenfor.
 
 Dette er den centrale forskel fra kind, minikube og Docker Desktop: der kører
 control plane som containere, man kan se i `docker ps`. k3s kompilerer hele
@@ -172,4 +177,57 @@ java -version                        # maskinens runtime (JRE)
 command -v javac                     # tom = ingen compiler på maskinen
 dpkg -l 'openjdk*' | awk '/^ii/{print $2}'   # hvilke pakker der er installeret
 kubectl exec -n jenkins jenkins-0 -c jenkins -- java -version   # containerens Java
+```
+
+## Secrets: nu og i produktion
+
+`jenkins-admin` fra Fase 1 trin 2 er oprettet med `kubectl create secret generic`
+og ligger som et Secret-objekt i namespacet `jenkins`. Det er det mønster
+chartet selv anbefaler (`existingSecret`), og det løser det vigtigste: værdien
+står hverken i git eller i JCasC-YAML'en.
+
+### Hvad der sker med værdien
+
+| Trin | Hvad |
+| --- | --- |
+| Lagring | Base64 i Secret-objektet og dermed læsbart i k3s' datastore på disken. Base64 er kodning, ikke kryptering, og `--secrets-encryption` er ikke slået til som standard |
+| Adgang via API'et | RBAC. `rbac.readSecrets: false` betyder, at Jenkins' egen service account **ikke** må læse secrets — men husk, at den, der må oprette pods i namespacet, kan montere dem |
+| Vej ind i Jenkins | Chartet projicerer Secret'en som filer under `/run/secrets/additional`, miljøvariablen `SECRETS` peger på mappen, og JCasC læser `${chart-admin-password}` derfra |
+| Revisionsspor | Ingen. Man kan se *at* nogen læste objektet, ikke hvem der brugte værdien til hvad |
+
+### Hullerne, og hvad produktion gør i stedet
+
+| Hvad mangler | Produktionssvar |
+| --- | --- |
+| Identitet | SSO mod en IdP (OIDC/SAML) til mennesker, plus en `break-glass`-konto på lokal auth, hvis credential ligger i en secret-store |
+| Kilde til sandhed | En secret-manager (Vault KV) frem for en manuel `kubectl`-kommando — med audit-log over hvem der læste hvad |
+| Vej ind i klyngen | External Secrets Operator: en `ExternalSecret` i git synkroniserer Vault → Kubernetes-Secret. Alternativt Vault Agent Injector/CSI, hvor værdien injectes i podden og aldrig bliver et Kubernetes-objekt |
+| Kryptering i hvile | k3s startet med `--secrets-encryption`, eller KMS hos en managed udbyder. Anden linje, ikke en erstatning |
+| Rotation | Ny værdi i Vault → sync → JCasC-reload via `config-reload`-sidecar'en, så rotation bliver en pipeline-opgave frem for et klik i UI'et |
+| Job-credentials | Kortlivede credentials fra Vault via Vault-pluginnet i stedet for statiske tokens i Jenkins' eget credential-store |
+
+Uden Vault findes mellemvejen SOPS+age eller Sealed Secrets: værdien ligger
+krypteret i git og kan kun dekrypteres i klyngen. Bedre end en rå Secret, men
+svagere på rotation og revision.
+
+### Hvorfor det er en fase og ikke en eftertanke
+
+Fase 1's trin 7 beder om bevis for, at miljøet kan genopstå fra git alene.
+`rollback.sh --delete-data` sletter namespacet og dermed også Secret'en, så
+genopbygningen kræver, at trin 2 køres igen — med et nyt password. Kravet er
+altså sandt for alt undtagen credentials.
+
+Med Vault som kilde og en `ExternalSecret` i git genskaber klyngen selv
+credential'en efter en wipe, uden at Jenkins-chartet eller `existingSecret`
+ændrer sig. Det er derfor, Fase 6 er den fase, der gør definition-of-done-kravet
+sandt i sin fulde form.
+
+### Sådan tjekker du det selv
+
+```bash
+ps -ef | grep '[k]3s server'                                 # led efter --secrets-encryption
+ls /var/lib/rancher/k3s/server/db/                           # datastore-filen
+ls /var/lib/rancher/k3s/server/cred/encryption-config.json   # findes kun hvis kryptering er slået til
+kubectl get secret jenkins-admin -n jenkins \
+  -o go-template='{{range $k,$v := .data}}{{$k}}{{"\n"}}{{end}}'   # nøgler, ikke værdier
 ```

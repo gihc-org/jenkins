@@ -115,3 +115,15 @@ forløbet og bruge det til samtaler.
 - Bevis: `docs/bevis/fase-1/rendered.yaml` (kørt igen med `--version 5.9.68`),
   LTS-changeloggen på jenkins.io, tag-listen fra Docker Hub.
 - Næste: trin 2 i fase-1-arket – opret `jenkins-admin`-secret'en.
+
+### 2026-10-13 – Fase 1 trin 2: admin-secret'en oprettet
+- Byggede: `jenkins-admin`-secret'en med to nøgler og et tilfældigt password,
+  hentet frem med `jsonpath` + `base64 -d`. Passwordet står bevidst ikke her.
+- Drillede: værdien ligger base64-kodet i k3s' datastore, har ingen revisionslog,
+  og oprettelsen er en manuel kommando uden for git. Det gør trin 7 interessant:
+  `--delete-data` sletter namespacet og dermed Secret'en, så genopbygningen
+  giver et nyt password — "genopstå fra git" er sandt for alt undtagen
+  credentials. Noten står nu ved trin 2 og i `docs/arkitektur.md`.
+- Bevis: kørslen i terminalen (`secret/jenkins-admin created`), trin 2 i
+  `docs/faser/fase-1.md`, "Secrets: nu og i produktion" i `docs/arkitektur.md`.
+- Næste: trin 3 i fase-1-arket – `helm upgrade --install`.
