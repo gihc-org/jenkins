@@ -6,12 +6,10 @@ er indgangen, så en ny session kan komme i gang på et minut.
 
 ## Næste skridt
 
-**Først:** bekræft at podden kører det pinnede image —
-`kubectl get pod jenkins-0 -n jenkins -o jsonpath='{.spec.containers[*].image}'`.
-Den er `2/2 Running`, men `AGE 47h` skal holdes op mod `helm history jenkins -n
-jenkins`; se noten i trin 4.
-**Fase 1, trin 5:** log ind på <http://jenkins.lab.local> med `admin` og
-passwordet fra trin 2.
+**Fase 1, trin 6:** bekræft at konfigurationen kommer fra git — systembeskeden
+står på forsiden af <http://jenkins.lab.local>, og loggen hentes med
+`kubectl logs … -c jenkins` (husk `-c`, podden har to containere). Gem
+skærmbillede og `docs/bevis/fase-1/jcasc-logs.txt`.
 
 Besluttet 2026-10-11: `controller.image.tag` er pinnet til `2.580.1-jdk21`
 (nyeste LTS = chartets `appVersion`) og agent-imaget tilsvarende. Tilbage som

@@ -1,6 +1,6 @@
 # Fase 1 – Jenkins på k3s med JCasC
 
-← [PLAN.md](../../PLAN.md) · **Status: i gang** · Næste: trin 5
+← [PLAN.md](../../PLAN.md) · **Status: i gang** · Næste: trin 6
 
 **Målet med fasen:** Jenkins kører i klyngen, og hele dets konfiguration kommer
 fra git via JCasC. Når fasen er slut, kan vi slette deploymentet og bygge det op
@@ -441,7 +441,7 @@ revision 1 og 2 havde identisk pod-template, fordi begge kørsler brugte de
 pinnede values, og så havde StatefulSet'en intet at rulle ud. Det er
 idempotensen fra afsnittet ovenfor bekræftet i virkeligheden.
 
-## Trin 5 – Log ind i UI'et ⬜
+## Trin 5 – Log ind i UI'et ✅ (2026-10-14)
 
 **Gør:** hent passwordet (kommandoen fra trin 2), og åbn
 <http://jenkins.lab.local> i browseren. Log ind med `admin` og passwordet.
@@ -455,6 +455,12 @@ kubectl port-forward -n jenkins svc/jenkins 8080:8080
 ```
 
 **Forventet:** Jenkins' forside.
+
+**Udfald:** logget ind med `admin` og passwordet fra trin 2. Det er den første
+ende-til-ende-bekræftelse af kæden Secret → chartets default-JCasC → Security
+Realm: brugeren kommer fra nøglen `jenkins-admin-user`, og passwordet fra
+`jenkins-admin-password`. Havde JCasC fejlet ved opstart, ville login ikke være
+muligt.
 
 **Hvorfor:** `lab.local`-navnene kommer fra `/etc/hosts`, som `bootstrap.sh
 --with-hosts` lagde ind. Port-forward er den samme vej ind, uden om ingressen —
@@ -472,9 +478,27 @@ filen. Tag et skærmbillede.
 **Forventet:** teksten står der, og der er ingen JCasC-fejl i loggen:
 
 ```bash
-kubectl logs -n jenkins -l app.kubernetes.io/component=jenkins-controller --tail=100 \
+kubectl logs -n jenkins -l app.kubernetes.io/component=jenkins-controller -c jenkins --tail=100 \
   > docs/bevis/fase-1/jcasc-logs.txt
 grep -i 'error\|exception' docs/bevis/fase-1/jcasc-logs.txt | head
+```
+
+`-c jenkins` er nødvendig: podden har to containere, og uden den svarer kubectl
+`a container name must be specified for pod jenkins-0, choose one of: [jenkins
+config-reload]`. Sidecar'ens log er separat og er den, man kigger i, når en
+*reload* driller frem for opstart:
+
+```bash
+kubectl logs -n jenkins -l app.kubernetes.io/component=jenkins-controller -c config-reload --tail=50
+```
+
+Vil du se kæden uden om UI'et, kan du følge teksten hele vejen: den står i
+`jenkins/casc/jenkins.yaml` (git), ligger i ConfigMap'en `jenkins-jenkins-config-lab.yaml`,
+og ender som fil i podden på `/var/jenkins_home/casc_configs/lab.yaml.yaml`:
+
+```bash
+kubectl exec -n jenkins jenkins-0 -c jenkins -- \
+  grep -n systemMessage /var/jenkins_home/casc_configs/lab.yaml.yaml
 ```
 
 **Hvorfor:** det er forskellen på at *have* en konfigurationsfil og at

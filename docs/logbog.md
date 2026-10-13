@@ -154,3 +154,16 @@ forløbet og bruge det til samtaler.
   foreskriver. Altså ingen forsinket rollout, men to ens revisioner.
 - Bevis: `docs/bevis/fase-1/pods.txt`, `docs/faser/fase-1.md` trin 4.
 - Næste: trin 5 – log ind i UI'et og bekræft systembeskeden fra git i trin 6.
+
+### 2026-10-14 – Fase 1 trin 5: logget ind i UI'et
+- Byggede: intet nyt — login på <http://jenkins.lab.local> med `admin` og
+  passwordet fra trin 2.
+- Drillede: det er den første ende-til-ende-bekræftelse af kæden Secret →
+  chartets default-JCasC → Security Realm, for brugeren kommer fra nøglen
+  `jenkins-admin-user` og passwordet fra `jenkins-admin-password`. Var JCasC
+  fejlet ved opstart, kunne man ikke logge ind. Samtidig viste det sig, at
+  trin 6's log-kommando manglede `-c jenkins`: podden har to containere, så
+  kubectl ville ellers afvise den med "a container name must be specified".
+- Bevis: login (ingen fil endnu); det egentlige bevis på at konfigurationen
+  kommer fra git ligger i trin 6.
+- Næste: trin 6 – systembeskeden på forsiden, skærmbillede og `jcasc-logs.txt`.
