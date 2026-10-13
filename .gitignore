@@ -30,3 +30,8 @@ Opslag
 # Bevis-filer (docs/bevis/) er output og maa gerne committes, ogsaa naar de
 # ender paa .log. Negationen skal staa efter reglerne ovenfor.
 !docs/bevis/**
+
+# Genererede dokumenter. PDF'er bygges fra .md med pandoc (se AGENTS.md) og
+# hører ikke i historikken. Reglen står bevidst sidst, så den også vinder over
+# negationen ovenfor; skal et enkelt bevis-PDF alligevel med, brug `git add -f`.
+*.pdf

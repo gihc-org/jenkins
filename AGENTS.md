@@ -28,9 +28,9 @@ this pacing and for continuous documentation of what was done and why.
 Configuration files are input, not evidence; **Bevis** is the run/output.
 
 Current state: Phase 0 is done. Phase 1 is in progress — `helm template`
-validates clean (fixing a plugin conflict), the admin secret and the install are
-the next steps. `pipelines/`, `shared-library/`, `apps/` and `tests/` are not
-built yet.
+validates clean with pinned chart/image versions, the admin secret exists, and
+installing Jenkins is the next step (Phase 1 step 3). `pipelines/`,
+`shared-library/`, `apps/` and `tests/` are not built yet.
 
 ## Environment facts
 
@@ -39,15 +39,22 @@ heavier alternatives without asking.
 
 - OS: Linux Mint 22.3 (Ubuntu 24.04 base), kernel 7.x, 8 CPUs, 7 GB RAM
   (~1.8 GB free right now), 338 GB free disk.
-- `kubectl` v1.37 and OpenJDK 21 and Python 3.12 are installed.
-- `k3s`, `helm`, `groovy`, `maven`, `jq`, `yq` are **not** installed.
+- Installed: `k3s` (running; the single node is this machine), `kubectl` v1.37,
+  `helm` v3.22 (both live in `~/.local/bin`) and Python 3.12.
+- OpenJDK 21 is installed as a **JRE only** (`openjdk-21-jre`,
+  `openjdk-21-jre-headless`). There is no `javac`, no JDK and no Maven, so
+  Phase 2's `mvn -f tests/pom.xml test` needs
+  `sudo apt install openjdk-21-jdk-headless maven` on the host first. Java
+  *inside* the cluster comes from the image tags and is unrelated to this — see
+  "Java: tre runtimes, tre steder" in `docs/arkitektur.md`.
+- `groovy`, `maven`, `jq`, `yq` are **not** installed.
 - `docker` is a **podman emulation with no daemon**. Do not assume a Docker
   socket. Build images with Kaniko, BuildKit rootless, or podman inside a pod.
 - RAM is the binding constraint. Always set CPU/memory limits on Jenkins and on
   agent pods, and prefer lightweight components (Nexus or `registry:2` over
   Artifactory OSS).
-- Installing k3s and helm needs network access and root; those installers run
-  outside the normal sandbox.
+- Installing or upgrading cluster tooling (k3s, helm) needs network access and
+  root; those installers run outside the normal sandbox.
 
 ## Target architecture
 
@@ -79,6 +86,13 @@ Put new work in the directory that matches its kind, following the tree in
 - `docs/` – `arkitektur.md`, `runbooks/`, `logbog.md`.
 - `docs/faser/fase-N.md` – the per-phase worksheet: task checklist, evidence
   pointers and the owner's own self-test answers. This is where answers go.
+  The sheets are built to PDF for reading away from the machine (PDFs are
+  excluded in `.gitignore`, the recipe is not):
+
+  `pandoc --pdf-engine=xelatex -V mainfont="DejaVu Sans" -V monofont="DejaVu Sans Mono" docs/faser/fase-N.md -o docs/faser/fase-N.pdf`
+
+  The `✅`/`⬜` marks have no glyph in DejaVu, so pandoc warns about them; that
+  warning is expected.
 - `docs/bevis/fase-N/` – captured evidence (logs, rendered manifests,
   screenshots). Plain output; safe to commit, see `.gitignore`.
 - `TODO.md` – the entry point for a new session: next step, known traps and a
