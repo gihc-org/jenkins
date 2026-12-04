@@ -4,10 +4,11 @@
 #
 # Installerer (hvis de mangler):
 #   - k3s            (server, kubeconfig world-readable)
-#   - helm           (i ~/.local/bin, som allerede er paa PATH)
+#   - helm           (i ~/.local/bin; mappen skal vaere paa PATH)
 # og opretter bagefter de namespaces, laboratoriet bruger.
 #
-# Kraever netadgang og sudo til k3s-installationen.
+# Kraever netadgang, curl, kubectl og sudo til k3s-installationen.
+# kubectl installeres ikke af dette script.
 #
 # Brug:
 #   ./lab/k3s/bootstrap.sh              # k3s + helm + namespaces
@@ -31,6 +32,13 @@ for arg in "$@"; do
     *)            die "Ukendt argument: $arg" ;;
   esac
 done
+
+# --- 0. Forudsætninger ---------------------------------------------------
+need_cmd curl || die "curl mangler – se README.md under 'Forudsætninger og ny maskine'."
+need_cmd kubectl || die "kubectl mangler – installér den først, se README.md under 'Forudsætninger og ny maskine'."
+if [ "${EUID}" -ne 0 ]; then
+  need_cmd sudo || die "sudo mangler, og scriptet kører ikke som root."
+fi
 
 # --- 1. Ressource-check ---------------------------------------------------
 if need_cmd free; then
@@ -59,7 +67,7 @@ if [ -r /etc/rancher/k3s/k3s.yaml ]; then
     log "Kubeconfig er allerede i sync."
   fi
 else
-  warn "Kan ikke laese /etc/rancher/k3s/k3s.yaml – koer evt. med sudo, eller kopier manuelt."
+  die "Kan ikke laese /etc/rancher/k3s/k3s.yaml – kubeconfig kunne ikke oprettes."
 fi
 
 # --- 4. helm --------------------------------------------------------------
@@ -70,27 +78,27 @@ else
   export HELM_INSTALL_DIR="${HOME}/.local/bin"
   curl -fsSL https://raw.githubusercontent.com/helm/helm/main/scripts/get-helm-3 | bash
 fi
+if ! need_cmd helm; then
+  warn "helm er installeret i \${HOME}/.local/bin, men mappen er ikke i PATH."
+  warn "Tilfoej: export PATH=\"\${HOME}/.local/bin:\${PATH}\""
+fi
 
 # --- 5. Vent paa at noden er klar, og opret namespaces --------------------
-if need_cmd kubectl; then
-  log "Venter paa at noden bliver Ready."
-  node_ready=0
-  for _ in $(seq 1 30); do
-    if kubectl get nodes 2>/dev/null | grep -q ' Ready '; then node_ready=1; break; fi
-    sleep 2
-  done
-  if [ "$node_ready" -ne 1 ]; then
-    die "k3s-API'et svarede ikke inden for 60 sekunder. Kører k3s? Tjek: sudo systemctl status k3s"
-  fi
-  kubectl get nodes
-
-  for ns in "${NAMESPACES[@]}"; do
-    kubectl create namespace "$ns" --dry-run=client -o yaml | kubectl apply -f - >/dev/null
-  done
-  log "Namespaces klar: ${NAMESPACES[*]}"
-else
-  warn "kubectl blev ikke fundet – springer namespace-oprettelse over."
+log "Venter paa at noden bliver Ready."
+node_ready=0
+for _ in $(seq 1 30); do
+  if kubectl get nodes 2>/dev/null | grep -q ' Ready '; then node_ready=1; break; fi
+  sleep 2
+done
+if [ "$node_ready" -ne 1 ]; then
+  die "k3s-API'et svarede ikke inden for 60 sekunder. Kører k3s? Tjek: sudo systemctl status k3s"
 fi
+kubectl get nodes
+
+for ns in "${NAMESPACES[@]}"; do
+  kubectl create namespace "$ns" --dry-run=client -o yaml | kubectl apply -f - >/dev/null
+done
+log "Namespaces klar: ${NAMESPACES[*]}"
 
 # --- 6. Valgfrit: /etc/hosts ---------------------------------------------
 if [ "$WITH_HOSTS" -eq 1 ]; then
@@ -121,7 +129,7 @@ Næste skridt (Fase 1 i PLAN.md):
        kubectl create secret generic jenkins-admin -n jenkins \
          --from-literal=jenkins-admin-user=admin \
          --from-literal=jenkins-admin-password="$(openssl rand -base64 18)"
-  3. helm upgrade --install jenkins jenkins/jenkins -n jenkins \
+  3. helm upgrade --install jenkins jenkins/jenkins --version 5.9.68 -n jenkins \
        -f jenkins/helm-values.yaml \
        --set-file 'controller.JCasC.configScripts.lab\.yaml=jenkins/casc/jenkins.yaml'
   4. kubectl get pods -n jenkins        # engangssvar

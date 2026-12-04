@@ -182,3 +182,18 @@ forløbet og bruge det til samtaler.
   `docs/bevis/fase-1/`.
 - Næste: trin 6 – bekræft systembeskeden fra git og gem skærmbillede samt
   `jcasc-logs.txt`.
+
+### 2026-12-04 – Maskinskifte og forudsætninger dokumenteret
+- Byggede: README har fået en samlet vej til en ny maskine med afhængigheder,
+  installation af `kubectl`, forventningen om automatisk kubeconfig og en
+  kontrolsekvens. PLAN, TODO, AGENTS og begge faseark skelner nu mellem den
+  oprindelige maskines historik og erstatningsmaskinens aktuelle tilstand.
+- Drillede: den gamle dokumentation antog, at k3s, `kubectl`, Helm og
+  `~/.kube/config` allerede fandtes, fordi den beskrev den oprindelige laptop.
+  `bootstrap.sh` fortsatte desuden med en advarsel, hvis `kubectl` manglede.
+  Scriptet stopper nu før ændringer, hvis `curl`, `kubectl` eller `sudo` mangler.
+- Bevis: `command -v` viste hverken k3s, `kubectl` eller Helm, og
+  `~/.kube/config` var fraværende. `bash -n` og `git diff --check` verificerer
+  ændringerne uden at kræve en klynge.
+- Næste: installér `kubectl`, kør `./lab/k3s/bootstrap.sh --with-hosts`, og gem
+  de nye Fase 0-beviser.

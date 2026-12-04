@@ -49,10 +49,15 @@ Og vi dokumenterer løbende tre steder:
 
 | | |
 | --- | --- |
-| **Fase** | 1 – Jenkins på k3s med JCasC |
-| **Arbejdsark** | [docs/faser/fase-1.md](docs/faser/fase-1.md) |
-| **Næste skridt** | trin 6 i arket: bekræft at konfigurationen kommer fra git (systembesked + log). Trin 1–5 er afkrydset |
-| **Færdig når** | Jenkins kører, og konfigurationen kommer fra git via JCasC |
+| **Fase** | 0 – genopbygning på erstatningsmaskinen |
+| **Arbejdsark** | [README.md](README.md) og [docs/faser/fase-0.md](docs/faser/fase-0.md) |
+| **Næste skridt** | Installér `kubectl` og kør `./lab/k3s/bootstrap.sh --with-hosts` |
+| **Færdig når** | Noden er `Ready`, systempods kører, og `~/.kube/config` findes |
+
+Den oprindelige maskine nåede Fase 1, trin 1–5. De beviser og afkrydsninger
+beskriver stadig den maskine. Erstatningsmaskinen har hverken k3s, `kubectl`,
+Helm eller kubeconfig, så Fase 1 skal genoptages fra trin 1 efter en ny Fase 0.
+Jenkins' admin-secret, PVC og Helm-release findes ikke på den nye maskine.
 
 ## Faserne
 
@@ -61,8 +66,8 @@ vilje, så planen ikke vokser foran arbejdet.
 
 | Fase | Tema | Ark | Status |
 | --- | --- | --- | --- |
-| 0 | Miljø, git og grundlag | [fase-0.md](docs/faser/fase-0.md) | gennemført; dokumentation mangler |
-| 1 | Jenkins på k3s med JCasC | [fase-1.md](docs/faser/fase-1.md) | i gang |
+| 0 | Miljø, git og grundlag | [fase-0.md](docs/faser/fase-0.md) | skal genopbygges på ny maskine |
+| 1 | Jenkins på k3s med JCasC | [fase-1.md](docs/faser/fase-1.md) | afventer ny Fase 0 |
 | 2 | Pipelines og shared libraries | – | senere |
 | 3 | Kubernetes-agenter og container-images | – | senere |
 | 4 | Git & GitHub-integration (webhooks) | – | senere |
@@ -115,7 +120,11 @@ handlingerne uden at udføre dem. Delte hjælpefunktioner ligger i
 
 Kort version — resten står i [`docs/arkitektur.md`](docs/arkitektur.md):
 
-- Linux Mint 22.3, 8 CPU, **7 GiB RAM** (den bindende begrænsning), 338 GB fri disk.
+- Erstatningsmaskinen er Debian 13, `x86_64`, **3,7 GiB RAM** og cirka 30 GB fri
+  disk. RAM er fortsat den bindende begrænsning og er lavere end den
+  oprindelige maskines 7 GiB.
+- Den oprindelige maskine var Linux Mint 22.3 med 8 CPU og 7 GiB RAM. Gamle
+  beviser og node-eksempler er historiske og skal genskabes på den nye maskine.
 - Ingen Docker-daemon (`docker` er podman-emuleret). Image-builds sker derfor med
   Kaniko eller BuildKit inde i pods.
 - k3s kører control plane som host-processer i `/usr/local/bin/k3s server`, ikke

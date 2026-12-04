@@ -1,8 +1,11 @@
-# Fase 0 – Miljø, git og grundlag ⚠️ gennemført i praksis
+# Fase 0 – Miljø, git og grundlag 🔄 skal gennemføres på ny maskine
 
-Tilbage til [PLAN.md](../../PLAN.md). Miljøet er etableret, men fasen er ikke
-formelt lukket, fordi bevis- og selvtestdelene nedenfor stadig mangler. Næste
-aktive skridt står i [fase-1.md](fase-1.md).
+Tilbage til [PLAN.md](../../PLAN.md). Fasen blev gennemført på den oprindelige
+laptop, men projektet er flyttet. Erstatningsmaskinen har hverken k3s,
+`kubectl`, Helm eller `~/.kube/config`, så runtime-delen skal køres igen.
+
+Start med [README.md](../../README.md#forudsætninger-og-ny-maskine), som
+beskriver forudsætningerne og installationen af `kubectl`.
 
 ## Mål
 
@@ -41,10 +44,12 @@ mens scripts og YAML alene er input.
 
 ## Opgaver
 
-- [x] `git init`
-- [x] `./lab/k3s/bootstrap.sh --with-hosts`
-- [x] Bekræftet med `kubectl get nodes`
-- [x] Første commits lagt (se `git log --oneline`)
+- [x] Projekt og git-historik er flyttet til erstatningsmaskinen
+- [ ] Kontroller `curl`, `openssl`, `git` og `kubectl`
+- [ ] Installér `kubectl`, hvis den mangler
+- [ ] Kør `./lab/k3s/bootstrap.sh --with-hosts`
+- [ ] Bekræft med `kubectl get nodes` og `kubectl get pods -A`
+- [ ] Bekræft at `~/.kube/config` blev oprettet
 - [ ] Rollback med `--dry-run` dokumenteret med rå output (se nedenfor)
 - [ ] Selvtest besvaret med egne ord
 
@@ -63,19 +68,21 @@ git log --oneline            > docs/bevis/fase-0/git-log.txt
 Beviset er **kørslen**, ikke scriptet: `docs/bevis/fase-0/nodes.txt` skal vise
 noden som `Ready`, og `pods.txt` skal vise systempods som `Running`.
 
-Miljøopbygningen er gennemført, men følgende rå beviser er ikke bevaret i git:
+Miljøopbygningen blev gennemført på den oprindelige maskine, men følgende rå
+beviser blev ikke bevaret i git:
 
-- Node klar (`Ready`) og systempods (`Running`): bekræftet under opbygningen,
-  men `docs/bevis/fase-0/` findes ikke.
-- Helm-version: miljøfakta i `AGENTS.md`, men der mangler et gemt output fra
-  `helm version`.
+- Node klar (`Ready`) og systempods (`Running`): historisk bekræftet, men
+  `docs/bevis/fase-0/` findes ikke.
+- Helm-version: den historiske version blev noteret, men der mangler et gemt
+  output fra `helm version`; den nye maskine har endnu ikke Helm.
 - Git-historik: kan genskabes med `git log --oneline`, men der mangler et
   frosset bevis fra faseafslutningen.
 - Rollback: selve rollback-forløbet er beskrevet i `docs/logbog.md`
   (2026-10-07), men den krævede `--dry-run`-udskrift er ikke gemt.
 
-Fasen markeres derfor som gennemført i praksis og ikke formelt lukket. Manglende
-beviser må ikke erstattes med påstande eller konstrueret output.
+Erstatningsmaskinen skal producere nye, aktuelle beviser efter bootstrap.
+Historiske påstande og manglende beviser må ikke erstattes med konstrueret
+output.
 
 ## Rollback
 

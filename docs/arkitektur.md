@@ -57,6 +57,11 @@ personligt kildemateriale og er lagt i `.gitignore`.
 
 ## Noder og control plane i k3s
 
+> **Maskinskifte:** Node-outputtet og kapacitetstallene nedenfor er et snapshot
+> fra den oprindelige laptop. Erstatningsmaskinen skal bootstrappes forfra, og
+> eksemplerne skal opdateres med `kubectl get nodes -o wide` efter den nye
+> klynge er klar.
+
 **En node er en maskine.** En Kubernetes-klynge består af en control plane, der
 træffer beslutninger, og et antal noder, der udfører arbejdet. En pod bliver
 altid placeret *på* en node — aldrig i tomme luft. Enkelt sagt: control plane er

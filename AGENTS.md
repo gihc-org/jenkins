@@ -30,12 +30,12 @@ four parts distinct — the owner has asked explicitly for this pacing and for
 continuous documentation of what was done and why. Configuration files are
 input, not evidence; **Bevis** is the run/output.
 
-Current state: the Phase 0 environment is established, but its worksheet still
-lacks archived evidence, rollback dry-run output and self-test answers, so
-`PLAN.md` records documentation debt. Phase 1 is in progress: steps 1–5 are
-complete with Jenkins deployed, the admin secret present, and `jenkins-0`
-running `2/2`. Step 6 is next: prove the system message comes from git and
-capture the JCasC log. `pipelines/`, `shared-library/`, `apps/` and `tests/` are
+Current state: the checkout has moved to a replacement laptop. The original
+host completed Phase 1 steps 1–5, but the current host has no k3s, `kubectl`,
+Helm, `~/.kube/config`, Jenkins admin secret, Helm release or PVC. Rebuild
+Phase 0 on this host before continuing. After bootstrap, repeat Phase 1 steps
+1–5 and regenerate their evidence. The earlier run remains historical evidence
+for the original host. `pipelines/`, `shared-library/`, `apps/` and `tests/` are
 not built yet.
 
 ## Environment facts
@@ -43,17 +43,23 @@ not built yet.
 These are verified and shape the design. Do not "fix" them by installing
 heavier alternatives without asking.
 
-- OS: Linux Mint 22.3 (Ubuntu 24.04 base), kernel 7.x, 8 CPUs, 7 GB RAM
-  (~1.8 GB free right now), 338 GB free disk.
-- Installed: `k3s` (running; the single node is this machine), `kubectl` v1.37,
-  `helm` v3.22 (both live in `~/.local/bin`) and Python 3.12.
+- Current replacement host, checked 2026-12-04: Debian GNU/Linux 13
+  (`trixie`), `x86_64`, 3.7 GiB RAM (~1 GiB available), and ~30 GiB free on the
+  workspace filesystem.
+- Not installed on the replacement host: `k3s`, `kubectl`, `helm` and
+  `~/.kube/config`. `kubectl` must be installed before `bootstrap.sh`;
+  `bootstrap.sh` installs k3s and Helm.
+- Original design baseline: Linux Mint 22.3, 8 CPUs, 7 GiB RAM. Some captured
+  evidence and architecture examples describe that original host and must not
+  be treated as current machine facts.
 - OpenJDK 21 is installed as a **JRE only** (`openjdk-21-jre`,
   `openjdk-21-jre-headless`). There is no `javac`, no JDK and no Maven, so
   Phase 2's `mvn -f tests/pom.xml test` needs
   `sudo apt install openjdk-21-jdk-headless maven` on the host first. Java
   *inside* the cluster comes from the image tags and is unrelated to this — see
   "Java: tre runtimes, tre steder" in `docs/arkitektur.md`.
-- `groovy`, `maven`, `jq`, `yq` are **not** installed.
+- Installed helper tools: Python 3.13.5, `jq` 1.7, Git 2.47.3 and GnuPG 2.4.7.
+- `groovy`, `maven` and `yq` are **not** installed.
 - `docker` is a **podman emulation with no daemon**. Do not assume a Docker
   socket. Build images with Kaniko, BuildKit rootless, or podman inside a pod.
 - RAM is the binding constraint. Always set CPU/memory limits on Jenkins and on
@@ -117,8 +123,8 @@ Put new work in the directory that matches its kind, following the tree in
 
   `pandoc --pdf-engine=xelatex -V mainfont="DejaVu Sans" -V monofont="DejaVu Sans Mono" docs/faser/fase-N.md -o docs/faser/fase-N.pdf`
 
-  The `✅`/`⬜` marks have no glyph in DejaVu, so pandoc warns about them; that
-  warning is expected.
+  Emoji marks such as `🔄`, `✅` and `⬜` have no glyph in DejaVu, so pandoc
+  warns about them; that warning is expected.
 - `docs/bevis/fase-N/` – captured evidence (logs, rendered manifests,
   screenshots). Plain output; safe to commit, see `.gitignore`.
 - `TODO.md` – the entry point for a new session: next step, known traps and a
