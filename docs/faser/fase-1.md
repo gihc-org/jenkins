@@ -6,6 +6,48 @@
 fra git via JCasC. Når fasen er slut, kan vi slette deploymentet og bygge det op
 igen fra git alene — uden at klikke i UI'et.
 
+## Teori
+
+Fase 1 forbinder ønsket konfiguration i git med en kørende Jenkins-controller i
+Kubernetes. Der er to inputfiler, men flere Kubernetes- og Jenkins-komponenter
+skal samarbejde for at føre dem frem til den kørende tilstand.
+
+| Komponent | Rolle i samspillet |
+| --- | --- |
+| Helm-chart og values | Chartet leverer skabelonerne; `jenkins/helm-values.yaml` bestemmer image, ressourcer, ingress, PVC og Jenkins' deployment-lag |
+| `jenkins/casc/jenkins.yaml` | Jenkins' ønskede konfiguration, herunder systembesked og Kubernetes-cloud til agent-pods |
+| ConfigMap | Chartet pakker JCasC-indholdet fra `--set-file` ind i en ConfigMap, som podden kan montere |
+| StatefulSet | Opretter den stabile pod `jenkins-0` og knytter den til Jenkins-hjemmet |
+| PVC og local-path | Bevarer `JENKINS_HOME` med jobs, plugins og historik, så data ikke afhænger af poddens levetid |
+| Init-containere | Kopierer JCasC-filer på plads og installerer de ønskede plugins, før controlleren starter |
+| `jenkins`-containeren | Kører Jenkins-controlleren og indlæser konfigurationen gennem JCasC-pluginnet |
+| `config-reload`-sidecar | Overvåger ConfigMap-ændringer og beder Jenkins om at genindlæse JCasC uden en fuld pod-genstart |
+| Secret | Leverer admin-bruger og password uden at hemmeligheden ligger i git |
+| Service og Ingress | Giver et stabilt internt endepunkt og eksponerer Jenkins gennem Traefik på `jenkins.lab.local` |
+| Kubernetes-plugin | Læser cloud-konfigurationen fra JCasC og opretter kortlivede agent-pods, når et build har brug for en executor |
+
+Samspillet ved installation og opstart er:
+
+1. Helm læser chart, values og JCasC-filen og renderer Kubernetes-manifester.
+2. `helm upgrade --install` sender manifesterne til API-serveren og gemmer
+   releasen som en revision i namespacet.
+3. StatefulSet-controlleren opretter `jenkins-0`, og PVC'en bliver poddens
+   persistente `JENKINS_HOME`.
+4. Init-containerne kopierer JCasC-filen fra ConfigMap'en og installerer
+   plugins.
+5. Controlleren starter med `CASC_JENKINS_CONFIG` og indlæser Jenkins'
+   indstillinger. `config-reload` holder derefter konfigurationen synkroniseret.
+6. Traefik modtager trafik til `jenkins.lab.local`, sender den gennem
+   `Service jenkins` og videre til podden.
+7. Når et build skal køre, bruger controlleren Kubernetes-plugin og
+   `jenkins-agent`-serviceaccounten til at oprette en midlertidig agent-pod.
+
+Kontrollen sker i flere lag: Helm styrer deployment-revisionen, Kubernetes
+reconciler pods og Services mod den ønskede tilstand, mens JCasC styrer Jenkins'
+interne konfiguration. Beviset på, at lagene virker sammen, er derfor ikke en
+konfigurationsfil, men en kørende pod, et vellykket login, systembeskeden fra
+git og senere et build på en dynamisk agent.
+
 ## De to filer (input, ikke bevis)
 
 | Fil | Lag | Hvem læser den |
@@ -150,11 +192,11 @@ der ikke er noget at tabe i laboratoriet.
 
 ### Trin 8 – luk fasen
 
-Selvtesten er ikke en formssag: svarene er det, der gør en samtale om fasen
-mulig. Logbogen svarer på *hvad og hvorfor*, `PLAN.md` holder status, og
-commit'en gør fasen efterprøvelig i historikken. Det er ikke dokumentation
-ovenpå arbejdet — det er den del af arbejdet, der gør det muligt at svare på
-"hvordan vidste du, at det virkede?".
+Selvtesten er ikke en formssag: svarene er det, der gør det muligt at forklare
+og forsvare arbejdet i den nye rolle. Logbogen svarer på *hvad og hvorfor*,
+`PLAN.md` holder status, og commit'en gør fasen efterprøvelig i historikken. Det
+er ikke dokumentation ovenpå arbejdet — det er den del af arbejdet, der gør det
+muligt at svare på "hvordan vidste du, at det virkede?".
 
 ### Sådan læser du `docs/bevis/fase-1/rendered.yaml`
 

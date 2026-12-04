@@ -1,8 +1,8 @@
 # TODO — indgang for en ny session
 
-Status står ét sted: i [`PLAN.md`](PLAN.md) under "Hvor er vi nu", og de
-præcise skridt står i `docs/faser/fase-1.md`. Denne fil gentager det ikke — den
-er indgangen, så en ny session kan komme i gang på et minut.
+Den autoritative status står i [`PLAN.md`](PLAN.md) under "Hvor er vi nu".
+Teori og de præcise skridt står i `docs/faser/fase-1.md`. Denne fil er
+indgangen, så en ny session kan komme i gang på et minut.
 
 ## Næste skridt
 
@@ -55,6 +55,8 @@ Trin 1–5 er afkrydset, og alle kommandoer står med forventet output i
   `[sandbox_workspace_write] network_access = true` i `~/.codex/config.toml`
   (og `web_search = "live"` for websøgning). Opskriften står i `AGENTS.md`
   under "Environment facts".
+- Fase 0's miljø er gennemført, men fasearket er ikke formelt lukket:
+  `docs/bevis/fase-0/`, rollback-dry-run og selvtest-svar mangler stadig.
 
 ## Start-prompt til næste session
 
@@ -62,7 +64,8 @@ Trin 1–5 er afkrydset, og alle kommandoer står med forventet output i
 > Vi er i gang med Fase 1: et kørende Jenkins i k3s, konfigureret fra git med
 > JCasC.*
 >
-> *Status: Fase 0 er færdig, og trin 1–5 i Fase 1 er afkrydset. Chart-version og
+> *Status: Fase 0 er gennemført i praksis, men mangler bevaret bevis,
+> rollback-dry-run og selvtest. Trin 1–5 i Fase 1 er afkrydset. Chart-version og
 > image-tags er pinnede (`--version 5.9.68`, controller `2.580.1-jdk21`, agent
 > `3385.vf1123fb_515da_-1-jdk21`), `jenkins-admin`-secret'en er oprettet,
 > releasen er `STATUS: deployed`, podden kører `2/2` på det pinnede image, og
@@ -71,7 +74,8 @@ Trin 1–5 er afkrydset, og alle kommandoer står med forventet output i
 > `docs/bevis/fase-1/jcasc-logs.txt` — derefter trin 7 (genopstå fra git med
 > `rollback.sh --delete-data`) og trin 8 (luk fasen: selvtest, logbog, commit).*
 >
-> *Arbejdsformen: ét skridt ad gangen. Hvert skridt har Gør / Forventet /
+> *Arbejdsformen: hvert faseark starter med Teori om fasens komponenter og
+> deres samspil. Derefter tages ét skridt ad gangen med Gør / Forventet /
 > Hvorfor / Skriv. Beviset for et skridt er kørslen, ikke konfigurationen, og
 > det lægges i `docs/bevis/fase-N/`. Skriv en linje i `docs/logbog.md` om hvad
 > der blev gjort og hvorfor.*

@@ -167,3 +167,18 @@ forløbet og bruge det til samtaler.
 - Bevis: login (ingen fil endnu); det egentlige bevis på at konfigurationen
   kommer fra git ligger i trin 6.
 - Næste: trin 6 – systembeskeden på forsiden, skærmbillede og `jcasc-logs.txt`.
+
+### 2026-12-04 – Dokumentationen afstemt med den nye jobsituation
+- Byggede: README beskriver nu laboratoriet som forberedelse og referenceværk
+  til den nye rolle. Hvert faseark har fået et teoriafsnit om fasens
+  komponenter og deres samspil, og AGENTS.md, PLAN.md og TODO.md peger på den
+  samme aktuelle tilstand. Fremtidige commits får traileren
+  `Assisted-by: Codex (deepseek-flash)` gennem en tracked `commit-msg`-hook.
+- Drillede: AGENTS.md pegede stadig på installation som næste skridt, mens
+  Jenkins allerede kørte. Fase 0 var samtidig markeret færdig uden bevaret
+  bevis, rollback-dry-run eller selvtest. Den er nu beskrevet som gennemført i
+  praksis med dokumentationsgæld i stedet for formelt lukket.
+- Bevis: `git diff`, fasearkene og de indtil nu gemte filer under
+  `docs/bevis/fase-1/`.
+- Næste: trin 6 – bekræft systembeskeden fra git og gem skærmbillede samt
+  `jcasc-logs.txt`.

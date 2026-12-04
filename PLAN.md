@@ -1,11 +1,15 @@
 # Plan – Jenkins & Kubernetes-laboratorium (UFST JaaS / SRE)
 
+> **Formålet:** at forberede mig til DevOps/SRE-rollen og skabe et personligt
+> referenceværk for Jenkins, JCasC, Kubernetes og tilhørende drift.
+>
 > **Målet lige nu:** et kørende Jenkins i k3s, konfigureret fra git med JCasC.
 > Resten af opslagets emner (pipelines, agent-pods, Gitea, Vault, test) kommer
 > bagefter i samme stil: ét skridt ad gangen.
 >
 > **Kilder:** [`Opslag`](Opslag) ·
 > [`2026-09-22_ufst-2-jenkins.toml`](2026-09-22_ufst-2-jenkins.toml)
+> (kompetencebaseline og erfaringsgrundlag)
 
 ## Sådan arbejder vi
 
@@ -23,14 +27,15 @@ Der er to begreber, der går igen:
 - **Bevis** er den *kørsel*, der viser at skridtet virker — ikke
   konfigurationen. `helm-values.yaml` er input; beviset er, at Jenkins starter
   ud fra den.
+
 - **Selvtest** er spørgsmål i fase-arket, som du besvarer med egne ord til sidst
-  i fasen. Det er ikke en eksamen — det er aktiv genkaldelse, og det er de
-  spørgsmål, der kommer til en samtale.
+  i fasen. Det er ikke en eksamen — det er aktiv genkaldelse og de spørgsmål,
+  du skal kunne forklare i den nye rolle.
 
 Du behøver ikke læse hele planen. Du bruger kun:
 
 1. **Denne fil** til overblikket og til at se, hvor du er.
-2. **Ét fase-ark** i `docs/faser/` ad gangen — der står skridtene.
+2. **Ét fase-ark** i `docs/faser/` ad gangen — der står teori og skridt.
 
 Og vi dokumenterer løbende tre steder:
 
@@ -56,7 +61,7 @@ vilje, så planen ikke vokser foran arbejdet.
 
 | Fase | Tema | Ark | Status |
 | --- | --- | --- | --- |
-| 0 | Miljø, git og grundlag | [fase-0.md](docs/faser/fase-0.md) | færdig |
+| 0 | Miljø, git og grundlag | [fase-0.md](docs/faser/fase-0.md) | gennemført; dokumentation mangler |
 | 1 | Jenkins på k3s med JCasC | [fase-1.md](docs/faser/fase-1.md) | i gang |
 | 2 | Pipelines og shared libraries | – | senere |
 | 3 | Kubernetes-agenter og container-images | – | senere |
@@ -64,7 +69,7 @@ vilje, så planen ikke vokser foran arbejdet.
 | 5 | Kvalitet og artefakter (SonarQube, registry) | – | senere |
 | 6 | Secrets og adgangsstyring (Vault) | – | senere |
 | 7 | Drift, overvågning og fejlfinding | – | senere |
-| 8 | Portefølje og interviewedemo | – | senere |
+| 8 | Driftsdemo og vidensdeling | – | senere |
 | 9 | Rancher og VM-drift (valgfri) | – | senere |
 
 ## Krav fra opslaget → hvor de dækkes
@@ -148,7 +153,7 @@ fase-arket, når vi starter fasen.
   privilege og image-scanning.
 - **Fase 7 – Drift:** overvågning, alarmer, runbooks og planlagte game days
   (fx `OOMKilled` agent-pod, node `NotReady`, PVC fuld, JCasC-drift).
-- **Fase 8 – Portefølje:** arkitekturdokument, demo-script og mapping til CV og
-  opslag.
+- **Fase 8 – Driftsdemo og vidensdeling:** arkitekturdokument, demo-script og
+  mapping til CV, arbejdsopgaver og den interne JaaS-platform.
 - **Fase 9 – Rancher og VM (valgfri):** Rancher på k3s og en lokal Linux-VM, så
   "Rancher Kubernetes" og "vSphere"-kravene også er dækket.

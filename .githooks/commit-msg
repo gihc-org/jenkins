@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+commit_msg_file="${1:?commit message file is required}"
+trailer="Assisted-by: Codex (deepseek-flash)"
+
+git interpret-trailers --in-place --if-exists addIfDifferent \
+  --trailer "$trailer" "$commit_msg_file"

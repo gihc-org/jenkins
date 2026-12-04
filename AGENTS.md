@@ -4,11 +4,12 @@ Instructions for coding agents working in this repository.
 
 ## What this repo is
 
-A **learning and portfolio lab**: a miniature "Jenkins as a Service" (JaaS)
-platform built on a single-node **k3s** cluster on this machine. It exists so
-the owner can refresh hands-on Jenkins skills (pipelines, JCasC, Kubernetes
-integration, SRE-style troubleshooting) ahead of interviews for a
-DevOps/SRE role focused on Jenkins + JCasC + Kubernetes.
+A **learning and preparation lab**: a miniature "Jenkins as a Service" (JaaS)
+platform built on a single-node **k3s** cluster on this machine. The owner has
+accepted a DevOps/SRE role focused on Jenkins + JCasC + Kubernetes and uses the
+lab to refresh, document and explain hands-on skills (pipelines, JCasC,
+Kubernetes integration and SRE-style troubleshooting) before and during the
+role.
 
 Context lives in two source files – read them before making design choices:
 
@@ -21,16 +22,21 @@ Context lives in two source files – read them before making design choices:
 phase table, the requirement mapping, rollback and definition of done. Every
 task must map to a phase; if one does not, say so before proceeding.
 
-The actual hand-holding lives in `docs/faser/fase-N.md`: a numbered list of
-small steps, each with **Gør / Forventet / Hvorfor / Skriv**. Work one step at a
-time and keep those four parts distinct — the owner has asked explicitly for
-this pacing and for continuous documentation of what was done and why.
-Configuration files are input, not evidence; **Bevis** is the run/output.
+The actual hand-holding lives in `docs/faser/fase-N.md`. Each phase starts with
+a **Teori** section that explains the phase's components and how they work
+together. It is followed by a numbered list of small steps, each with
+**Gør / Forventet / Hvorfor / Skriv**. Work one step at a time and keep those
+four parts distinct — the owner has asked explicitly for this pacing and for
+continuous documentation of what was done and why. Configuration files are
+input, not evidence; **Bevis** is the run/output.
 
-Current state: Phase 0 is done. Phase 1 is in progress — `helm template`
-validates clean with pinned chart/image versions, the admin secret exists, and
-installing Jenkins is the next step (Phase 1 step 3). `pipelines/`,
-`shared-library/`, `apps/` and `tests/` are not built yet.
+Current state: the Phase 0 environment is established, but its worksheet still
+lacks archived evidence, rollback dry-run output and self-test answers, so
+`PLAN.md` records documentation debt. Phase 1 is in progress: steps 1–5 are
+complete with Jenkins deployed, the admin secret present, and `jenkins-0`
+running `2/2`. Step 6 is next: prove the system message comes from git and
+capture the JCasC log. `pipelines/`, `shared-library/`, `apps/` and `tests/` are
+not built yet.
 
 ## Environment facts
 
@@ -158,6 +164,15 @@ Put new work in the directory that matches its kind, following the tree in
 
 - Small, focused commits with messages that state the phase, e.g.
   `fase 1: JCasC-basis for Jenkins-controller`.
+- Every commit must end with this trailer:
+
+  ```text
+  Assisted-by: Codex (deepseek-flash)
+  ```
+
+  The tracked `.githooks/commit-msg` hook adds it automatically without
+  duplicating an existing identical trailer. Enable the hook once in each
+  clone with `git config core.hooksPath .githooks`.
 - One issue per phase milestone when working with a tracker.
 - Phase 0 is committed. Keep using phase-prefixed messages, e.g. a phase-1
   follow-up would be `fase 1: verificér JCasC mod live chart`.
