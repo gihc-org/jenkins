@@ -210,3 +210,11 @@ forløbet og bruge det til samtaler.
   `kubectl get`-kald med midlertidig adgang.
 - Næste: kør rollback-scriptet med `--dry-run`, gem outputtet, og besvar
   Fase 0-selvtesten.
+
+### 2026-12-04 – Handover-prompt opdateret
+- Byggede: TODO's start-prompt beskriver nu den bootstrappede erstatningsmaskine,
+  det gemte Fase 0-bevis, rollback-dry-run og den korrekte genstart af Fase 1.
+- Drillede: den gamle prompt kunne få en ny session til at tro, at Jenkins allerede
+  kørte på den aktive maskine, eller at Fase 1 skulle genoptages ved trin 6.
+- Bevis: `TODO.md` og `git diff`.
+- Næste: Fase 0 rollback-dry-run og selvtest.

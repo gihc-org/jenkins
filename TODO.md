@@ -68,32 +68,42 @@ beviserne skal genskabes på den nye maskine.
 
 ## Start-prompt til næste session
 
-> *"Læs `~/projects/jenkins/PLAN.md`, `TODO.md` og `docs/faser/fase-1.md`.
-> Projektet er flyttet til en ny laptop. Fase 0 er genopbygget med k3s,
-> kubectl, Helm, kubeconfig og fem namespaces; næste skridt er rollback-dry-run
-> og selvtest.*
+> *"Læs `~/projects/jenkins/PLAN.md`, `TODO.md`, `README.md`,
+> `docs/faser/fase-0.md` og derefter `docs/faser/fase-1.md`, før du ændrer
+> noget. Tjek først `git status`, arbejd på `trunk`, og start kun med et rent
+> arbejdstræ.*
 >
-> *Status: Den oprindelige maskine nåede Fase 1, trin 1–5, med pinnede
-> chart/image-versioner og et kørende Jenkins. Den nye maskine har Kubernetes-
-> fundamentet, men endnu ikke Jenkins. Efter Fase 0 gentages Fase 1 fra trin 1;
-> secret, PVC og release skal oprettes på ny.*
+> *Aktuel status: Projektet kører nu på en erstatningsmaskine med Debian 13,
+> x86_64 og 3,7 GiB RAM. Fase 0 er genopbygget med k3s/kubectl v1.37.3, Helm
+> v3.22.1, en Ready node, fungerende systempods, fem namespaces, kubeconfig og
+> `*.lab.local` i `/etc/hosts`. Beviset ligger i `docs/bevis/fase-0/`.*
 >
-> *Arbejdsformen: hvert faseark starter med Teori om fasens komponenter og
-> deres samspil. Derefter tages ét skridt ad gangen med Gør / Forventet /
-> Hvorfor / Skriv. Beviset for et skridt er kørslen, ikke konfigurationen, og
-> det lægges i `docs/bevis/fase-N/`. Skriv en linje i `docs/logbog.md` om hvad
-> der blev gjort og hvorfor.*
+> *Næste opgave er Fase 0's sidste runtime-kontrol: Kør
+> `./lab/k3s/rollback.sh --dry-run`, vis outputtet, og gem det uændret i
+> `docs/bevis/fase-0/rollback-dryrun.txt`. Dry-run må ikke ændre klyngen.
+> Spørg om lov, før nogen form for rigtig rollback køres. Derefter præsenteres
+> selvtest-spørgsmålene i fasearket; ejeren svarer selv og med egne ord. Opdatér
+> først PLAN.md til Fase 0 færdig, når både dry-run-bevis, selvtest, logbog og
+> commit er på plads.*
 >
-> *Praktisk: agentens shell har som standard ingen netadgang, så den kan ikke
-> selv nå k3s-API'et på `127.0.0.1:6443` eller hente fra nettet. Enten kører jeg
-> klynge-kommandoerne i min egen terminal og giver output videre, eller jeg slår
-> netadgang til med `[sandbox_workspace_write] network_access = true` i
-> `~/.codex/config.toml`; se `AGENTS.md` under "Environment facts".*
+> *Fase 1 skal derefter startes fra trin 1, ikke trin 6. Den oprindelige maskine
+> nåede trin 1–5 med chart 5.9.68, controller `2.580.1-jdk21` og agent
+> `3385.vf1123fb_515da_-1-jdk21`, men erstatningsmaskinen har endnu ingen
+> Jenkins-secret, PVC eller Helm-release. Gamle Fase 1-beviser er historiske og
+> skal genskabes. Det samme gælder `rendered.yaml`, som også kan ændre én linje
+> på grund af det tilfældige navn på Helm-testpodden.*
 >
-> *Klyngen er en enkelt-node k3s på denne maskine. Control plane kører som
-> host-processer i `/usr/local/bin/k3s server`, ikke som pods — se
-> `docs/arkitektur.md`. Der er ingen Docker-daemon; image-builds sker senere
-> med Kaniko i pods.*
+> *Arbejdsformen er ét skridt ad gangen. Hvert faseark starter med Teori om
+> komponenterne og deres samspil, derefter følger Gør / Forventet / Hvorfor /
+> Skriv. Kørslen er beviset, ikke konfigurationen. Læg nyt output i
+> `docs/bevis/fase-N/`, skriv en kort linje i `docs/logbog.md`, og commit med
+> fasepræfiks. `.githooks/commit-msg` tilføjer traileren
+> `Assisted-by: Codex (deepseek-flash)`.*
 >
-> *Arbejd på `trunk`. Tjek `git status` først — træet skal være rent, før vi går
-> videre."*
+> *Maskinen har begrænset RAM. Tjek `free -h`, luk tunge programmer før Jenkins,
+> og juster ikke ressourcer uden at forklare konsekvenserne. Der er ingen
+> Docker-daemon; image-builds skal senere ske med Kaniko eller BuildKit i pods.*
+>
+> *Agentens sandkasse kan ikke nå k3s-API'et på `127.0.0.1:6443` eller internettet
+> som standard. Brug læsende klyngekommandoer med midlertidig adgang, eller lad
+> ejeren køre dem i sin terminal og give output videre."*
