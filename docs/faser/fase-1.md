@@ -7,9 +7,10 @@ fra git via JCasC. Når fasen er slut, kan vi slette deploymentet og bygge det o
 igen fra git alene — uden at klikke i UI'et.
 
 > **Maskinskifte:** Trin 1–5 blev gennemført på den oprindelige laptop. Den
-> aktuelle maskine har hverken klynge, kubeconfig, admin-secret eller PVC.
-> Gennemfør [Fase 0](fase-0.md) og gentag derefter trin 1–5 her, før trin 6
-> forsøges. De gamle beviser dokumenterer stadig den oprindelige maskine.
+> aktuelle maskine har nu klynge og kubeconfig, men hverken admin-secret, PVC
+> eller Jenkins-release. Luk [Fase 0](fase-0.md) og gentag derefter trin 1–5
+> her, før trin 6 forsøges. De gamle beviser dokumenterer stadig den oprindelige
+> maskine.
 
 ## Teori
 

@@ -1,0 +1,12 @@
+# Captured 2026-12-04 during verification of the replacement host.
+# git log --oneline -10
+2326e3f fase 0: dokumentér ny maskine og forudsætninger
+f48523f fase 1: afstem dokumentation og tilføj fasetecori
+6349a06 docs: handover-prompt til næste session og netadgang i TODO
+5fa8e9b fase 1: trin 5 gennemført og trin 6 rettet
+f86aa2d docs: skriv ned hvordan agentens shell får netadgang
+09f01eb fase 1: bekræft at podden kører det pinnede image
+04eed63 fase 1: trin 4 gennemført - podden er 2/2 Running
+d4a28eb fase 1: trin 3 gennemført og dokumenteret
+4329981 chore: ret AGENTS.md til de faktiske miljøfakta og udelad PDF'er
+0587c92 docs: secrets nu og i produktion, og ret datastore-linjen

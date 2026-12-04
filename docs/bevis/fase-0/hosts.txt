@@ -1,0 +1,4 @@
+# Captured 2026-12-04 during verification of the replacement host.
+# rg -n 'lab\.local|Jenkins-laboratorium' /etc/hosts
+9:# Jenkins-laboratorium
+10:127.0.0.1 jenkins.lab.local gitea.lab.local vault.lab.local sonarqube.lab.local

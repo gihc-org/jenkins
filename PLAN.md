@@ -49,15 +49,15 @@ Og vi dokumenterer løbende tre steder:
 
 | | |
 | --- | --- |
-| **Fase** | 0 – genopbygning på erstatningsmaskinen |
+| **Fase** | 0 – lukning efter genopbygning på erstatningsmaskinen |
 | **Arbejdsark** | [README.md](README.md) og [docs/faser/fase-0.md](docs/faser/fase-0.md) |
-| **Næste skridt** | Installér `kubectl` og kør `./lab/k3s/bootstrap.sh --with-hosts` |
-| **Færdig når** | Noden er `Ready`, systempods kører, og `~/.kube/config` findes |
+| **Næste skridt** | Kør `./lab/k3s/rollback.sh --dry-run` og gem outputtet |
+| **Færdig når** | Dry-run er bevaret, selvtesten er besvaret, og ændringen er committet |
 
 Den oprindelige maskine nåede Fase 1, trin 1–5. De beviser og afkrydsninger
-beskriver stadig den maskine. Erstatningsmaskinen har hverken k3s, `kubectl`,
-Helm eller kubeconfig, så Fase 1 skal genoptages fra trin 1 efter en ny Fase 0.
-Jenkins' admin-secret, PVC og Helm-release findes ikke på den nye maskine.
+beskriver stadig den maskine. Erstatningsmaskinen har nu k3s, `kubectl`, Helm,
+kubeconfig og de fem namespaces. Jenkins' admin-secret, PVC og Helm-release
+findes ikke, så Fase 1 skal genoptages fra trin 1 efter Fase 0.
 
 ## Faserne
 
@@ -66,7 +66,7 @@ vilje, så planen ikke vokser foran arbejdet.
 
 | Fase | Tema | Ark | Status |
 | --- | --- | --- | --- |
-| 0 | Miljø, git og grundlag | [fase-0.md](docs/faser/fase-0.md) | skal genopbygges på ny maskine |
+| 0 | Miljø, git og grundlag | [fase-0.md](docs/faser/fase-0.md) | miljø genopbygget; rollback og selvtest mangler |
 | 1 | Jenkins på k3s med JCasC | [fase-1.md](docs/faser/fase-1.md) | afventer ny Fase 0 |
 | 2 | Pipelines og shared libraries | – | senere |
 | 3 | Kubernetes-agenter og container-images | – | senere |

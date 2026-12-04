@@ -30,13 +30,13 @@ four parts distinct — the owner has asked explicitly for this pacing and for
 continuous documentation of what was done and why. Configuration files are
 input, not evidence; **Bevis** is the run/output.
 
-Current state: the checkout has moved to a replacement laptop. The original
-host completed Phase 1 steps 1–5, but the current host has no k3s, `kubectl`,
-Helm, `~/.kube/config`, Jenkins admin secret, Helm release or PVC. Rebuild
-Phase 0 on this host before continuing. After bootstrap, repeat Phase 1 steps
-1–5 and regenerate their evidence. The earlier run remains historical evidence
-for the original host. `pipelines/`, `shared-library/`, `apps/` and `tests/` are
-not built yet.
+Current state: the replacement laptop has been bootstrapped. Its single k3s node
+is Ready, system pods are running, the five lab namespaces exist, and the
+current evidence is captured under `docs/bevis/fase-0/`. Phase 0 is open only
+for the rollback dry-run and self-test answers. The original host completed
+Phase 1 steps 1–5, but the replacement host has no Jenkins admin secret, Helm
+release or PVC. After closing Phase 0, repeat Phase 1 steps 1–5 here.
+`pipelines/`, `shared-library/`, `apps/` and `tests/` are not built yet.
 
 ## Environment facts
 
@@ -46,9 +46,9 @@ heavier alternatives without asking.
 - Current replacement host, checked 2026-12-04: Debian GNU/Linux 13
   (`trixie`), `x86_64`, 3.7 GiB RAM (~1 GiB available), and ~30 GiB free on the
   workspace filesystem.
-- Not installed on the replacement host: `k3s`, `kubectl`, `helm` and
-  `~/.kube/config`. `kubectl` must be installed before `bootstrap.sh`;
-  `bootstrap.sh` installs k3s and Helm.
+- Installed on the replacement host: k3s and kubectl `v1.37.3`, Helm `v3.22.1`
+  in `~/.local/bin`, and `~/.kube/config` pointing to
+  `https://127.0.0.1:6443`.
 - Original design baseline: Linux Mint 22.3, 8 CPUs, 7 GiB RAM. Some captured
   evidence and architecture examples describe that original host and must not
   be treated as current machine facts.

@@ -1,0 +1,11 @@
+# Captured 2026-12-04 during verification of the replacement host.
+# kubectl get pods -A -o wide
+NAMESPACE     NAME                                      READY   STATUS      RESTARTS        AGE     IP          NODE            NOMINATED NODE   READINESS GATES
+kube-system   coredns-b665f9f77-8tg87                   1/1     Running     0               5m21s   10.42.0.6   kristian-80xr   <none>           <none>
+kube-system   helm-install-gateway-api-crd-dvkhp        0/1     Completed   0               5m21s   10.42.0.2   kristian-80xr   <none>           <none>
+kube-system   helm-install-traefik-crd-djwkd            0/1     Completed   0               5m19s   10.42.0.3   kristian-80xr   <none>           <none>
+kube-system   helm-install-traefik-ptxr8                0/1     Completed   2 (4m47s ago)   5m19s   10.42.0.5   kristian-80xr   <none>           <none>
+kube-system   local-path-provisioner-56c6584955-scxjh   1/1     Running     0               5m21s   10.42.0.4   kristian-80xr   <none>           <none>
+kube-system   metrics-server-7ff696777f-sv686           1/1     Running     0               5m21s   10.42.0.7   kristian-80xr   <none>           <none>
+kube-system   svclb-traefik-ab9e9a56-jk9bm              2/2     Running     0               4m33s   10.42.0.8   kristian-80xr   <none>           <none>
+kube-system   traefik-587fc9b5d6-kw857                  1/1     Running     0               4m33s   10.42.0.9   kristian-80xr   <none>           <none>

@@ -1,0 +1,12 @@
+# Captured 2026-12-04 during verification of the replacement host.
+# kubectl get namespaces
+NAME              STATUS   AGE
+default           Active   5m32s
+gitea             Active   5m23s
+jenkins           Active   5m24s
+kube-node-lease   Active   5m32s
+kube-public       Active   5m32s
+kube-system       Active   5m32s
+monitoring        Active   5m20s
+registry          Active   5m22s
+vault             Active   5m21s

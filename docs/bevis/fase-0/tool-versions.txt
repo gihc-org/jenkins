@@ -1,0 +1,16 @@
+# Captured 2026-12-04 during verification of the replacement host.
+
+# command -v k3s kubectl helm
+/usr/local/bin/k3s
+/usr/local/bin/kubectl
+/home/kristiannj/.local/bin/helm
+
+# k3s --version
+k3s version v1.37.3+k3s1 (77c47460)
+
+# kubectl version --client
+Client Version: v1.37.3
+Kustomize Version: v5.8.1
+
+# helm version
+version.BuildInfo{Version:"v3.22.1", GitCommit:"d6c1a0e4027caa6abc7892e7ea9f0cda7447baa3", GitTreeState:"clean", GoVersion:"go1.26.9"}

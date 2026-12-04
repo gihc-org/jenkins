@@ -197,3 +197,16 @@ forløbet og bruge det til samtaler.
   ændringerne uden at kræve en klynge.
 - Næste: installér `kubectl`, kør `./lab/k3s/bootstrap.sh --with-hosts`, og gem
   de nye Fase 0-beviser.
+
+### 2026-12-04 – Fase 0 genopbygget på erstatningsmaskinen
+- Byggede: k3s og kubectl `v1.37.3`, Helm `v3.22.1`, kubeconfig, Traefik,
+  coredns, metrics-server, local-path-provisioner og de fem lab-namespaces på
+  den nye Debian-maskine.
+- Tjekket: noden `kristian-80xr` er `Ready`, og de rå outputs ligger i
+  `docs/bevis/fase-0/`. De to `Completed` Helm-installationspods er afsluttede
+  engangsjob, ikke fejl.
+- Drillede: k3s-API'et på loopback er fortsat blokeret i agentens
+  standardsandkasse. Verifikationen blev derfor kørt som læsende
+  `kubectl get`-kald med midlertidig adgang.
+- Næste: kør rollback-scriptet med `--dry-run`, gem outputtet, og besvar
+  Fase 0-selvtesten.

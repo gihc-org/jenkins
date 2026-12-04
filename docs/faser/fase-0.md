@@ -1,11 +1,9 @@
-# Fase 0 – Miljø, git og grundlag 🔄 skal gennemføres på ny maskine
+# Fase 0 – Miljø, git og grundlag 🔄 miljø genopbygget; lukning mangler
 
 Tilbage til [PLAN.md](../../PLAN.md). Fasen blev gennemført på den oprindelige
-laptop, men projektet er flyttet. Erstatningsmaskinen har hverken k3s,
-`kubectl`, Helm eller `~/.kube/config`, så runtime-delen skal køres igen.
-
-Start med [README.md](../../README.md#forudsætninger-og-ny-maskine), som
-beskriver forudsætningerne og installationen af `kubectl`.
+laptop, og runtime-delen er nu genopbygget på erstatningsmaskinen. Noden er
+`Ready`, systempods kører, de fem namespaces findes, og kubeconfig peger på den
+nye lokale k3s.
 
 ## Mål
 
@@ -45,15 +43,16 @@ mens scripts og YAML alene er input.
 ## Opgaver
 
 - [x] Projekt og git-historik er flyttet til erstatningsmaskinen
-- [ ] Kontroller `curl`, `openssl`, `git` og `kubectl`
-- [ ] Installér `kubectl`, hvis den mangler
-- [ ] Kør `./lab/k3s/bootstrap.sh --with-hosts`
-- [ ] Bekræft med `kubectl get nodes` og `kubectl get pods -A`
-- [ ] Bekræft at `~/.kube/config` blev oprettet
+- [x] Kontroller `curl`, `openssl`, `git` og `kubectl`
+- [x] Installér `kubectl`
+- [x] Kør `./lab/k3s/bootstrap.sh --with-hosts`
+- [x] Bekræft med `kubectl get nodes` og `kubectl get pods -A`
+- [x] Bekræft at `~/.kube/config` blev oprettet
+- [x] Gem værktøjsversioner, node-, pods-, namespaces-, hosts- og kubeconfig-bevis
 - [ ] Rollback med `--dry-run` dokumenteret med rå output (se nedenfor)
 - [ ] Selvtest besvaret med egne ord
 
-Fang det sidste, så fasen er dokumenteret færdig:
+Beviset kan genskabes med:
 
 ```bash
 mkdir -p docs/bevis/fase-0
@@ -68,21 +67,22 @@ git log --oneline            > docs/bevis/fase-0/git-log.txt
 Beviset er **kørslen**, ikke scriptet: `docs/bevis/fase-0/nodes.txt` skal vise
 noden som `Ready`, og `pods.txt` skal vise systempods som `Running`.
 
-Miljøopbygningen blev gennemført på den oprindelige maskine, men følgende rå
-beviser blev ikke bevaret i git:
+Den nye maskines kørsel er dokumenteret i:
 
-- Node klar (`Ready`) og systempods (`Running`): historisk bekræftet, men
-  `docs/bevis/fase-0/` findes ikke.
-- Helm-version: den historiske version blev noteret, men der mangler et gemt
-  output fra `helm version`; den nye maskine har endnu ikke Helm.
-- Git-historik: kan genskabes med `git log --oneline`, men der mangler et
-  frosset bevis fra faseafslutningen.
-- Rollback: selve rollback-forløbet er beskrevet i `docs/logbog.md`
-  (2026-10-07), men den krævede `--dry-run`-udskrift er ikke gemt.
+- `docs/bevis/fase-0/nodes.txt` – noden `kristian-80xr` er `Ready`.
+- `docs/bevis/fase-0/pods.txt` – coredns, Traefik, metrics-server og
+  local-path-provisioner kører; Helm-installationsjobene er `Completed`.
+- `docs/bevis/fase-0/namespaces.txt` – alle fem lab-namespaces er `Active`.
+- `docs/bevis/fase-0/tool-versions.txt` – k3s/kubectl `v1.37.3` og Helm
+  `v3.22.1`.
+- `docs/bevis/fase-0/kubeconfig.txt` – kubeconfig er privat og peger på
+  `https://127.0.0.1:6443`.
+- `docs/bevis/fase-0/hosts.txt` – `*.lab.local`-posterne er til stede.
+- `docs/bevis/fase-0/git-log.txt` – det aktuelle git-grundlag.
 
-Erstatningsmaskinen skal producere nye, aktuelle beviser efter bootstrap.
-Historiske påstande og manglende beviser må ikke erstattes med konstrueret
-output.
+To `Completed` pods og to restarts på `helm-install-traefik` er en afsluttet
+installationssekvens, ikke kørende fejl. Fase 0 er stadig åben, fordi
+rollback-dry-run og selvtest mangler.
 
 ## Rollback
 

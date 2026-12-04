@@ -7,20 +7,17 @@ ny session kan komme i gang på et minut.
 
 ## Næste skridt
 
-**Ny maskine:** Installationen er flyttet fra den oprindelige laptop. Kør
-“Forudsætninger og ny maskine” i [`README.md`](README.md), installér `kubectl`,
-og kør derefter:
+**Fase 0, sidste runtime-kontrol:** Erstatningsmaskinen er bootstrappet, og
+beviset ligger i `docs/bevis/fase-0/`. Kør rollback-scriptet som dry-run:
 
 ```bash
-git config core.hooksPath .githooks
-./lab/k3s/bootstrap.sh --with-hosts
-kubectl get nodes
-kubectl get pods -A
+./lab/k3s/rollback.sh --dry-run
 ```
 
-Først når noden er `Ready`, og `~/.kube/config` findes, genskabes Fase 1 fra
-trin 1. Admin-secret, Helm-release, PVC og Jenkins-data findes kun på den gamle
-maskine og skal ikke forventes på den nye.
+Gem outputtet i `docs/bevis/fase-0/rollback-dryrun.txt`. Svar derefter på
+selvtesten i fasearket, før Fase 1 genoptages fra trin 1. Admin-secret,
+Helm-release, PVC og Jenkins-data findes kun på den gamle maskine og skal ikke
+forventes på den nye.
 
 Besluttet 2026-10-11: `controller.image.tag` er pinnet til `2.580.1-jdk21`
 (nyeste LTS = chartets `appVersion`) og agent-imaget tilsvarende. Tilbage som
@@ -66,21 +63,20 @@ beviserne skal genskabes på den nye maskine.
   `[sandbox_workspace_write] network_access = true` i `~/.codex/config.toml`
   (og `web_search = "live"` for websøgning). Opskriften står i `AGENTS.md`
   under "Environment facts".
-- Fase 0 skal gennemføres på den nye maskine. Den oprindelige kørsel er historik
-  og blev aldrig formelt lukket med bevis, rollback-dry-run og selvtest.
+- Fase 0's runtime er genopbygget og bevist på den nye maskine. Kun
+  rollback-dry-run og selvtest mangler for formel lukning.
 
 ## Start-prompt til næste session
 
 > *"Læs `~/projects/jenkins/PLAN.md`, `TODO.md` og `docs/faser/fase-1.md`.
-> Projektet er flyttet til en ny laptop, som endnu ikke har k3s, kubectl, Helm
-> eller kubeconfig. Vi skal først genskabe Fase 0 og derefter Fase 1.*
+> Projektet er flyttet til en ny laptop. Fase 0 er genopbygget med k3s,
+> kubectl, Helm, kubeconfig og fem namespaces; næste skridt er rollback-dry-run
+> og selvtest.*
 >
 > *Status: Den oprindelige maskine nåede Fase 1, trin 1–5, med pinnede
-> chart/image-versioner og et kørende Jenkins. Den nye maskine har ingen af
-> delene. Første opgave er at installere `kubectl`, køre
-> `./lab/k3s/bootstrap.sh --with-hosts` og bekræfte node, systempods og
-> `~/.kube/config`. Derefter gentages Fase 1 fra trin 1; secret, PVC og release
-> skal oprettes på ny.*
+> chart/image-versioner og et kørende Jenkins. Den nye maskine har Kubernetes-
+> fundamentet, men endnu ikke Jenkins. Efter Fase 0 gentages Fase 1 fra trin 1;
+> secret, PVC og release skal oprettes på ny.*
 >
 > *Arbejdsformen: hvert faseark starter med Teori om fasens komponenter og
 > deres samspil. Derefter tages ét skridt ad gangen med Gør / Forventet /
