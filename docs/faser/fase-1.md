@@ -198,11 +198,10 @@ der ikke er noget at tabe i laboratoriet.
 
 ### Trin 8 – luk fasen
 
-Selvtesten er ikke en formssag: svarene er det, der gør det muligt at forklare
-og forsvare arbejdet i den nye rolle. Logbogen svarer på *hvad og hvorfor*,
-`PLAN.md` holder status, og commit'en gør fasen efterprøvelig i historikken. Det
-er ikke dokumentation ovenpå arbejdet — det er den del af arbejdet, der gør det
-muligt at svare på "hvordan vidste du, at det virkede?".
+Forståelsesspørgsmålene er ikke en formssag: de korte svar bevarer den
+personlige genkaldelse, mens referencerne rummer den uddybende forklaring.
+Logbogen svarer på *hvad og hvorfor*, `PLAN.md` holder status, og commit'en gør
+fasen efterprøvelig i historikken.
 
 ### Sådan læser du `docs/bevis/fase-1/rendered.yaml`
 
@@ -580,7 +579,8 @@ du fasens rollback, som Definition of Done kræver.
 
 **Gør**
 
-1. Svar på selvtest-spørgsmålene nedenfor — med egne ord, i dette dokument.
+1. Svar kort på forståelsesspørgsmålene nedenfor med egne ord, og læg den
+   uddybende viden i `docs/referencer/`.
 2. Skriv en linje i `docs/logbog.md` om hvad der blev gjort og hvorfor.
 3. Sæt status i `PLAN.md` for Fase 1 til `færdig`.
 4. Commit: `git commit -m "fase 1: Jenkins kører med JCasC fra git"`
@@ -591,7 +591,7 @@ bevist.
 
 ---
 
-## Selvtest
+## Forståelsesspørgsmål
 
 Svar herunder, med egne ord, uden at slå op først.
 

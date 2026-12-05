@@ -4,12 +4,11 @@ Instructions for coding agents working in this repository.
 
 ## What this repo is
 
-A **learning and preparation lab**: a miniature "Jenkins as a Service" (JaaS)
-platform built on a single-node **k3s** cluster on this machine. The owner has
-accepted a DevOps/SRE role focused on Jenkins + JCasC + Kubernetes and uses the
-lab to refresh, document and explain hands-on skills (pipelines, JCasC,
-Kubernetes integration and SRE-style troubleshooting) before and during the
-role.
+A **learning and working-reference lab**: a miniature "Jenkins as a Service"
+(JaaS) platform built on a single-node **k3s** cluster on this machine. The
+owner works in a DevOps/SRE role focused on Jenkins + JCasC + Kubernetes and
+uses the lab to practise, document and look up hands-on solutions for
+pipelines, JCasC, Kubernetes integration and SRE-style troubleshooting.
 
 Context lives in two source files – read them before making design choices:
 
@@ -32,11 +31,12 @@ input, not evidence; **Bevis** is the run/output.
 
 Current state: the replacement laptop has been bootstrapped. Its single k3s node
 is Ready, system pods are running, the five lab namespaces exist, and the
-current evidence is captured under `docs/bevis/fase-0/`. Phase 0 is open only
-for the rollback dry-run and self-test answers. The original host completed
-Phase 1 steps 1–5, but the replacement host has no Jenkins admin secret, Helm
-release or PVC. After closing Phase 0, repeat Phase 1 steps 1–5 here.
-`pipelines/`, `shared-library/`, `apps/` and `tests/` are not built yet.
+current evidence is captured under `docs/bevis/fase-0/`. Phase 0 was closed
+2026-12-05 with a preserved rollback dry-run and answered understanding
+questions. The original host completed Phase 1 steps 1–5, but the replacement
+host has no Jenkins admin secret, Helm release or PVC. Phase 1 must therefore
+start again at step 1 here. `pipelines/`, `shared-library/`, `apps/` and `tests/`
+are not built yet.
 
 ## Environment facts
 
@@ -115,9 +115,12 @@ Put new work in the directory that matches its kind, following the tree in
 - `shared-library/` – Groovy shared library (`vars/` and `src/`).
 - `apps/` – small sample applications used as build targets.
 - `tests/` – JenkinsPipelineUnit tests for the shared library.
-- `docs/` – `arkitektur.md`, `runbooks/`, `logbog.md`.
+- `docs/referencer/` – durable, topic-based references for daily lookup. Each
+  document explains how a component works, how it is used in this lab, which
+  failure modes matter and which evidence supports it.
 - `docs/faser/fase-N.md` – the per-phase worksheet: task checklist, evidence
-  pointers and the owner's own self-test answers. This is where answers go.
+  pointers and short answers in the owner's own words, linked to the deeper
+  topic references.
   The sheets are built to PDF for reading away from the machine (PDFs are
   excluded in `.gitignore`, the recipe is not):
 
@@ -127,6 +130,9 @@ Put new work in the directory that matches its kind, following the tree in
   warns about them; that warning is expected.
 - `docs/bevis/fase-N/` – captured evidence (logs, rendered manifests,
   screenshots). Plain output; safe to commit, see `.gitignore`.
+- `docs/runbooks/` – diagnosis and recovery procedures for concrete operational
+  symptoms. Runbooks answer "what do I do now?", while references answer "how
+  does this work and why?".
 - `TODO.md` – the entry point for a new session: next step, known traps and a
   ready-to-paste start prompt. It deliberately does **not** repeat status; that
   lives in `PLAN.md`.
@@ -134,7 +140,13 @@ Put new work in the directory that matches its kind, following the tree in
 ## Conventions
 
 - Docs and commit-message prose: **Danish** (the owner's working language).
-- Code, identifiers, filenames, and code comments: **English**.
+- Code, identifiers and code comments: **English**.
+- Documentation filenames follow the existing Danish documentation structure
+  (`docs/faser`, `docs/referencer`, `docs/bevis`); code and configuration
+  filenames remain English.
+- Markdown is the canonical documentation format. AsciiDoc drafts may be kept
+  as source material, but canonical content must not be duplicated in two
+  formats.
 - Shell scripts: Bash, `set -euo pipefail`, idempotent where practical, and
   pass `shellcheck`.
 - YAML: 2-space indent; keep JCasC and Helm values separated by concern.

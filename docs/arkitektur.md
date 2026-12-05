@@ -1,8 +1,9 @@
 # Arkitektur
 
-Kort notatbog om, hvordan laboratoriets k3s-klynge hænger sammen. Skrevet mens
-tingene blev bygget, så begreber og beslutninger kan genlæses — og bruges til at
-svare på selvtest-spørgsmålene i `docs/faser/`.
+Kort notatbog om, hvordan laboratoriets k3s-klynge hænger sammen. Dokumentet
+beskriver den aktuelle arkitektur og de komponenter, som senere faser bygger
+oven på. Uddybende emneforklaringer og fejlfinding ligger i
+[`docs/referencer/`](referencer/README.md).
 
 ## Målarkitektur
 
@@ -37,6 +38,7 @@ senere faser; se fase-tabellen i `PLAN.md`.
 │   ├── arkitektur.md     # dette dokument
 │   ├── logbog.md         # hvad blev gjort, og hvorfor
 │   ├── faser/            # ét arbejdsark pr. fase: fase-0.md, fase-1.md, …
+│   ├── referencer/       # emneopdelt opslagsværk og fejlfinding
 │   ├── bevis/            # fase-N/ med logs, renderede manifester, skærmbilleder
 │   └── runbooks/         # fejlfindingstrin pr. game day (Fase 7)
 ├── lab/
@@ -67,7 +69,7 @@ træffer beslutninger, og et antal noder, der udfører arbejdet. En pod bliver
 altid placeret *på* en node — aldrig i tomme luft. Enkelt sagt: control plane er
 hjernen, noderne er musklerne.
 
-**I dette laboratorium er der præcis én node: denne laptop.** k3s er en
+**I dette laboratorium er der præcis én node: denne maskine.** k3s er en
 lettilgængelig distribution, hvor den samme maskine både kan være control plane
 og worker, og det er derfor, node-kolonnen `ROLES` viser `control-plane`. Ved en
 større opsætning ville man have separate control-plane-noder og worker-noder.
@@ -95,31 +97,31 @@ control plane ind i én binær og kører den som host-processer, så den optræd
 ### Node-objektet i API'et
 
 Noden findes også som et objekt i Kubernetes, og det er den registrering,
-`kubectl get nodes` læser. Den indeholder bl.a.:
+`kubectl get nodes` læser. Det aktuelle snapshot fra erstatningsmaskinen er
+kontrolleret 2026-12-04:
 
-```
-Name:                kristian-vivobook-go-e1504fa-e1504fa
-Roles:               control-plane
-Capacity/Allocatable: cpu 8 · memory 7378844Ki (~7 GiB) · pods 110 · ephemeral-storage ~486 GiB
-Labels:              kubernetes.io/hostname, kubernetes.io/os=linux, kubernetes.io/arch=amd64,
-                     node-role.kubernetes.io/control-plane=true, node.kubernetes.io/instance-type=k3s
-Annotation:          alpha.kubernetes.io/provided-node-ip = 192.168.0.133
-Kubelet Version:     v1.36.5+k3s1
-Container Runtime:   containerd://2.3.4-k3s1.36
-PodCIDR:             10.42.0.0/24
-```
+| Felt | Aktuel værdi |
+| --- | --- |
+| Navn | `kristian-80xr` |
+| Status og rolle | `Ready`, `control-plane` |
+| Kubernetes | `v1.37.3+k3s1` |
+| Intern IP | `192.168.0.165` |
+| OS og kernel | Debian GNU/Linux 13 `trixie`, `6.12.118+deb13-amd64` |
+| Container-runtime | `containerd://2.3.7-k3s1` |
 
-- **Capacity / Allocatable** er nodens resurser. Det er de tal, scheduleren
-  lægger pods ind i forhold til — og grunden til, at laboratoriet sætter
-  eksplicitte CPU-/hukommelsesgrænser: der er kun ~7 GiB at dele om.
-- **Labels** er hvordan man vælger noder. `kubernetes.io/hostname` er unik,
-  `node-role.kubernetes.io/control-plane` fortæller, at maskinen også er control
-  plane. En `nodeSelector` i et pod-manifest matcher på netop disse labels.
-- **PodCIDR** er det subnet, noden uddeler pod-IP'er fra. Alle pods på denne
-  node ligger i `10.42.0.0/24` — derfor har coredns `10.42.0.2` og traefik
-  `10.42.0.3`.
-- **STATUS `Ready`** betyder, at kubelet melder ind, at noden er sund og kan
-  tage imod nye pods. Er den `NotReady`, bliver der ikke planlagt nye pods.
+Hostens samlede RAM er cirka 3,7 GiB. Det er mindre end den oprindelige maskines
+7 GiB og er grunden til, at laboratoriet sætter eksplicitte CPU- og
+hukommelsesgrænser på Jenkins og agent-pods.
+
+- **Capacity / Allocatable** er nodens resurser og de tal, scheduleren lægger
+  pods ind i forhold til. Brug `kubectl describe node` for de aktuelle værdier.
+- **Labels** er hvordan man vælger noder. `kubernetes.io/hostname` er unik, og
+  `node-role.kubernetes.io/control-plane` fortæller, at maskinen også er
+  control plane. En `nodeSelector` i et pod-manifest matcher disse labels.
+- **PodCIDR** er det subnet, noden uddeler pod-IP'er fra. Beviset viser
+  pod-IP'er i `10.42.0.0/24`.
+- **STATUS `Ready`** betyder, at kubelet melder, at noden er sund og kan tage
+  imod nye pods. Er den `NotReady`, bliver der ikke planlagt nye pods.
 
 ### Fra en node til flere
 
@@ -136,6 +138,23 @@ kubectl describe node                 # kapacitet, labels, pods, events
 kubectl get pods -A -o wide           # NODE-kolonnen viser, hvor hver pod kører
 ps -ef | grep '[k]3s server'          # control plane som host-proces
 ss -ltnp | grep 6443                  # apiserver-lytteren
+```
+
+### Historisk snapshot fra den oprindelige maskine
+
+Følgende var gældende før maskinskiftet. Tallene og navnene er bevaret som
+historik og må ikke læses som aktuelle maskinfakta:
+
+```text
+Name:                kristian-vivobook-go-e1504fa-e1504fa
+Roles:               control-plane
+Capacity/Allocatable: cpu 8 · memory 7378844Ki (~7 GiB) · pods 110 · ephemeral-storage ~486 GiB
+Labels:              kubernetes.io/hostname, kubernetes.io/os=linux, kubernetes.io/arch=amd64,
+                     node-role.kubernetes.io/control-plane=true, node.kubernetes.io/instance-type=k3s
+Annotation:          alpha.kubernetes.io/provided-node-ip = 192.168.0.133
+Kubelet Version:     v1.36.5+k3s1
+Container Runtime:   containerd://2.3.4-k3s1.36
+PodCIDR:             10.42.0.0/24
 ```
 
 ## Java: tre runtimes, tre steder

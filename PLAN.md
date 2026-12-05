@@ -22,26 +22,32 @@ Vi tager **ét skridt ad gangen**, og hvert skridt siger fire ting:
 | **Hvorfor** | én sætning, så du kan huske og forklare det bagefter |
 | **Skriv** | hvad der noteres, og hvor |
 
-Der er to begreber, der går igen:
+Der er tre begreber, der går igen:
 
 - **Bevis** er den *kørsel*, der viser at skridtet virker — ikke
   konfigurationen. `helm-values.yaml` er input; beviset er, at Jenkins starter
   ud fra den.
 
-- **Selvtest** er spørgsmål i fase-arket, som du besvarer med egne ord til sidst
-  i fasen. Det er ikke en eksamen — det er aktiv genkaldelse og de spørgsmål,
-  du skal kunne forklare i den nye rolle.
+- **Forståelsesspørgsmål** er spørgsmål i fase-arket, som du besvarer kort med
+  egne ord til sidst i fasen. De bevarer den personlige genkaldelse og linker
+  til den uddybende reference.
+
+- **Reference** er en varig, emneopdelt forklaring, som kan slås op uafhængigt
+  af fasen. Den beskriver samspil, beslutninger, fælder og kommandoer.
 
 Du behøver ikke læse hele planen. Du bruger kun:
 
 1. **Denne fil** til overblikket og til at se, hvor du er.
 2. **Ét fase-ark** i `docs/faser/` ad gangen — der står teori og skridt.
+3. **Én reference** i `docs/referencer/`, når et begreb skal forstås dybere
+   eller bruges under fejlfinding.
 
-Og vi dokumenterer løbende tre steder:
+Og vi dokumenterer løbende fire steder:
 
 | Hvor | Hvad |
 | --- | --- |
-| `docs/faser/fase-N.md` | Skridtene: afkrydsning, bevis og dine egne svar. |
+| `docs/faser/fase-N.md` | Skridtene: afkrydsning, bevis og korte svar i egne ord. |
+| `docs/referencer/` | Varig viden om emner, beslutninger, fælder og fejlfinding. |
 | `docs/bevis/fase-N/` | Det rå output, der beviser at skridtet virkede. |
 | `docs/logbog.md` | Korte, daterede noter om *hvad* vi gjorde og *hvorfor*. |
 
@@ -52,12 +58,12 @@ Og vi dokumenterer løbende tre steder:
 | **Fase** | 1 – Jenkins på k3s med JCasC |
 | **Arbejdsark** | [docs/faser/fase-1.md](docs/faser/fase-1.md) |
 | **Næste skridt** | Trin 1: validér Jenkins-konfigurationen med `helm template` |
-| **Færdig når** | Trin 1–8 er bevist, selvtesten er besvaret, og rollback er afprøvet med `--dry-run` |
+| **Færdig når** | Trin 1–8 er bevist, forståelsesspørgsmålene er besvaret, og rollback er afprøvet med `--dry-run` |
 
 Den oprindelige maskine nåede Fase 1, trin 1–5. De beviser og afkrydsninger
 beskriver stadig den maskine. Erstatningsmaskinen har nu k3s, `kubectl`, Helm,
 kubeconfig og de fem namespaces. Jenkins' admin-secret, PVC og Helm-release
-findes ikke, så Fase 1 skal genoptages fra trin 1 efter Fase 0.
+findes ikke, så Fase 1 starter ved trin 1.
 
 ## Faserne
 
@@ -141,8 +147,9 @@ Kort version — resten står i [`docs/arkitektur.md`](docs/arkitektur.md):
 - der står en linje i `docs/logbog.md` om hvad der blev gjort og hvorfor,
 - og ændringen er committet med en fase-prefixet besked.
 
-**En fase** er færdig, når hele arket er fyldt ud, selvtest-spørgsmålene er
-besvaret med egne ord, og fasens rollback er afprøvet med `--dry-run`.
+**En fase** er færdig, når hele arket er fyldt ud, forståelsesspørgsmålene er
+besvaret kort med egne ord, den uddybende viden er placeret i referencerne, og
+fasens rollback er afprøvet med `--dry-run`.
 
 ## Fase-detaljer (reference for senere)
 

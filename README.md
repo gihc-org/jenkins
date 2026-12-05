@@ -1,9 +1,9 @@
 # Jenkins & Kubernetes-laboratorium
 
-Dette repo er mit forberedelses- og referenceprojekt til rollen som DevOps
-Operations Engineer / SRE med fokus på Jenkins as a Service (JaaS). Jeg har fået
-stillingen og bruger laboratoriet til at genopfriske og dokumentere de
-kompetencer, rollen kræver, i et lille, realistisk **k3s**-baseret setup.
+Dette repo er mit lærings- og referenceprojekt til rollen som DevOps Operations
+Engineer / SRE med fokus på Jenkins as a Service (JaaS). Jeg bruger
+laboratoriet til at øve, dokumentere og slå løsninger op i et lille, realistisk
+**k3s**-baseret setup.
 
 Projektet tager udgangspunkt i jobopslaget i [`Opslag`](Opslag) og CV'et i
 [`2026-09-22_ufst-2-jenkins.toml`](2026-09-22_ufst-2-jenkins.toml).
@@ -16,6 +16,7 @@ Jobopslaget er den faglige kravbaseline, og CV'et viser udgangspunktet.
 | [`TODO.md`](TODO.md) | Indgang for en ny session: næste skridt, fælder og en start-prompt. **Start her.** |
 | [`PLAN.md`](PLAN.md) | Overblik: mål, status, fase-tabel og kravmapping fra opslaget. |
 | [`docs/faser/`](docs/faser) | Arbejdsarkene, ét pr. fase: først teori om komponenterne, derefter de præcise skridt. |
+| [`docs/referencer/`](docs/referencer) | Emneopdelt opslagsværk med årsager, fælder, kommandoer og kilder. |
 | [`AGENTS.md`](AGENTS.md) | Instruktioner til coding agents, der arbejder i dette repo. |
 | [`Opslag`](Opslag) | Jobopslaget (kilde). |
 | [`2026-09-22_ufst-2-jenkins.toml`](2026-09-22_ufst-2-jenkins.toml) | CV (kilde). |

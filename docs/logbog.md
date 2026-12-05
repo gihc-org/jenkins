@@ -229,10 +229,20 @@ forløbet og bruge det til samtaler.
 - Næste: besvar Fase 0-selvtesten med egne ord, før Fase 0 lukkes.
 
 ### 2026-12-05 – Fase 0 lukket
-- Byggede: selvtesten blev besvaret med egne ord om containerd/Docker,
+- Byggede: forståelsesspørgsmålene blev besvaret med egne ord om containerd/Docker,
   kubeconfig og valget af k3s frem for k3d.
 - Drillede: besvarelserne blev kontrolleret mod `bootstrap.sh`, rollback-scriptet
   og de gemte kørselsbeviser; k3d-portmapping er beskrevet som
   versionsafhængig i stedet for som en fast begrænsning.
 - Bevis: `docs/faser/fase-0.md` og `docs/bevis/fase-0/rollback-dryrun.txt`.
+- Næste: Fase 1, trin 1 – validér Jenkins-chartet med `helm template`.
+
+### 2026-12-05 – Emneopdelt referenceværk oprettet
+- Byggede: `docs/referencer/` med et fælles indeks og tre artikler om
+  containerd/Docker, kubeconfig samt k3s/k3d. Fase 0-arket beholder korte svar
+  i egne ord og linker til uddybningen.
+- Drillede: den lange AsciiDoc-chat blev brugt som kildemateriale, men Markdown
+  er fortsat kanonisk. To versionsafhængige formuleringer blev præciseret, før
+  indholdet blev flyttet.
+- Bevis: `docs/referencer/` og de opdaterede links i `docs/faser/fase-0.md`.
 - Næste: Fase 1, trin 1 – validér Jenkins-chartet med `helm template`.

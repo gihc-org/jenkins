@@ -8,7 +8,7 @@ ny session kan komme i gang på et minut.
 ## Næste skridt
 
 **Fase 1, trin 1:** Fase 0 blev lukket 2026-12-05 med bevaret
-rollback-dry-run og besvaret selvtest. Start Fase 1 fra trin 1 i
+rollback-dry-run og besvarede forståelsesspørgsmål. Start Fase 1 fra trin 1 i
 [`docs/faser/fase-1.md`](docs/faser/fase-1.md): kontrollér Helm-repoet, og kør
 derefter `helm template` som beskrevet. Admin-secret, Helm-release, PVC og
 Jenkins-data findes kun på den gamle maskine og skal ikke forventes på den nye.
@@ -63,15 +63,16 @@ beviserne skal genskabes på den nye maskine.
 ## Start-prompt til næste session
 
 > *"Læs `~/projects/jenkins/PLAN.md`, `TODO.md`, `README.md`,
-> `docs/faser/fase-0.md` og derefter `docs/faser/fase-1.md`, før du ændrer
-> noget. Tjek først `git status`, arbejd på `trunk`, og start kun med et rent
-> arbejdstræ.*
+> `docs/faser/fase-0.md`, `docs/referencer/README.md` og derefter
+> `docs/faser/fase-1.md`, før du ændrer noget. Tjek først `git status`, arbejd
+> på `trunk`, og start kun med et rent arbejdstræ.*
 >
 > *Aktuel status: Projektet kører på en erstatningsmaskine med Debian 13,
 > x86_64 og 3,7 GiB RAM. Fase 0 er færdig med k3s/kubectl v1.37.3, Helm
 > v3.22.1, en Ready node, fungerende systempods, fem namespaces, kubeconfig,
-> `*.lab.local` i `/etc/hosts`, bevaret rollback-dry-run og besvaret selvtest.
-> Beviset ligger i `docs/bevis/fase-0/`.*
+> `*.lab.local` i `/etc/hosts`, bevaret rollback-dry-run og besvarede
+> forståelsesspørgsmål. Beviset ligger i `docs/bevis/fase-0/`, og de uddybende
+> svar ligger i `docs/referencer/`.*
 >
 > *Næste opgave er Fase 1, trin 1. Kontrollér først `helm repo list`, tilføj
 > Jenkins-repoet hvis det mangler, og kør derefter den pinned `helm template`
