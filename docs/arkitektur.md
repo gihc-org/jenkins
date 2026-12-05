@@ -54,8 +54,9 @@ senere faser; se fase-tabellen i `PLAN.md`.
 └── tests/                # JenkinsPipelineUnit-tests (Fase 2)
 ```
 
-Lokalt, men ikke versioneret: `Opslag` og `2026-09-22_ufst-2-jenkins.toml` er
-personligt kildemateriale og er lagt i `.gitignore`.
+`Opslag` og `2026-09-22_ufst-2-jenkins.toml` er versioneret som projektets
+faglige og erfaringsmæssige udgangspunkt. Begge dokumenter er offentligt
+tilgængelige, og ingen af dem indeholder hemmeligheder.
 
 ## Noder og control plane i k3s
 

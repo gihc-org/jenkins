@@ -246,3 +246,10 @@ forløbet og bruge det til samtaler.
   indholdet blev flyttet.
 - Bevis: `docs/referencer/` og de opdaterede links i `docs/faser/fase-0.md`.
 - Næste: Fase 1, trin 1 – validér Jenkins-chartet med `helm template`.
+
+### 2026-12-05 – Kildefilerne versioneret
+- Byggede: `Opslag` og `2026-09-22_ufst-2-jenkins.toml` blev fjernet fra
+  `.gitignore` og tilføjet til git, fordi begge er offentligt tilgængelige.
+- Tjekket: README og arkitekturdokumentet beskriver nu samme beslutning.
+- Bevis: `docs/bevis/fase-0/tracked-sources.txt`.
+- Næste: Fase 1, trin 1 – validér Jenkins-chartet med `helm template`.

@@ -21,12 +21,6 @@ __pycache__/
 .vscode/
 *.swp
 
-# Personligt kildemateriale – holdes lokalt og committes ikke, så repoet
-# kan deles. Vil du have dem med i historikken, så fjern linjerne her og
-# koer `git add Opslag 2026-09-22_ufst-2-jenkins.toml`.
-Opslag
-2026-09-22_ufst-2-jenkins.toml
-
 # Bevis-filer (docs/bevis/) er output og maa gerne committes, ogsaa naar de
 # ender paa .log. Negationen skal staa efter reglerne ovenfor.
 !docs/bevis/**

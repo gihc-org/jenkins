@@ -21,9 +21,9 @@ Jobopslaget er den faglige kravbaseline, og CV'et viser udgangspunktet.
 | [`Opslag`](Opslag) | Jobopslaget (kilde). |
 | [`2026-09-22_ufst-2-jenkins.toml`](2026-09-22_ufst-2-jenkins.toml) | CV (kilde). |
 
-De to kildefiler er personligt materiale og holdes lokalt (ikke versioneret i
-git), så repoet kan deles. De ligger stadig i mappen og bruges som baggrund for
-`PLAN.md`.
+De to kildefiler er offentligt tilgængelige og versioneres derfor sammen med
+repoet. Det gør kravmappingen og erfaringsgrundlaget efterprøveligt og gør det
+muligt at genskabe projektets udgangspunkt fra git.
 
 ## Kerneidé
 

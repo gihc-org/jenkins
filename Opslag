@@ -1,0 +1,57 @@
+
+Softwareudvikler med stærke Jenkins kompetencer
+
+Har du lyst til at være en del af noget større? Vil du være en central del af en stærk DevOps-afdeling, der understøtter hele Skatteforvaltningens nyeste it-projekter? Vi søger en passioneret DevOps Operations Engineer / SRE, som specifikt skal have fokus på at vedligeholde, optimere og videreudvikle vores interne Jenkins as a Service (JaaS) platform.
+
+Du vil træde ind i et velfungerende team af både erfarne og nyuddannede it-specialister, der samarbejder tæt om at levere en robust, stabil og topmoderne udviklingsplatform til vores mange interne udviklere.
+
+Om rollen og dine arbejdsopgaver
+I afdelingen arbejder vi ud fra mottoet ’You build it, you run it’. Dit primære fokusområde bliver at sikre stabiliteten og automatiseringen omkring vores JaaS-infrastruktur. Du vil få fingrene helt ned i maskinrummet, og dine opgaver vil blandt andet spænde over:
+
+    Fejlfinding og optimering af drift: Du skal undersøge og løse komplekse infrastrukturproblemer, som f.eks. hvorfor JaaS Azure VM'er i perioder kan nedlægges uventet, eller fejlsøge på Jenkins Kubernetes deployments. Samt optimering af vores automatiserede deployment.
+    Jenkins Pipelines: Opsætning og rettelse af Jenkins-jobs (pipelines) samt integration mod GitHub, Arifactory og SonarQube.
+    Automatisering og konfiguration: Videreudvikling af Jenkins-konfiguration som kode (JCasC) for at garantere, at vores mange Jenkins instanser altid er up-to-date og i sync med konfiguration i git.
+    Test: Implementering af automatiserede test-jobs.
+
+Dine kernekompetencer
+For at få succes i denne rolle forestiller vi os, at du har et solidt teknisk fundament inden for DevOps-praktikker. Vi leder specifikt efter en profil med følgende kernekompetencer:
+
+    Stærk erfaring med Jenkins og JCasC: Indgående kendskab til Jenkins-arkitektur, herunder brug af Jenkins Configuration as Code (JCasC) samt fejlfinding på Jenkins.
+    Programmering: Stærke kompetencer inden for Python og Groovy (Jenkins shared libraries) samt gerne erfaring med Java og Bash.
+    Kubernetes og Docker: Erfaring med at køre og teste workloads på platforme som f.eks. Rancher Kubernetes samt opbygning af container-images.
+    Infrastruktur og Cloud: Erfaring med drift og fejlfinding af Linux virtuelle maskiner (gerne vSphere).
+    Versionsstyring og CI/CD: Solid erfaring med Git og GitHub, herunder opsætning af webhooks og API-integrationer.
+    Sikkerhed: Kendskab til sikker håndtering af secrets og adgangsstyring (f.eks. via Hashicorp Vault eller tilsvarende).
+
+Det vi tilbyder
+Vi tilbyder et udfordrende job, hvor du får stor indflydelse på den fremtidige retning for Skatteforvaltningens interne udviklingsplatform. Vi vægter en sund work-life balance højt og har et fantastisk kollegialt sammenhold med masser af sociale aktiviteter som brætspilscafé og personalearrangementer. Skatte- og Vækstministeriet lægger vægt på at understøtte fleksible arbejdsvilkår, og rammerne for arbejdstilrettelæggelsen drøftes mellem leder og medarbejder med udgangspunkt i den samlede opgaveløsning.
+
+Vi ligger centralt på Frederiksberg (lige ved Flintholm Station), og vi tilbyder gode rammer i form af lækker kantineordning, gratis fitnessrum og fri parkeringskælder.
+
+Kontakt og ansættelsesvilkår
+Motiveret CV og eksamensbevis bedes sendt via linket ”Søg stillingen” senest den 27. september 2026. Samtaler afholdes løbende. Spørgsmål besvares gerne af teamleder Vanessa Tyndeskov på tlf. 7238 8813 eller fungerende kontorchef, Claus Just Rasmussen. Send en sms på 7237 0298 eller helst en mail på claus.rasmussen@ufst.dk.
+
+Opstartsdato er 1. december 2026 eller efter aftale.
+
+Der kan indgå en logisk test og en personanalyse eller en case i ansættelsesforløbet. Der vil forud for ansættelsen blive indhentet straffeattest og referencer.
+
+Du bliver ansat på overenskomstvilkår i henhold til enhver tid gældende overenskomst for akademikere i staten (AC), overenskomst for kontorfunktionærer, laboranter og It-medarbejdere (HK) eller overenskomst for Fuldmægtige m.fl. (DTS) i Skatte- og Vækstministeriet. Der vil forud for ansættelsen blive indhentet straffeattest.
+
+Du bliver ansat i Skatte- og Vækstministeriet med tilhørende institutioner. Dit arbejdssted bliver Osvald Helmuts Vej 4, 2000 Frederiksberg.
+
+Læs mere om at arbejde i Udviklings- og Forenklingsstyrelsen her.
+
+
+Om Udviklings- og Forenklingsstyrelsen
+
+’Vi sikrer velfungerende it-løsninger, så den samlede Skatteforvaltning kan løse sin opgave’
+
+Udviklings- og Forenklingsstyrelsen er en tværfaglig styrelse og har til opgave at udvikle, drifte og vedligeholde nye og eksisterende it-systemer i Skatteforvaltningen, så de er stabile, sikre og omkostningseffektive.
+
+Vores medarbejdere er fagligt kompetente og specialiserede og samtidig i stand til at arbejde tæt sammen med andre fagligheder på tværs af Skatte- og Vækstministeriet. Kun gennem et stærkt fagligt fællesskab på tværs af fagområderne kan vi lykkes med den omfangsrige og komplekse opgave, vi har.
+
+Vi søger løbende nye kolleger, som deler vores ambition om at sikre fundamentet for finansieringen af den offentlige sektor.
+
+Læs mere om Udviklings- og Forenklingsstyrelsen på www.ufst.dk.
+
+Udviklings- og Forenklingsstyrelsen opfordrer alle kvalificerede uanset alder, køn, seksuel orientering, religion eller etnisk tilhørsforhold til at søge stillingen.

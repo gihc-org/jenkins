@@ -1,0 +1,7 @@
+# Captured 2026-12-05 after removing the source files from .gitignore.
+# git ls-files -s -- Opslag 2026-09-22_ufst-2-jenkins.toml
+100644 720eca31a1c910f69d0f58c3ed01a077508551d5 0	2026-09-22_ufst-2-jenkins.toml
+100644 caac9c51219404848c0ca71a0022f2f3bdc45eb4 0	Opslag
+
+# git check-ignore --no-index Opslag 2026-09-22_ufst-2-jenkins.toml; test $? -eq 1
+# No output: neither path is ignored.
