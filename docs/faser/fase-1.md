@@ -1,16 +1,16 @@
 # Fase 1 – Jenkins på k3s med JCasC
 
-← [PLAN.md](../../PLAN.md) · **Status: afventer ny Fase 0** · Næste: trin 1
+← [PLAN.md](../../PLAN.md) · **Status: Fase 0 lukket 2026-12-05** · Næste: trin 1
 
 **Målet med fasen:** Jenkins kører i klyngen, og hele dets konfiguration kommer
 fra git via JCasC. Når fasen er slut, kan vi slette deploymentet og bygge det op
 igen fra git alene — uden at klikke i UI'et.
 
 > **Maskinskifte:** Trin 1–5 blev gennemført på den oprindelige laptop. Den
-> aktuelle maskine har nu klynge og kubeconfig, men hverken admin-secret, PVC
-> eller Jenkins-release. Luk [Fase 0](fase-0.md) og gentag derefter trin 1–5
-> her, før trin 6 forsøges. De gamle beviser dokumenterer stadig den oprindelige
-> maskine.
+> aktuelle maskine har klynge og kubeconfig, men hverken admin-secret, PVC
+> eller Jenkins-release. [Fase 0](fase-0.md) er lukket, og trin 1–5 skal derfor
+> gentages her, før trin 6 forsøges. De gamle beviser dokumenterer stadig den
+> oprindelige maskine.
 
 ## Teori
 

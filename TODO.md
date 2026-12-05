@@ -7,12 +7,11 @@ ny session kan komme i gang på et minut.
 
 ## Næste skridt
 
-**Fase 0, sidste kontrol:** Erstatningsmaskinen er bootstrappet, beviset ligger
-i `docs/bevis/fase-0/`, og rollback-scriptets dry-run er gemt i
-`docs/bevis/fase-0/rollback-dryrun.txt`. Svar på selvtesten i
-[`docs/faser/fase-0.md`](docs/faser/fase-0.md) med egne ord, før Fase 1
-genoptages fra trin 1. Admin-secret, Helm-release, PVC og Jenkins-data findes
-kun på den gamle maskine og skal ikke forventes på den nye.
+**Fase 1, trin 1:** Fase 0 blev lukket 2026-12-05 med bevaret
+rollback-dry-run og besvaret selvtest. Start Fase 1 fra trin 1 i
+[`docs/faser/fase-1.md`](docs/faser/fase-1.md): kontrollér Helm-repoet, og kør
+derefter `helm template` som beskrevet. Admin-secret, Helm-release, PVC og
+Jenkins-data findes kun på den gamle maskine og skal ikke forventes på den nye.
 
 Besluttet 2026-10-11: `controller.image.tag` er pinnet til `2.580.1-jdk21`
 (nyeste LTS = chartets `appVersion`) og agent-imaget tilsvarende. Tilbage som
@@ -58,8 +57,8 @@ beviserne skal genskabes på den nye maskine.
   `[sandbox_workspace_write] network_access = true` i `~/.codex/config.toml`
   (og `web_search = "live"` for websøgning). Opskriften står i `AGENTS.md`
   under "Environment facts".
-- Fase 0's runtime er genopbygget og bevist på den nye maskine, og
-  rollback-dry-run er bevaret. Kun selvtesten mangler for formel lukning.
+- Fase 0 er formelt lukket på den nye maskine. Fase 1 skal begynde ved trin 1,
+  fordi Jenkins' admin-secret, release og PVC endnu ikke findes her.
 
 ## Start-prompt til næste session
 
@@ -68,17 +67,18 @@ beviserne skal genskabes på den nye maskine.
 > noget. Tjek først `git status`, arbejd på `trunk`, og start kun med et rent
 > arbejdstræ.*
 >
-> *Aktuel status: Projektet kører nu på en erstatningsmaskine med Debian 13,
-> x86_64 og 3,7 GiB RAM. Fase 0 er genopbygget med k3s/kubectl v1.37.3, Helm
-> v3.22.1, en Ready node, fungerende systempods, fem namespaces, kubeconfig og
-> `*.lab.local` i `/etc/hosts`. Beviset ligger i `docs/bevis/fase-0/`.*
+> *Aktuel status: Projektet kører på en erstatningsmaskine med Debian 13,
+> x86_64 og 3,7 GiB RAM. Fase 0 er færdig med k3s/kubectl v1.37.3, Helm
+> v3.22.1, en Ready node, fungerende systempods, fem namespaces, kubeconfig,
+> `*.lab.local` i `/etc/hosts`, bevaret rollback-dry-run og besvaret selvtest.
+> Beviset ligger i `docs/bevis/fase-0/`.*
 >
-> *Næste opgave er Fase 0's selvtest. Rollback-scriptets `--dry-run` er kørt, og
-> outputtet ligger uændret i `docs/bevis/fase-0/rollback-dryrun.txt`. Spørg om
-> lov, før nogen form for rigtig rollback køres. Præsenter selvtest-spørgsmålene
-> fra fasearket, ét ad gangen; ejeren svarer selv og med egne ord. Opdatér først
-> PLAN.md til Fase 0 færdig, når både dry-run-bevis, selvtest, logbog og commit
-> er på plads.*
+> *Næste opgave er Fase 1, trin 1. Kontrollér først `helm repo list`, tilføj
+> Jenkins-repoet hvis det mangler, og kør derefter den pinned `helm template`
+> kommando fra fasearket. Gem det nye render som
+> `docs/bevis/fase-1/rendered.yaml`, og sammenlign med det gamle snapshot efter
+> at have filtreret den tilfældige `jenkins-ui-test`-linje fra. Spørg om lov,
+> før nogen form for rigtig rollback køres.*
 >
 > *Fase 1 skal derefter startes fra trin 1, ikke trin 6. Den oprindelige maskine
 > nåede trin 1–5 med chart 5.9.68, controller `2.580.1-jdk21` og agent

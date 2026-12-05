@@ -49,10 +49,10 @@ Og vi dokumenterer løbende tre steder:
 
 | | |
 | --- | --- |
-| **Fase** | 0 – lukning efter genopbygning på erstatningsmaskinen |
-| **Arbejdsark** | [README.md](README.md) og [docs/faser/fase-0.md](docs/faser/fase-0.md) |
-| **Næste skridt** | Besvar selvtesten i [docs/faser/fase-0.md](docs/faser/fase-0.md) |
-| **Færdig når** | Selvtesten er besvaret, og ændringen er committet |
+| **Fase** | 1 – Jenkins på k3s med JCasC |
+| **Arbejdsark** | [docs/faser/fase-1.md](docs/faser/fase-1.md) |
+| **Næste skridt** | Trin 1: validér Jenkins-konfigurationen med `helm template` |
+| **Færdig når** | Trin 1–8 er bevist, selvtesten er besvaret, og rollback er afprøvet med `--dry-run` |
 
 Den oprindelige maskine nåede Fase 1, trin 1–5. De beviser og afkrydsninger
 beskriver stadig den maskine. Erstatningsmaskinen har nu k3s, `kubectl`, Helm,
@@ -66,8 +66,8 @@ vilje, så planen ikke vokser foran arbejdet.
 
 | Fase | Tema | Ark | Status |
 | --- | --- | --- | --- |
-| 0 | Miljø, git og grundlag | [fase-0.md](docs/faser/fase-0.md) | miljø genopbygget og rollback-dry-run bevaret; selvtest mangler |
-| 1 | Jenkins på k3s med JCasC | [fase-1.md](docs/faser/fase-1.md) | afventer ny Fase 0 |
+| 0 | Miljø, git og grundlag | [fase-0.md](docs/faser/fase-0.md) | færdig 2026-12-05 |
+| 1 | Jenkins på k3s med JCasC | [fase-1.md](docs/faser/fase-1.md) | i gang; start ved trin 1 |
 | 2 | Pipelines og shared libraries | – | senere |
 | 3 | Kubernetes-agenter og container-images | – | senere |
 | 4 | Git & GitHub-integration (webhooks) | – | senere |
