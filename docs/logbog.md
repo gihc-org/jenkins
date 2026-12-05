@@ -218,3 +218,12 @@ forløbet og bruge det til samtaler.
   kørte på den aktive maskine, eller at Fase 1 skulle genoptages ved trin 6.
 - Bevis: `TODO.md` og `git diff`.
 - Næste: Fase 0 rollback-dry-run og selvtest.
+
+### 2026-12-05 – Fase 0: rollback-dry-run bevaret
+- Byggede: `lab/k3s/rollback.sh --dry-run` blev kørt på erstatningsmaskinen, og
+  den rå udskrift ligger i `docs/bevis/fase-0/rollback-dryrun.txt`.
+- Tjekket: scriptet viste fjernelse af hele k3s-klyngen, lab-linjerne i
+  `/etc/hosts` og den genererede kubeconfig som planlagte handlinger. Ingen af
+  de destruktive kommandoer blev udført.
+- Bevis: `docs/bevis/fase-0/rollback-dryrun.txt`.
+- Næste: besvar Fase 0-selvtesten med egne ord, før Fase 0 lukkes.

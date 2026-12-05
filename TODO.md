@@ -7,17 +7,12 @@ ny session kan komme i gang på et minut.
 
 ## Næste skridt
 
-**Fase 0, sidste runtime-kontrol:** Erstatningsmaskinen er bootstrappet, og
-beviset ligger i `docs/bevis/fase-0/`. Kør rollback-scriptet som dry-run:
-
-```bash
-./lab/k3s/rollback.sh --dry-run
-```
-
-Gem outputtet i `docs/bevis/fase-0/rollback-dryrun.txt`. Svar derefter på
-selvtesten i fasearket, før Fase 1 genoptages fra trin 1. Admin-secret,
-Helm-release, PVC og Jenkins-data findes kun på den gamle maskine og skal ikke
-forventes på den nye.
+**Fase 0, sidste kontrol:** Erstatningsmaskinen er bootstrappet, beviset ligger
+i `docs/bevis/fase-0/`, og rollback-scriptets dry-run er gemt i
+`docs/bevis/fase-0/rollback-dryrun.txt`. Svar på selvtesten i
+[`docs/faser/fase-0.md`](docs/faser/fase-0.md) med egne ord, før Fase 1
+genoptages fra trin 1. Admin-secret, Helm-release, PVC og Jenkins-data findes
+kun på den gamle maskine og skal ikke forventes på den nye.
 
 Besluttet 2026-10-11: `controller.image.tag` er pinnet til `2.580.1-jdk21`
 (nyeste LTS = chartets `appVersion`) og agent-imaget tilsvarende. Tilbage som
@@ -63,8 +58,8 @@ beviserne skal genskabes på den nye maskine.
   `[sandbox_workspace_write] network_access = true` i `~/.codex/config.toml`
   (og `web_search = "live"` for websøgning). Opskriften står i `AGENTS.md`
   under "Environment facts".
-- Fase 0's runtime er genopbygget og bevist på den nye maskine. Kun
-  rollback-dry-run og selvtest mangler for formel lukning.
+- Fase 0's runtime er genopbygget og bevist på den nye maskine, og
+  rollback-dry-run er bevaret. Kun selvtesten mangler for formel lukning.
 
 ## Start-prompt til næste session
 
@@ -78,13 +73,12 @@ beviserne skal genskabes på den nye maskine.
 > v3.22.1, en Ready node, fungerende systempods, fem namespaces, kubeconfig og
 > `*.lab.local` i `/etc/hosts`. Beviset ligger i `docs/bevis/fase-0/`.*
 >
-> *Næste opgave er Fase 0's sidste runtime-kontrol: Kør
-> `./lab/k3s/rollback.sh --dry-run`, vis outputtet, og gem det uændret i
-> `docs/bevis/fase-0/rollback-dryrun.txt`. Dry-run må ikke ændre klyngen.
-> Spørg om lov, før nogen form for rigtig rollback køres. Derefter præsenteres
-> selvtest-spørgsmålene i fasearket; ejeren svarer selv og med egne ord. Opdatér
-> først PLAN.md til Fase 0 færdig, når både dry-run-bevis, selvtest, logbog og
-> commit er på plads.*
+> *Næste opgave er Fase 0's selvtest. Rollback-scriptets `--dry-run` er kørt, og
+> outputtet ligger uændret i `docs/bevis/fase-0/rollback-dryrun.txt`. Spørg om
+> lov, før nogen form for rigtig rollback køres. Præsenter selvtest-spørgsmålene
+> fra fasearket, ét ad gangen; ejeren svarer selv og med egne ord. Opdatér først
+> PLAN.md til Fase 0 færdig, når både dry-run-bevis, selvtest, logbog og commit
+> er på plads.*
 >
 > *Fase 1 skal derefter startes fra trin 1, ikke trin 6. Den oprindelige maskine
 > nåede trin 1–5 med chart 5.9.68, controller `2.580.1-jdk21` og agent

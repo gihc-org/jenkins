@@ -1,0 +1,12 @@
+[1;34m==>[0m Rollback af Fase 0 (k3s-laboratoriet)
+[1;33m[!][0m DRY-RUN: ingen ændringer bliver udført.
+[1;33m[!][0m Fuld rollback fjerner hele k3s-klyngen inkl. alle volumes.
+[1;33m[?][0m Fortsæt med rollback? [j/N] [1;34m==>[0m Springer namespaces over: k3s-uninstall fjerner hele datastore.
+[1;34m==>[0m Fjerner lab.local-linjer fra /etc/hosts (backup: /etc/hosts.bak).
+    (dry-run) sudo sed -i.bak -e /lab.local/d -e /# Jenkins-laboratorium/d /etc/hosts
+[1;34m==>[0m Flytter den k3s-genererede ~/.kube/config til config.bak-fase0.
+    (dry-run) mv /home/kristiannj/.kube/config /home/kristiannj/.kube/config.bak-fase0
+[1;34m==>[0m Kører k3s-uninstall.sh.
+    (dry-run) sudo /usr/local/bin/k3s-uninstall.sh
+[1;34m==>[0m helm-binæren i ~/.local/bin røres ikke. Fjern den selv med: rm -f ~/.local/bin/helm
+[1;32m[+] [0m Rollback af Fase 0 afsluttet.

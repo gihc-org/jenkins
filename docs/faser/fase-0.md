@@ -49,7 +49,7 @@ mens scripts og YAML alene er input.
 - [x] Bekræft med `kubectl get nodes` og `kubectl get pods -A`
 - [x] Bekræft at `~/.kube/config` blev oprettet
 - [x] Gem værktøjsversioner, node-, pods-, namespaces-, hosts- og kubeconfig-bevis
-- [ ] Rollback med `--dry-run` dokumenteret med rå output (se nedenfor)
+- [x] Rollback med `--dry-run` dokumenteret med rå output (2026-12-05)
 - [ ] Selvtest besvaret med egne ord
 
 Beviset kan genskabes med:
@@ -96,9 +96,12 @@ k3s-genererede kubeconfig og til sidst selve k3s.
 ./lab/k3s/rollback.sh               # fuld rollback (spørger om bekræftelse)
 ```
 
-Bevis for rollback: læg udskriften af `--dry-run` i
-`docs/bevis/fase-0/rollback-dryrun.txt` og notér resultatet her. En faktisk
-rollback er nævnt i logbogen, men opfylder ikke kravet om en arkiveret dry-run.
+Bevis for rollback: udskriften af `--dry-run` ligger i
+`docs/bevis/fase-0/rollback-dryrun.txt`. Kørslen 2026-12-05 viste en fuld
+rollback af k3s, hosts-linjerne og kubeconfig som planlagte handlinger. Alle
+destruktive kommandoer blev vist med `(dry-run)` og udførtes ikke. En faktisk
+rollback på den oprindelige maskine er nævnt i logbogen, men opfylder ikke
+kravet om den arkiverede dry-run.
 
 ## Selvtest
 
