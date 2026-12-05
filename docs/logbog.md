@@ -253,3 +253,13 @@ forløbet og bruge det til samtaler.
 - Tjekket: README og arkitekturdokumentet beskriver nu samme beslutning.
 - Bevis: `docs/bevis/fase-0/tracked-sources.txt`.
 - Næste: Fase 1, trin 1 – validér Jenkins-chartet med `helm template`.
+
+### 2026-12-05 – Fase 1, trin 1 genskabt på ny maskine
+- Byggede: Jenkins-chart-repoet blev tilføjet, og chart `5.9.68` blev renderet
+  med de committede values og JCasC-filen.
+- Tjekket: renderet er 710 linjer og indeholder image `2.580.1-jdk21`,
+  `local-path`-PVC, ressourcegrænser og ingressen `jenkins.lab.local`. Efter
+  filtrering af Helm-testpoddens tilfældige navn er der ingen forskel fra det
+  tidligere snapshot.
+- Bevis: `docs/bevis/fase-1/rendered.yaml`.
+- Næste: trin 2 – opret den throwaway admin-secret.

@@ -672,7 +672,7 @@ data:
 apiVersion: v1
 kind: Pod
 metadata:
-  name: "jenkins-ui-test-attfg"
+  name: "jenkins-ui-test-hnkn6"
   namespace: jenkins
   annotations:
     "helm.sh/hook": test-success

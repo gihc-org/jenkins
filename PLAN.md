@@ -57,13 +57,14 @@ Og vi dokumenterer løbende fire steder:
 | --- | --- |
 | **Fase** | 1 – Jenkins på k3s med JCasC |
 | **Arbejdsark** | [docs/faser/fase-1.md](docs/faser/fase-1.md) |
-| **Næste skridt** | Trin 1: validér Jenkins-konfigurationen med `helm template` |
+| **Næste skridt** | Trin 2: opret Jenkins' admin-secret i namespacet `jenkins` |
 | **Færdig når** | Trin 1–8 er bevist, forståelsesspørgsmålene er besvaret, og rollback er afprøvet med `--dry-run` |
 
 Den oprindelige maskine nåede Fase 1, trin 1–5. De beviser og afkrydsninger
 beskriver stadig den maskine. Erstatningsmaskinen har nu k3s, `kubectl`, Helm,
 kubeconfig og de fem namespaces. Jenkins' admin-secret, PVC og Helm-release
-findes ikke, så Fase 1 starter ved trin 1.
+findes ikke. Trin 1 er valideret igen på erstatningsmaskinen, så Fase 1
+fortsætter ved trin 2.
 
 ## Faserne
 
@@ -73,7 +74,7 @@ vilje, så planen ikke vokser foran arbejdet.
 | Fase | Tema | Ark | Status |
 | --- | --- | --- | --- |
 | 0 | Miljø, git og grundlag | [fase-0.md](docs/faser/fase-0.md) | færdig 2026-12-05 |
-| 1 | Jenkins på k3s med JCasC | [fase-1.md](docs/faser/fase-1.md) | i gang; start ved trin 1 |
+| 1 | Jenkins på k3s med JCasC | [fase-1.md](docs/faser/fase-1.md) | i gang; trin 1 færdig, næste er trin 2 |
 | 2 | Pipelines og shared libraries | – | senere |
 | 3 | Kubernetes-agenter og container-images | – | senere |
 | 4 | Git & GitHub-integration (webhooks) | – | senere |

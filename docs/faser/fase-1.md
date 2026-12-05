@@ -1,6 +1,6 @@
 # Fase 1 – Jenkins på k3s med JCasC
 
-← [PLAN.md](../../PLAN.md) · **Status: Fase 0 lukket 2026-12-05** · Næste: trin 1
+← [PLAN.md](../../PLAN.md) · **Status: trin 1 gennemført 2026-12-05** · Næste: trin 2
 
 **Målet med fasen:** Jenkins kører i klyngen, og hele dets konfiguration kommer
 fra git via JCasC. Når fasen er slut, kan vi slette deploymentet og bygge det op
@@ -8,9 +8,9 @@ igen fra git alene — uden at klikke i UI'et.
 
 > **Maskinskifte:** Trin 1–5 blev gennemført på den oprindelige laptop. Den
 > aktuelle maskine har klynge og kubeconfig, men hverken admin-secret, PVC
-> eller Jenkins-release. [Fase 0](fase-0.md) er lukket, og trin 1–5 skal derfor
-> gentages her, før trin 6 forsøges. De gamle beviser dokumenterer stadig den
-> oprindelige maskine.
+> eller Jenkins-release. [Fase 0](fase-0.md) er lukket, og trin 1 er valideret
+> igen her. Trin 2–5 skal gentages, før trin 6 forsøges. De øvrige gamle
+> beviser dokumenterer stadig den oprindelige maskine.
 
 ## Teori
 
@@ -337,7 +337,7 @@ direkte på i stedet for `jenkins/jenkins`, fx
 
 ---
 
-## Trin 1 – Validér konfigurationen uden en klynge ✅ (2026-10-07)
+## Trin 1 – Validér konfigurationen uden en klynge ✅ (oprindelig 2026-10-07; ny maskine 2026-12-05)
 
 **Gør**
 
@@ -353,8 +353,11 @@ helm template jenkins jenkins/jenkins --version 5.9.68 -n jenkins \
 **Hvorfor:** `helm template` er en tør kørsel. Den fanger fejl i values, før
 noget rammer klyngen — fx plugin-konflikten, vi fandt her.
 
-**Skriv:** `docs/bevis/fase-1/rendered.yaml` (706 linjer, ingen fejl). Kørt igen
-2026-10-11 med de pinnede tags: 710 linjer, og diff'en viste kun image-linjerne.
+**Skriv:** `docs/bevis/fase-1/rendered.yaml`. Filen blev oprindeligt renderet
+2026-10-07 med 706 linjer og igen 2026-10-11 med de pinnede tags. På
+erstatningsmaskinen blev den genskabt 2026-12-05 med 710 linjer uden fejl.
+Efter filtrering af Helm-testpoddens tilfældige navn var der ingen forskel fra
+det tidligere render.
 
 ## Trin 2 – Opret admin-secret'en ✅ (2026-10-13)
 

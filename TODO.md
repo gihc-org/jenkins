@@ -7,11 +7,11 @@ ny session kan komme i gang på et minut.
 
 ## Næste skridt
 
-**Fase 1, trin 1:** Fase 0 blev lukket 2026-12-05 med bevaret
-rollback-dry-run og besvarede forståelsesspørgsmål. Start Fase 1 fra trin 1 i
-[`docs/faser/fase-1.md`](docs/faser/fase-1.md): kontrollér Helm-repoet, og kør
-derefter `helm template` som beskrevet. Admin-secret, Helm-release, PVC og
-Jenkins-data findes kun på den gamle maskine og skal ikke forventes på den nye.
+**Fase 1, trin 2:** Helm-repoet er tilføjet, og trin 1 er valideret igen på
+erstatningsmaskinen med et 710-linjes render. Fortsæt med trin 2 i
+[`docs/faser/fase-1.md`](docs/faser/fase-1.md): opret den throwaway
+`jenkins-admin`-secret. Admin-secret, Helm-release, PVC og Jenkins-data findes
+kun på den gamle maskine og skal ikke forventes på den nye.
 
 Besluttet 2026-10-11: `controller.image.tag` er pinnet til `2.580.1-jdk21`
 (nyeste LTS = chartets `appVersion`) og agent-imaget tilsvarende. Tilbage som
@@ -74,15 +74,14 @@ beviserne skal genskabes på den nye maskine.
 > forståelsesspørgsmål. Beviset ligger i `docs/bevis/fase-0/`, og de uddybende
 > svar ligger i `docs/referencer/`.*
 >
-> *Næste opgave er Fase 1, trin 1. Kontrollér først `helm repo list`, tilføj
-> Jenkins-repoet hvis det mangler, og kør derefter den pinned `helm template`
-> kommando fra fasearket. Gem det nye render som
-> `docs/bevis/fase-1/rendered.yaml`, og sammenlign med det gamle snapshot efter
-> at have filtreret den tilfældige `jenkins-ui-test`-linje fra. Spørg om lov,
-> før nogen form for rigtig rollback køres.*
+> *Næste opgave er Fase 1, trin 2: opret en throwaway `jenkins-admin`-secret i
+> namespacet `jenkins`. Kontrollér først, at namespacet findes, og at secret'en
+> ikke allerede er oprettet. Gem kun bevis for navnene på secret'ens nøgler,
+> aldrig passwordværdien. Spørg om lov, før nogen form for rigtig rollback
+> køres.*
 >
-> *Fase 1 skal derefter startes fra trin 1, ikke trin 6. Den oprindelige maskine
-> nåede trin 1–5 med chart 5.9.68, controller `2.580.1-jdk21` og agent
+> *Fase 1 fortsætter ved trin 2, ikke trin 6. Den oprindelige maskine nåede trin
+> 1–5 med chart 5.9.68, controller `2.580.1-jdk21` og agent
 > `3385.vf1123fb_515da_-1-jdk21`, men erstatningsmaskinen har endnu ingen
 > Jenkins-secret, PVC eller Helm-release. Gamle Fase 1-beviser er historiske og
 > skal genskabes. Det samme gælder `rendered.yaml`, som også kan ændre én linje
