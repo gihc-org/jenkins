@@ -298,3 +298,11 @@ forløbet og bruge det til samtaler.
 - Bevis: `docs/laerebog/` og
   `docs/bevis/fase-0/mdbook-build-trin-2.txt`.
 - Næste: split `docs/faser/fase-1.md` i faseoversigt og små trinsider.
+
+### 2026-12-08 – Fase 0: Diátaxis-baggrund dokumenteret
+- Byggede: ADR 0001 forklarer nu Diátaxis' fire dokumentformer og hvordan
+  lærebog, how-to, runbooks, reference og teori relaterer sig til dem.
+- Drillede: modellen beskrives som et redskab til at vælge dokumentets formål,
+  ikke som et krav om fire separate mapper.
+- Bevis: `docs/beslutninger/0001-mdbook-dokumentationsmodel.md`.
+- Næste: split `docs/faser/fase-1.md` i faseoversigt og små trinsider.

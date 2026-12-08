@@ -23,6 +23,27 @@ Fasernes rækkefølge fungerer som læringssti og skal bevares. Problemet er ikk
 faserne som idé, men at hvert faseark også fungerer som teori- og
 driftshåndbog.
 
+## Baggrund: Diátaxis
+
+Dokumentmodellen er inspireret af [Diátaxis](https://diataxis.fr/), som opdeler
+dokumentation efter det behov, læseren har i øjeblikket. Modellen har fire
+grundformer:
+
+| Form | Læserens behov | Typisk indhold |
+| --- | --- | --- |
+| Tutorial | At lære gennem en styret øvelse | En sammenhængende læringssti med små skridt og øvelser |
+| How-to | At nå et konkret mål | En genbrugelig procedure med forudsætninger og verifikation |
+| Reference | At slå en præcis oplysning op | Fakta, tabeller, versionsnumre, stier og kommandoer |
+| Explanation | At forstå hvorfor | Begreber, sammenhænge, tradeoffs og begrundelser |
+
+Diátaxis er et redskab til at kontrollere et dokuments formål, ikke et krav om
+at alle fire former skal være separate mapper i enhver dokumentation. I dette
+laboratorium svarer **lærebogen** til tutorial-sporet, **howto** og
+**runbooks** til handlingsorienteret dokumentation, **reference** til
+opslagsværket og **teori** til explanation. En runbook er en operativ
+specialisering af how-to: Den tager udgangspunkt i et symptom eller en alarm
+frem for et ønske om at udføre en planlagt opgave.
+
 ## Beslutning
 
 Vi samler dokumentationen i **én mdBook med flere tydelige dele**. Bogen skal
