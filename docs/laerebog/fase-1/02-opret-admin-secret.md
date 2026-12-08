@@ -26,7 +26,7 @@ står i git. Det er samme mønster som opslagets sikkerhedskrav. Læs mere om
 
 ## Skriv
 
-Notér i `docs/logbog.md` at secret'en er oprettet — men **ikke** passwordet. Hent
+Notér i `docs/historik/logbog.md` at secret'en er oprettet — men **ikke** passwordet. Hent
 det frem sådan, når du skal logge ind:
 
 ```bash

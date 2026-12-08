@@ -21,9 +21,10 @@ Jobopslaget er den faglige kravbaseline, og CV'et viser udgangspunktet.
 | [`docs/howto/`](docs/howto) | Målrettede og genbrugelige opgaveinstruktioner. |
 | [`docs/runbooks/`](docs/runbooks) | Symptomdrevne diagnose- og recoveryprocedurer. |
 | [`docs/reference/`](docs/reference) | Versioner, images, namespaces og endepunkter til opslag. |
+| [`docs/historik/`](docs/historik) | Logbog og historiske hændelser. |
 | [`docs/faser/`](docs/faser) | Kompatibilitetsstier for de tidligere samlede faseark. |
 | [`docs/referencer/`](docs/referencer) | Kompatibilitetsstier for de tidligere referenceartikler. |
-| [`docs/beslutninger/`](docs/beslutninger) | Arkitekturbeslutninger og begrundelser, inklusive målet for mdBook-omstruktureringen. |
+| [`docs/beslutninger/`](docs/beslutninger) | Arkitekturbeslutninger, alternativer og begrundelser. |
 | [`AGENTS.md`](AGENTS.md) | Instruktioner til coding agents, der arbejder i dette repo. |
 | [`Opslag`](Opslag) | Jobopslaget (kilde). |
 | [`2026-09-22_ufst-2-jenkins.toml`](2026-09-22_ufst-2-jenkins.toml) | CV (kilde). |

@@ -28,6 +28,14 @@ konkrete opgaver i [`docs/howto/`](howto/index.md), fejlfinding i
 Fase 1 bygger kun kassen i midten — Jenkins controlleren. Resten kommer i de
 senere faser; se fase-tabellen i `PLAN.md`.
 
+## Arkitekturvalg
+
+De varige valg og deres konsekvenser er dokumenteret som ADR'er:
+
+- [ADR 0002 – k3s direkte på hosten](beslutninger/0002-k3s-direkte-paa-hosten.md)
+- [ADR 0003 – Helm deployment og JCasC-konfiguration adskilt](beslutninger/0003-helm-og-jcasc-adskilt.md)
+- [ADR 0004 – chart, controller- og agent-images pinnes](beslutninger/0004-pin-chart-og-images.md)
+
 ## Mappestruktur
 
 ```
@@ -38,7 +46,8 @@ senere faser; se fase-tabellen i `PLAN.md`.
 ├── .gitignore
 ├── docs/
 │   ├── arkitektur.md     # dette dokument
-│   ├── logbog.md         # hvad blev gjort, og hvorfor
+│   ├── historik/         # logbog og historiske kørsler
+│   ├── beslutninger/     # ADR'er for varige valg
 │   ├── laerebog/         # aktiv læringssti med faseoversigter og trinsider
 │   ├── teori/            # emneopdelt forklaring og arkitektur
 │   ├── howto/            # målrettede og genbrugelige opgaveinstruktioner
@@ -46,8 +55,7 @@ senere faser; se fase-tabellen i `PLAN.md`.
 │   ├── reference/        # versioner, navne, stier og endepunkter
 │   ├── faser/            # kompatibilitetsstier for flyttede faseark
 │   ├── referencer/       # kompatibilitetsstier for flyttede artikler
-│   ├── bevis/            # fase-N/ med logs, renderede manifester, skærmbilleder
-│   └── runbooks/         # fejlfindingstrin pr. game day (Fase 7)
+│   └── bevis/            # fase-N/ med logs, renderede manifester, skærmbilleder
 ├── lab/
 │   ├── lib/common.sh     # delte hjælpefunktioner til alle lab-scripts
 │   ├── k3s/              # bootstrap.sh + rollback.sh

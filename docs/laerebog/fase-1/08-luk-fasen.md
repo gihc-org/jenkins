@@ -8,7 +8,7 @@ Tilbage til [Fase 1](index.md).
 
 1. Svar kort på forståelsesspørgsmålene nedenfor med egne ord, og læg den
    uddybende viden i `docs/teori/` eller relevante runbooks.
-2. Skriv en linje i `docs/logbog.md` om hvad der blev gjort og hvorfor.
+2. Skriv en linje i `docs/historik/logbog.md` om hvad der blev gjort og hvorfor.
 3. Sæt status i `PLAN.md` for Fase 1 til `færdig`.
 4. Commit: `git commit -m "fase 1: Jenkins kører med JCasC fra git"`
 

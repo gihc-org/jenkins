@@ -1,0 +1,24 @@
+# Captured 2026-12-08 during mdBook migration step 9.
+# Branch: docs/mdbook-omstrukturering
+
+# mdbook --version
+mdbook v0.5.4
+
+# mdbook build
+INFO Book building has started
+INFO Running the html backend
+INFO HTML book written to `/home/kristiannj/projects/jenkins/book`
+
+# Generated decision and history chapters
+book/beslutninger/index.html
+book/beslutninger/0001-mdbook-dokumentationsmodel.html
+book/beslutninger/0002-k3s-direkte-paa-hosten.html
+book/beslutninger/0003-helm-og-jcasc-adskilt.html
+book/beslutninger/0004-pin-chart-og-images.html
+book/historik/logbog.html
+
+# Local Markdown link check
+No missing local link targets.
+
+# Generated file count
+125

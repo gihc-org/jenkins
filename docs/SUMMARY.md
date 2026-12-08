@@ -82,5 +82,9 @@
 # Projekt
 
 - [Arkitektur](arkitektur.md)
-- [Beslutninger](beslutninger/0001-mdbook-dokumentationsmodel.md)
-- [Logbog](logbog.md)
+- [Beslutninger](beslutninger/README.md)
+  - [ADR 0001 – mdBook-dokumentation](beslutninger/0001-mdbook-dokumentationsmodel.md)
+  - [ADR 0002 – k3s på hosten](beslutninger/0002-k3s-direkte-paa-hosten.md)
+  - [ADR 0003 – Helm og JCasC adskilt](beslutninger/0003-helm-og-jcasc-adskilt.md)
+  - [ADR 0004 – pinned chart og images](beslutninger/0004-pin-chart-og-images.md)
+- [Logbog](historik/logbog.md)

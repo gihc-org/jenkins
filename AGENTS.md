@@ -120,6 +120,9 @@ Put new work in the directory that matches its kind, following the tree in
 - `docs/beslutninger/` – Architecture Decision Records (ADRs) for durable
   choices, alternatives and consequences. ADR prose follows the documentation
   language, while filenames and identifiers remain stable.
+- `docs/historik/` – append-oriented history such as the dated project log.
+- `docs/historik/logbog.md` – what was done, why it was done, and which evidence
+  proves it. Append new dated entries; preserve old entries as history.
 - `docs/laerebog/` – the mdBook learning path. Each phase entry explains goals
   and prerequisites and links to dedicated pages for each step.
 - `docs/teori/` – durable explanation chapters. They describe how components
@@ -233,6 +236,6 @@ canonical.
 3. The environment can be rebuilt from git without manual UI steps.
 4. There is at least one artifact that proves it works (log, screenshot,
    passing job, or test).
-5. `docs/logbog.md` has a short entry.
+5. `docs/historik/logbog.md` has a short entry.
 6. The phase has a rollback (a script under `lab/<component>/rollback.sh`, or a
    documented `git revert` for code-only phases) and it has been dry-run.

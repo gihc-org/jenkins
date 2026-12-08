@@ -54,7 +54,7 @@ Og vi dokumenterer løbende fire steder:
 | `docs/howto/` og `docs/runbooks/` | Opgavegange og symptomdrevne procedurer. |
 | `docs/reference/` | Præcise versioner, navne, stier og endepunkter. |
 | `docs/bevis/fase-N/` | Det rå output, der beviser at skridtet virkede. |
-| `docs/logbog.md` | Korte, daterede noter om *hvad* vi gjorde og *hvorfor*. |
+| `docs/historik/logbog.md` | Korte, daterede noter om *hvad* vi gjorde og *hvorfor*. |
 
 ## Hvor er vi nu
 
@@ -62,7 +62,7 @@ Og vi dokumenterer løbende fire steder:
 | --- | --- |
 | **Fase** | Fase 1 er sat på pause; Fase 0-opfølgning for dokumentation er aktiv |
 | **Arbejdsark** | [ADR 0001](docs/beslutninger/0001-mdbook-dokumentationsmodel.md) |
-| **Næste skridt** | Migrering 9: flyt logbogen til historik og afslut arkitekturvalgene |
+| **Næste skridt** | Migrering 10: tilføj linkkontrol og byg bogen i CI |
 | **Derefter** | Genoptag Fase 1, trin 2: opret Jenkins' admin-secret |
 | **Færdig når** | Dokumentationen kan bygges som mdBook, og Fase 1 kan fortsætte uden den blandede struktur |
 
@@ -162,7 +162,7 @@ Kort version — resten står i [`docs/arkitektur.md`](docs/arkitektur.md):
 
 - det står afkrydset i fase-arket med dato,
 - der ligger et bevis i `docs/bevis/fase-N/`,
-- der står en linje i `docs/logbog.md` om hvad der blev gjort og hvorfor,
+- der står en linje i `docs/historik/logbog.md` om hvad der blev gjort og hvorfor,
 - og ændringen er committet med en fase-prefixet besked.
 
 **En fase** er færdig, når hele arket er fyldt ud, forståelsesspørgsmålene er

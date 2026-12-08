@@ -10,12 +10,13 @@ indgangen, så en ny session kan komme i gang på et minut.
 
 ## Næste skridt
 
-**Dokumentationsplatform, migrering 9:** Arbejd på branchen
+**Dokumentationsplatform, migrering 10:** Arbejd på branchen
 `docs/mdbook-omstrukturering`, og følg
 [ADR 0001](docs/beslutninger/0001-mdbook-dokumentationsmodel.md). mdBook-skelettet,
 læringsstien, teorien, how-to, runbooks og referencekapitlet er bygget og
-verificeret. Næste trin er at flytte logbogen til historik, kontrollere
-arkitekturvalgene som ADR'er og derefter afslutte med CI/linkkontrol.
+verificeret, og arkitekturvalgene er formaliseret i ADR 0002–0004. Næste trin
+er at tilføje CI/linkkontrol og kontrollere, at dokumentationen kan bygges fra
+et rent checkout.
 
 Når mdBook-grundlaget er stabilt, genoptages **Fase 1, trin 2** i
 [`docs/laerebog/fase-1/02-opret-admin-secret.md`](docs/laerebog/fase-1/02-opret-admin-secret.md):
@@ -26,7 +27,7 @@ kun på den gamle maskine og skal ikke forventes på den nye.
 Besluttet 2026-10-11: `controller.image.tag` er pinnet til `2.580.1-jdk21`
 (nyeste LTS = chartets `appVersion`) og agent-imaget tilsvarende. Tilbage som
 flydende akse: plugin-versionerne. Se "Idempotens" i
-[`docs/laerebog/fase-1/baggrund/bevis-og-idempotens.md`](docs/laerebog/fase-1/baggrund/bevis-og-idempotens.md).
+[`docs/teori/helm-chart-og-release.md`](docs/teori/helm-chart-og-release.md).
 
 Trin 1–5 er historisk afkrydset på den oprindelige maskine. Kommandoerne står
 med forventet output i [`docs/laerebog/fase-1/`](docs/laerebog/fase-1/), men
@@ -54,8 +55,8 @@ beviserne skal genskabes på den nye maskine.
 - `docs/bevis/fase-1/rendered.yaml` er ikke byte-stabil: `helm test`-poddens navn
   får fire tilfældige tegn ved hver render, så en ny `helm template` giver
   altid én ændret linje i `git diff`. Filtrér den linje væk (kommandoen står i
-  `docs/laerebog/fase-1/baggrund/bevis-og-idempotens.md`), før du konkluderer
-  at noget reelt er ændret.
+  `docs/teori/helm-chart-og-release.md`), før du konkluderer at noget reelt er
+  ændret.
 - Maskinen har en **JRE**, men ingen `javac` eller Maven. Fase 2's
   `mvn -f tests/pom.xml test` kræver derfor
   `sudo apt install openjdk-21-jdk-headless maven`. Java i klyngen kommer fra
@@ -78,8 +79,8 @@ beviserne skal genskabes på den nye maskine.
 > `docs/beslutninger/0001-mdbook-dokumentationsmodel.md`,
 > `docs/laerebog/fase-0/index.md`, `docs/laerebog/fase-1/index.md`,
 > `docs/teori/index.md`, `docs/howto/index.md`, `docs/runbooks/index.md` og
-> `docs/reference/index.md`, før du ændrer noget. Tjek først `git status`,
-> arbejd på `docs/mdbook-omstrukturering`, og start kun med et rent arbejdstræ.*
+> `docs/reference/index.md`, før du ændrer noget. Tjek først `git status`, arbejd
+> på `docs/mdbook-omstrukturering`, og start kun med et rent arbejdstræ.*
 >
 > *Aktuel status: Projektet kører på en erstatningsmaskine med Debian 13,
 > x86_64 og 3,7 GiB RAM. Fase 0 er færdig med k3s/kubectl v1.37.3, Helm
@@ -88,10 +89,10 @@ beviserne skal genskabes på den nye maskine.
 > forståelsesspørgsmål. Beviset ligger i `docs/bevis/fase-0/`, og de uddybende
 > svar ligger i `docs/teori/`.*
 >
-> *Næste opgave er niende trin af mdBook-migreringen: flyt logbogen til
-> `docs/historik/` og afslut arkitekturvalgene som ADR'er. Flyt og omskriv i
-> små, kontrollerede skridt, så hver oplysning fortsat har ét kanonisk hjem.
-> Følg migreringsplanen i ADR 0001 ét trin ad gangen. Efter
+> *Næste opgave er tiende trin af mdBook-migreringen: tilføj CI/linkkontrol og
+> kontrollér, at bogen kan bygges fra et rent checkout. Flyt og omskriv i små,
+> kontrollerede skridt, så hver oplysning fortsat har ét kanonisk hjem. Følg
+> migreringsplanen i ADR 0001 ét trin ad gangen. Efter
 > dokumentationsgrundlaget genoptages Fase 1, trin 2: opret en throwaway
 > `jenkins-admin`-secret i namespacet `jenkins`. Kontrollér først, at
 > namespacet findes, og at secret'en ikke allerede er oprettet. Gem kun bevis
@@ -109,7 +110,7 @@ beviserne skal genskabes på den nye maskine.
 > *Arbejdsformen er ét skridt ad gangen. Læringsforløbet bruger Gør / Forventet
 > / Hvorfor / Skriv, mens den uddybende teori ligger i selvstændige kapitler.
 > Kørslen er beviset, ikke konfigurationen. Læg nyt output i
-> `docs/bevis/fase-N/`, skriv en kort linje i `docs/logbog.md`, og commit med
+> `docs/bevis/fase-N/`, skriv en kort linje i `docs/historik/logbog.md`, og commit med
 > fasepræfiks. `.githooks/commit-msg` tilføjer traileren
 > `Assisted-by: Codex (deepseek-flash)`.*
 >
