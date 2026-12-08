@@ -34,14 +34,13 @@ Efter fasen kan du:
 - `jenkins/helm-values.yaml` og `jenkins/casc/jenkins.yaml` er tilgængelige
 - der er tilstrækkelig CPU, RAM og diskplads til controlleren
 
-## Baggrund
+## Teori
 
-Teorien ligger midlertidigt i tre baggrundssider, indtil den senere flyttes til
-`docs/teori/`:
-
-- [Komponenter og inputfiler](baggrund/overblik.md)
-- [Trinmekanik](baggrund/trin-mekanik.md)
-- [Bevis og idempotens](baggrund/bevis-og-idempotens.md)
+- [Jenkins-arkitektur og inputfiler](../../teori/jenkins-arkitektur-og-inputfiler.md)
+- [Helm-chart og release](../../teori/helm-chart-og-release.md)
+- [JCasC, credentials og sikkerhedsrealm](../../teori/jcasc-credentials-og-sikkerhed.md)
+- [StatefulSet, PVC og ingress](../../teori/statefulset-pvc-og-ingress.md)
+- [Bevis og genopbygning fra git](../../teori/bevis-og-genopbygning.md)
 
 ## Trin
 

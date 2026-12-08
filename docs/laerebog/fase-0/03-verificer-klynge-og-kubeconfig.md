@@ -45,6 +45,6 @@ Beviset ligger i:
 
 ## Relateret
 
-- [Komponenter og kæden fra klient til container](baggrund/overblik.md)
+- [Kubernetes, k3s og runtime](../../teori/kubernetes-k3s-og-runtime.md)
 - [Forrige trin](02-bootstrap-k3s.md)
 - [Næste trin](04-gem-bevis.md)

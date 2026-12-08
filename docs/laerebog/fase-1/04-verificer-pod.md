@@ -24,7 +24,7 @@ normalt.
 Jenkins er et `StatefulSet`, ikke en almindelig Deployment. Det giver podden et
 fast navn og en fast PVC, så jobs og historik overlever en genstart — men det
 betyder også, at den starter langsommere end en simpel pod. Læs mere om
-[trinmekanikken](baggrund/trin-mekanik.md#trin-4--podden-bliver-klar-statefulset-ikke-deployment).
+[StatefulSet, PVC og ingress](../../teori/statefulset-pvc-og-ingress.md#podden-bliver-klar-statefulset-ikke-deployment).
 
 ## Skriv
 
@@ -54,7 +54,7 @@ den skal rulles med `kubectl rollout restart statefulset/jenkins -n jenkins`.
 `rendered.yaml` foreskriver. `AGE 47h` er derfor ikke en forsinket rollout:
 revision 1 og 2 havde identisk pod-template, fordi begge kørsler brugte de
 pinnede values, og så havde StatefulSet'en intet at rulle ud. Det er
-[idempotensen](baggrund/bevis-og-idempotens.md#idempotens-hvorfor---version-og-en-fast-tag)
+[idempotensen](../../teori/helm-chart-og-release.md#idempotens-hvorfor---version-og-en-fast-tag)
 fra teorien bekræftet i virkeligheden.
 
 ## Relateret

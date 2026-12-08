@@ -3,7 +3,7 @@
 Det tidligere samlede Fase 0-ark er opdelt i lærebogens nye struktur:
 
 - [Faseoversigt og trinrækkefølge](../laerebog/fase-0/index.md)
-- [Komponenter og kæden fra klient til container](../laerebog/fase-0/baggrund/overblik.md)
+- [Kubernetes, k3s og runtime](../teori/kubernetes-k3s-og-runtime.md)
 - [Forståelse og lukning af fasen](../laerebog/fase-0/06-forstaaelse-og-luk-fasen.md)
 
 Filen bevares midlertidigt som kompatibilitetssti, så ældre links til

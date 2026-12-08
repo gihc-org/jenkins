@@ -35,7 +35,7 @@ muligt.
 `lab.local`-navnene kommer fra `/etc/hosts`, som `bootstrap.sh --with-hosts`
 lagde ind. Port-forward er den samme vej ind, uden om ingressen — god at kende,
 når ingressen driller. Læs mere om
-[trinmekanikken](baggrund/trin-mekanik.md#trin-5--ind-i-uiet-to-veje-til-samme-pod).
+[StatefulSet, PVC og ingress](../../teori/statefulset-pvc-og-ingress.md#ind-i-uiet-to-veje-til-samme-pod).
 
 ## Relateret
 

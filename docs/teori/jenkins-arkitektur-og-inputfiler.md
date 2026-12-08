@@ -1,10 +1,6 @@
-# Komponenter og inputfiler
+# Jenkins-arkitektur og inputfiler
 
-Tilbage til [Fase 1](../index.md).
-
-> **Midlertidig placering:** Dette er teoriindhold, som blev flyttet mekanisk ud
-> af det tidligere samlede faseark. I et senere migreringstrin flyttes det til
-> `docs/teori/` og opdeles efter emne.
+**Gælder for:** Jenkins Helm-chart `5.9.68` og controller `2.580.1-jdk21`.
 
 Fase 1 forbinder ønsket konfiguration i git med en kørende Jenkins-controller i
 Kubernetes. Der er to inputfiler, men flere Kubernetes- og Jenkins-komponenter
@@ -59,5 +55,5 @@ Det er kørslen, der er beviset.
 
 ## Relateret
 
-- [Trinmekanik](trin-mekanik.md)
-- [Bevis og idempotens](bevis-og-idempotens.md)
+- [Helm-chart og release](helm-chart-og-release.md)
+- [JCasC, credentials og sikkerhedsrealm](jcasc-credentials-og-sikkerhed.md)

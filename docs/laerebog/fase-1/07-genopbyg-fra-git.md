@@ -24,7 +24,7 @@ er der ingen jobs tilbage — det, der kommer op, kommer udelukkende fra git.
 Det er selve definitionen på JCasC. Kan systemet genopstå uden menneskelige
 indgreb i UI'et, er konfigurationen virkelig kode. Samtidig afprøver du fasens
 rollback, som Definition of Done kræver. Læs mere om
-[trinmekanikken](baggrund/trin-mekanik.md#trin-7--genopstå-fra-git-alene).
+[bevis og genopbygning fra git](../../teori/bevis-og-genopbygning.md#genopstå-fra-git-alene).
 
 ## Skriv
 

@@ -33,6 +33,6 @@ En faseindgang beskriver læringsmål, forudsætninger og sammenhængen mellem
 trinnene. Fase 0 og 1 har nu egne trinsider. De gamle faseark bevares kun som
 kompatibilitetsstier, indtil migreringen er afsluttet.
 
-Efter opdelingen vil hvert trin få sin egen side. Teorien flyttes til
-`docs/teori/`, mens konkrete genbrugelige opgaver og symptomer flyttes til
-`docs/howto/` og `docs/runbooks/`.
+Teorien ligger under `docs/teori/` og kan læses uafhængigt af faseforløbet.
+Konkrete genbrugelige opgaver og symptomer flyttes senere til `docs/howto/` og
+`docs/runbooks/`.

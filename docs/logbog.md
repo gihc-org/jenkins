@@ -327,3 +327,13 @@ forløbet og bruge det til samtaler.
 - Bevis: `docs/laerebog/fase-0/` og
   `docs/bevis/fase-0/mdbook-build-trin-4.txt`.
 - Næste: flyt teori fra fasebaggrunden til `docs/teori/`.
+
+### 2026-12-08 – Fase 0: teori flyttet til emneopdelte kapitler
+- Byggede: Teori fra Fase 0 og 1 blev flyttet til seks emnesider under
+  `docs/teori/`. Lærebogen beholder kun mål, trin og links.
+- Drillede: Helm, JCasC, credentials, StatefulSet, ingress, bevis og
+  genopbygning blev skilt i selvstændige forklaringer. De gamle
+  baggrundssider blev fjernet for at undgå dobbelt vedligeholdelse.
+- Bevis: `docs/teori/` og
+  `docs/bevis/fase-0/mdbook-build-trin-5.txt`.
+- Næste: opdel de nuværende referenceartikler i teori, how-to og runbooks.

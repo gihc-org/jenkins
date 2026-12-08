@@ -22,7 +22,7 @@ Ingen fejl, og en fil med ~700 linjer YAML.
 
 `helm template` er en tør kørsel. Den fanger fejl i values, før noget rammer
 klyngen — fx plugin-konflikten, vi fandt her. Læs mere om
-[trinmekanikken](baggrund/trin-mekanik.md#trin-1--helm-template-oversæt-uden-at-installere).
+[Helm-chart og release](../../teori/helm-chart-og-release.md#helm-template-oversæt-uden-at-installere).
 
 ## Skriv
 
@@ -33,5 +33,6 @@ Helm-testpoddens tilfældige navn var der ingen forskel fra det tidligere render
 
 ## Relateret
 
-- [Bevis og idempotens](baggrund/bevis-og-idempotens.md)
+- [Helm-chart og release](../../teori/helm-chart-og-release.md)
+- [Bevis og genopbygning fra git](../../teori/bevis-og-genopbygning.md)
 - [Næste trin](02-opret-admin-secret.md)

@@ -22,7 +22,7 @@ kubectl create secret generic jenkins-admin -n jenkins \
 Chartet henter admin-brugeren fra denne secret
 (`controller.admin.existingSecret` i `helm-values.yaml`), så passwordet aldrig
 står i git. Det er samme mønster som opslagets sikkerhedskrav. Læs mere om
-[trinmekanikken](baggrund/trin-mekanik.md#trin-2--kubectl-create-secret-credentials-ud-af-git).
+[JCasC, credentials og sikkerhedsrealm](../../teori/jcasc-credentials-og-sikkerhed.md#credentials-ud-af-git).
 
 ## Skriv
 
@@ -67,6 +67,6 @@ sig. Mønstret i fuld længde står i `docs/arkitektur.md` under
 
 ## Relateret
 
-- [Bevis og idempotens](baggrund/bevis-og-idempotens.md)
+- [JCasC, credentials og sikkerhedsrealm](../../teori/jcasc-credentials-og-sikkerhed.md)
 - [Forrige trin](01-render-helm-chart.md)
 - [Næste trin](03-installer-jenkins.md)

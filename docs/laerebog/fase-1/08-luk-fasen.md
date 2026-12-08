@@ -16,7 +16,7 @@ Tilbage til [Fase 1](index.md).
 
 Fasen er ikke dokumenteret, fordi den virker — den er dokumenteret, når nogen kan
 læse bagefter hvad der blev gjort, hvorfor, og hvordan det blev bevist. Læs mere
-om [trinmekanikken](baggrund/trin-mekanik.md#trin-8--luk-fasen).
+om [bevis og genopbygning fra git](../../teori/bevis-og-genopbygning.md#luk-fasen).
 
 ## Forståelsesspørgsmål
 

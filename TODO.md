@@ -2,18 +2,19 @@
 
 Den autoritative status står i [`PLAN.md`](PLAN.md) under "Hvor er vi nu".
 Forudsætningerne står i [`README.md`](README.md). Fase 0 og Fase 1's
-læringsstier og trinsider ligger i `docs/laerebog/`. Dokumentationens målform står i
+læringsstier og trinsider ligger i `docs/laerebog/`, og teorien ligger i
+`docs/teori/`. Dokumentationens målform står i
 [ADR 0001](docs/beslutninger/0001-mdbook-dokumentationsmodel.md). Denne fil er
 indgangen, så en ny session kan komme i gang på et minut.
 
 ## Næste skridt
 
-**Dokumentationsplatform, migrering 5:** Arbejd på branchen
+**Dokumentationsplatform, migrering 6:** Arbejd på branchen
 `docs/mdbook-omstrukturering`, og følg
 [ADR 0001](docs/beslutninger/0001-mdbook-dokumentationsmodel.md). mdBook-skelettet,
-læringsstien og begge faser er bygget og verificeret. Næste trin er at flytte
-teorien fra faseoversigterne og baggrundssiderne til `docs/teori/` og opdele
-den efter emne.
+læringsstien, begge faser og teorikapitlerne er bygget og verificeret. Næste
+trin er at opdele de nuværende sider i `docs/referencer/` i teori, how-to og
+runbooks uden at ændre den faglige betydning.
 
 Når mdBook-grundlaget er stabilt, genoptages **Fase 1, trin 2** i
 [`docs/laerebog/fase-1/02-opret-admin-secret.md`](docs/laerebog/fase-1/02-opret-admin-secret.md):
@@ -74,9 +75,10 @@ beviserne skal genskabes på den nye maskine.
 
 > *"Læs `~/projects/jenkins/PLAN.md`, `TODO.md`, `README.md`,
 > `docs/beslutninger/0001-mdbook-dokumentationsmodel.md`,
-> `docs/laerebog/fase-0/index.md`, `docs/referencer/README.md` og derefter
-> `docs/laerebog/fase-1/index.md`, før du ændrer noget. Tjek først `git status`,
-> arbejd på `docs/mdbook-omstrukturering`, og start kun med et rent arbejdstræ.*
+> `docs/laerebog/fase-0/index.md`, `docs/laerebog/fase-1/index.md`,
+> `docs/teori/index.md` og `docs/referencer/README.md`, før du ændrer noget.
+> Tjek først `git status`, arbejd på `docs/mdbook-omstrukturering`, og start kun
+> med et rent arbejdstræ.*
 >
 > *Aktuel status: Projektet kører på en erstatningsmaskine med Debian 13,
 > x86_64 og 3,7 GiB RAM. Fase 0 er færdig med k3s/kubectl v1.37.3, Helm
@@ -85,9 +87,9 @@ beviserne skal genskabes på den nye maskine.
 > forståelsesspørgsmål. Beviset ligger i `docs/bevis/fase-0/`, og de uddybende
 > svar ligger i `docs/referencer/`.*
 >
-> *Næste opgave er femte trin af mdBook-migreringen: flyt teori fra lærebogen
-> til emneopdelte sider under `docs/teori/`. Flyt og omskriv i små, kontrollerede
-> skridt, så lærebogen fortsat linker til den kanoniske forklaring. Følg
+> *Næste opgave er sjette trin af mdBook-migreringen: opdel de nuværende
+> referenceartikler i teori, how-to og runbooks. Flyt og omskriv i små,
+> kontrollerede skridt, så hver oplysning fortsat har ét kanonisk hjem. Følg
 > migreringsplanen i ADR 0001 ét trin ad gangen. Efter
 > dokumentationsgrundlaget genoptages Fase 1, trin 2: opret en throwaway
 > `jenkins-admin`-secret i namespacet `jenkins`. Kontrollér først, at

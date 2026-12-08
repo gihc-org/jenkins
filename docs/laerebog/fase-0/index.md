@@ -29,12 +29,9 @@ Efter fasen kan du:
 - `curl`, `openssl`, `git` og `kubectl`
 - netadgang til installation af k3s og Helm
 
-## Baggrund
+## Teori
 
-Teorien ligger midlertidigt i én baggrundsside, indtil den senere flyttes til
-`docs/teori/`:
-
-- [Komponenter og kæden fra klient til container](baggrund/overblik.md)
+- [Kubernetes, k3s og runtime](../../teori/kubernetes-k3s-og-runtime.md)
 
 ## Trin
 

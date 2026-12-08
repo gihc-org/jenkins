@@ -201,13 +201,14 @@ Migreringen sker trinvist for at undgå en stor omskrivning med brudte links:
 2. Skab lærebogens faseindgange uden straks at ændre alt indhold.
 3. Split `docs/faser/fase-1.md` i en kort faseoversigt og små trinsider.
 4. Split `docs/faser/fase-0.md` med samme faseoversigt og trinsstruktur.
-5. Flyt teori ud af faser og referencer til `docs/teori/`.
-6. Udtræk kommando- og opgavegange til `docs/howto/`.
-7. Udtræk symptomvejledninger til `docs/runbooks/`.
-8. Saml versioner, stier, porte og navne i `docs/reference/`.
-9. Flyt relevante arkitekturvalg til ADR'er og logbogen til `historik/`.
-10. Tilføj linkkontrol og byg bogen i CI.
-11. Genoptag Fase 1, trin 2, når dokumentationsgrundlaget er stabilt.
+5. Flyt fasebaggrunden til emneopdelte sider under `docs/teori/`.
+6. Opdel de nuværende referencer i teori, how-to og runbooks.
+7. Udtræk flere kommando- og opgavegange til `docs/howto/`.
+8. Udtræk flere symptomvejledninger til `docs/runbooks/`.
+9. Saml versioner, stier, porte og navne i `docs/reference/`.
+10. Flyt relevante arkitekturvalg til ADR'er og logbogen til `historik/`.
+11. Tilføj linkkontrol og byg bogen i CI.
+12. Genoptag Fase 1, trin 2, når dokumentationsgrundlaget er stabilt.
 
 Der må ikke flyttes materiale og samtidig ændres den faglige betydning i samme
 skridt. En ren flytning skal kunne genkendes i git-diffen.

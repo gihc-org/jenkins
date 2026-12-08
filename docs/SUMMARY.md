@@ -6,7 +6,6 @@
 
 - [Læringssti](laerebog/index.md)
   - [Fase 0 – Miljø, git og grundlag](laerebog/fase-0/index.md)
-    - [Baggrund: komponenter og kæden](laerebog/fase-0/baggrund/overblik.md)
     - [Trin 1 – Forbered repo og værktøjer](laerebog/fase-0/01-forbered-repo-og-vaerktoejer.md)
     - [Trin 2 – Bootstrap k3s](laerebog/fase-0/02-bootstrap-k3s.md)
     - [Trin 3 – Verificér klynge og kubeconfig](laerebog/fase-0/03-verificer-klynge-og-kubeconfig.md)
@@ -14,9 +13,6 @@
     - [Trin 5 – Rollback med dry-run](laerebog/fase-0/05-rollback-dry-run.md)
     - [Trin 6 – Forståelse og luk fasen](laerebog/fase-0/06-forstaaelse-og-luk-fasen.md)
   - [Fase 1 – Jenkins på k3s med JCasC](laerebog/fase-1/index.md)
-    - [Baggrund: komponenter og inputfiler](laerebog/fase-1/baggrund/overblik.md)
-    - [Baggrund: trinmekanik](laerebog/fase-1/baggrund/trin-mekanik.md)
-    - [Baggrund: bevis og idempotens](laerebog/fase-1/baggrund/bevis-og-idempotens.md)
     - [Trin 1 – Validér chartet](laerebog/fase-1/01-render-helm-chart.md)
     - [Trin 2 – Opret admin-secret](laerebog/fase-1/02-opret-admin-secret.md)
     - [Trin 3 – Installér Jenkins](laerebog/fase-1/03-installer-jenkins.md)
@@ -25,6 +21,16 @@
     - [Trin 6 – Verificér JCasC](laerebog/fase-1/06-verificer-jcasc.md)
     - [Trin 7 – Genopbyg fra git](laerebog/fase-1/07-genopbyg-fra-git.md)
     - [Trin 8 – Luk fasen](laerebog/fase-1/08-luk-fasen.md)
+
+# Teori
+
+- [Teorioversigt](teori/index.md)
+- [Kubernetes, k3s og runtime](teori/kubernetes-k3s-og-runtime.md)
+- [Jenkins-arkitektur og inputfiler](teori/jenkins-arkitektur-og-inputfiler.md)
+- [Helm-chart og release](teori/helm-chart-og-release.md)
+- [JCasC, credentials og sikkerhedsrealm](teori/jcasc-credentials-og-sikkerhed.md)
+- [StatefulSet, PVC og ingress](teori/statefulset-pvc-og-ingress.md)
+- [Bevis og genopbygning fra git](teori/bevis-og-genopbygning.md)
 
 # Referencer
 

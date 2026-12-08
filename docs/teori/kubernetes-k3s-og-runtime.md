@@ -1,22 +1,18 @@
-# Komponenter og kæden fra klient til container
+# Kubernetes, k3s og runtime
 
-Tilbage til [Fase 0](../index.md).
-
-> **Midlertidig placering:** Dette er teoriindhold, som blev flyttet mekanisk ud
-> af det tidligere samlede faseark. I et senere migreringstrin flyttes det til
-> `docs/teori/` og opdeles efter emne.
+**Gælder for:** k3s `v1.37.3` på erstatningsmaskinen.
 
 Fase 0 forbinder fire lag: kommandoværktøjerne på maskinen, Kubernetes-API'et,
 k3s' control plane og container-runtimeen på noden.
 
-| Komponent | Rolle i fasen |
+| Komponent | Rolle i laboratoriet |
 | --- | --- |
 | `k3s server` | Control plane og datastore samlet i én host-proces. API-server, scheduler og controller-manager kører ikke som pods |
 | `kubectl` og kubeconfig | Klienten læser `~/.kube/config`, finder API-serveren på `127.0.0.1:6443` og sender ønsket tilstand ind som Kubernetes-objekter |
 | Kubernetes API og controllere | Gemmer ønsket tilstand og arbejder løbende på at få den faktiske tilstand til at matche |
 | kubelet og containerd | Kubelet på noden ser planlagte pods og får containerd til at hente og starte images |
 | Namespace | Afgrænser labbets ressourcer, så Jenkins, Gitea, registry, Vault og monitoring senere får hver sin logiske gruppe |
-| Helm | Klientværktøj til at pakke Kubernetes-manifester som charts; Fase 0 installerer værktøjet, men installer endnu ikke Jenkins |
+| Helm | Klientværktøj til at pakke Kubernetes-manifester som charts; Fase 0 installerer værktøjet, men installerer endnu ikke Jenkins |
 | Traefik og `/etc/hosts` | `/etc/hosts` peger `*.lab.local` mod maskinen, mens Traefik senere modtager HTTP-trafik og videresender den gennem Kubernetes Services |
 
 Kæden er:
@@ -34,3 +30,8 @@ Det er værd at holde fast, at et `kubectl apply` kun ændrer ønsket tilstand.
 Det er control loopene, kubelet og containerd, der omsætter den til kørende
 pods. Netop derfor er `kubectl get nodes` og `kubectl get pods` kørselsbevis,
 mens scripts og YAML alene er input.
+
+## Relateret
+
+- [Lærebog: Fase 0](../laerebog/fase-0/index.md)
+- [Bevis: node og runtime](../bevis/fase-0/nodes.txt)

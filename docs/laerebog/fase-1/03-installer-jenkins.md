@@ -25,7 +25,7 @@ du `REVISION: 2`, er det altså ikke en fejl, men et tidligere forsøg:
 `upgrade --install` betyder "opret hvis den ikke findes, opdater hvis den gør" —
 samme kommando kan køres igen og igen. Det er derfor, konfigurationen kan leve i
 git. Læs mere om
-[trinmekanikken](baggrund/trin-mekanik.md#trin-3--helm-upgrade---install-nu-rammer-det-klyngen).
+[Helm-chart og release](../../teori/helm-chart-og-release.md#helm-upgrade---install-nu-rammer-det-klyngen).
 
 ## Skriv
 
@@ -39,6 +39,6 @@ supplere filen med den kanoniske status-visning.
 
 ## Relateret
 
-- [Bevis og idempotens](baggrund/bevis-og-idempotens.md)
+- [Helm-chart og release](../../teori/helm-chart-og-release.md)
 - [Forrige trin](02-opret-admin-secret.md)
 - [Næste trin](04-verificer-pod.md)

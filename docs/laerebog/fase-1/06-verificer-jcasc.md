@@ -45,7 +45,7 @@ kubectl exec -n jenkins jenkins-0 -c jenkins -- \
 
 Det er forskellen på at *have* en konfigurationsfil og at *bruge* den. Beviset
 er, at teksten fra git dukker op i det kørende system. Læs mere om
-[trinmekanikken](baggrund/trin-mekanik.md#trin-6--beviset-konfigurationen-kommer-fra-git).
+[JCasC, credentials og sikkerhedsrealm](../../teori/jcasc-credentials-og-sikkerhed.md#beviset-konfigurationen-kommer-fra-git).
 
 ## Skriv
 

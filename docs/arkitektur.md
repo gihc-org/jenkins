@@ -38,6 +38,7 @@ senere faser; se fase-tabellen i `PLAN.md`.
 │   ├── arkitektur.md     # dette dokument
 │   ├── logbog.md         # hvad blev gjort, og hvorfor
 │   ├── laerebog/         # aktiv læringssti med faseoversigter og trinsider
+│   ├── teori/            # emneopdelt forklaring og arkitektur
 │   ├── faser/            # kompatibilitetsstier for flyttede faseark
 │   ├── referencer/       # emneopdelt opslagsværk og fejlfinding
 │   ├── bevis/            # fase-N/ med logs, renderede manifester, skærmbilleder

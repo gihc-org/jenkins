@@ -122,8 +122,9 @@ Put new work in the directory that matches its kind, following the tree in
   choices, alternatives and consequences. ADR prose follows the documentation
   language, while filenames and identifiers remain stable.
 - `docs/laerebog/` – the mdBook learning path. Each phase entry explains goals
-  and prerequisites and links to dedicated pages for each step. Temporary
-  background chapters remain until theory moves to `docs/teori/`.
+  and prerequisites and links to dedicated pages for each step.
+- `docs/teori/` – durable explanation chapters. They describe how components
+  work and why the lab uses them, independently of the phase sequence.
 - `docs/faser/fase-N.md` – compatibility redirects for phase worksheets that
   have moved. Fase 0 and 1 now live under `docs/laerebog/fase-N/`.
   Legacy sheets can still be built to PDF for reading away from the machine
