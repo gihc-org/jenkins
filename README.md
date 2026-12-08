@@ -17,6 +17,7 @@ Jobopslaget er den faglige kravbaseline, og CV'et viser udgangspunktet.
 | [`PLAN.md`](PLAN.md) | Overblik: mål, status, fase-tabel og kravmapping fra opslaget. |
 | [`docs/faser/`](docs/faser) | Arbejdsarkene, ét pr. fase: først teori om komponenterne, derefter de præcise skridt. |
 | [`docs/referencer/`](docs/referencer) | Emneopdelt opslagsværk med årsager, fælder, kommandoer og kilder. |
+| [`docs/beslutninger/`](docs/beslutninger) | Arkitekturbeslutninger og begrundelser, inklusive målet for mdBook-omstruktureringen. |
 | [`AGENTS.md`](AGENTS.md) | Instruktioner til coding agents, der arbejder i dette repo. |
 | [`Opslag`](Opslag) | Jobopslaget (kilde). |
 | [`2026-09-22_ufst-2-jenkins.toml`](2026-09-22_ufst-2-jenkins.toml) | CV (kilde). |

@@ -263,3 +263,16 @@ forløbet og bruge det til samtaler.
   tidligere snapshot.
 - Bevis: `docs/bevis/fase-1/rendered.yaml`.
 - Næste: trin 2 – opret den throwaway admin-secret.
+
+### 2026-12-08 – Fase 0: mdBook-dokumentationsmodel besluttet
+- Byggede: ADR 0001 fastlægger én mdBook med separate dele til lærebog, teori,
+  how-to, runbooks, reference, beslutninger, bevis og historik. Faserne bevares
+  som lærebogens rækkefølge.
+- Drillede: `fase-1.md` og de nuværende referencer blander læring, teori,
+  kommandoer og fejlfinding. Migreringen skal derfor ske trinvist uden at
+  flytte indhold og ændre den faglige betydning i samme skridt.
+- Tjekket: de ændrede Markdown-filer kan parses med `pandoc`, og
+  `git diff --check` rapporterer ingen formateringsfejl.
+- Bevis: `docs/beslutninger/0001-mdbook-dokumentationsmodel.md` og
+  `git diff`.
+- Næste: opret `book.toml`, `docs/SUMMARY.md` og bogens forside.

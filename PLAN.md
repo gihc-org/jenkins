@@ -55,16 +55,17 @@ Og vi dokumenterer løbende fire steder:
 
 | | |
 | --- | --- |
-| **Fase** | 1 – Jenkins på k3s med JCasC |
-| **Arbejdsark** | [docs/faser/fase-1.md](docs/faser/fase-1.md) |
-| **Næste skridt** | Trin 2: opret Jenkins' admin-secret i namespacet `jenkins` |
-| **Færdig når** | Trin 1–8 er bevist, forståelsesspørgsmålene er besvaret, og rollback er afprøvet med `--dry-run` |
+| **Fase** | Fase 1 er sat på pause; Fase 0-opfølgning for dokumentation er aktiv |
+| **Arbejdsark** | [ADR 0001](docs/beslutninger/0001-mdbook-dokumentationsmodel.md) |
+| **Næste skridt** | Opret mdBook-skelettet: `book.toml`, `docs/SUMMARY.md` og forside |
+| **Derefter** | Genoptag Fase 1, trin 2: opret Jenkins' admin-secret |
+| **Færdig når** | Dokumentationen kan bygges som mdBook, og Fase 1 kan fortsætte uden den blandede struktur |
 
 Den oprindelige maskine nåede Fase 1, trin 1–5. De beviser og afkrydsninger
 beskriver stadig den maskine. Erstatningsmaskinen har nu k3s, `kubectl`, Helm,
 kubeconfig og de fem namespaces. Jenkins' admin-secret, PVC og Helm-release
-findes ikke. Trin 1 er valideret igen på erstatningsmaskinen, så Fase 1
-fortsætter ved trin 2.
+findes ikke. Trin 1 er valideret igen på erstatningsmaskinen. Fase 1 er midlertidigt
+stoppet før trin 2, indtil mdBook-grundlaget er stabilt.
 
 ## Faserne
 
@@ -74,7 +75,7 @@ vilje, så planen ikke vokser foran arbejdet.
 | Fase | Tema | Ark | Status |
 | --- | --- | --- | --- |
 | 0 | Miljø, git og grundlag | [fase-0.md](docs/faser/fase-0.md) | færdig 2026-12-05 |
-| 1 | Jenkins på k3s med JCasC | [fase-1.md](docs/faser/fase-1.md) | i gang; trin 1 færdig, næste er trin 2 |
+| 1 | Jenkins på k3s med JCasC | [fase-1.md](docs/faser/fase-1.md) | pause; trin 1 færdig, næste er trin 2 |
 | 2 | Pipelines og shared libraries | – | senere |
 | 3 | Kubernetes-agenter og container-images | – | senere |
 | 4 | Git & GitHub-integration (webhooks) | – | senere |
@@ -83,6 +84,17 @@ vilje, så planen ikke vokser foran arbejdet.
 | 7 | Drift, overvågning og fejlfinding | – | senere |
 | 8 | Driftsdemo og vidensdeling | – | senere |
 | 9 | Rancher og VM-drift (valgfri) | – | senere |
+
+### Tværgående dokumentationsspor
+
+Dokumentationen omstruktureres til én mdBook med separate dele til lærebog,
+teori, how-to, runbooks og reference. Faserne bevares som lærebogens
+læringssti. Beslutningen og migreringsrækkefølgen står i
+[ADR 0001](docs/beslutninger/0001-mdbook-dokumentationsmodel.md).
+
+Sporet hører under Fase 0 som en opfølgning, fordi det ændrer fundamentet for
+både læring og drift. Det er ikke en ny fagfase. Fase 1, trin 2 genoptages, når
+mdBook-grundlaget er stabilt.
 
 ## Krav fra opslaget → hvor de dækkes
 

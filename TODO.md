@@ -2,13 +2,20 @@
 
 Den autoritative status står i [`PLAN.md`](PLAN.md) under "Hvor er vi nu".
 Forudsætningerne står i [`README.md`](README.md), og teori og skridt står i
-`docs/faser/fase-0.md` og `docs/faser/fase-1.md`. Denne fil er indgangen, så en
-ny session kan komme i gang på et minut.
+`docs/faser/fase-0.md` og `docs/faser/fase-1.md`. Dokumentationens målform står
+i [ADR 0001](docs/beslutninger/0001-mdbook-dokumentationsmodel.md). Denne fil er
+indgangen, så en ny session kan komme i gang på et minut.
 
 ## Næste skridt
 
-**Fase 1, trin 2:** Helm-repoet er tilføjet, og trin 1 er valideret igen på
-erstatningsmaskinen med et 710-linjes render. Fortsæt med trin 2 i
+**Dokumentationsplatform, migrering 1:** Arbejd på branchen
+`docs/mdbook-omstrukturering`, og følg
+[ADR 0001](docs/beslutninger/0001-mdbook-dokumentationsmodel.md). Første
+implementeringstrin er at oprette `book.toml`, `docs/SUMMARY.md` og den nye
+forside uden at flytte fagligt indhold. Derefter opdeles dokumentationen
+trinvist efter ADR'ens migreringsplan.
+
+Når mdBook-grundlaget er stabilt, genoptages **Fase 1, trin 2** i
 [`docs/faser/fase-1.md`](docs/faser/fase-1.md): opret den throwaway
 `jenkins-admin`-secret. Admin-secret, Helm-release, PVC og Jenkins-data findes
 kun på den gamle maskine og skal ikke forventes på den nye.
@@ -57,15 +64,17 @@ beviserne skal genskabes på den nye maskine.
   `[sandbox_workspace_write] network_access = true` i `~/.codex/config.toml`
   (og `web_search = "live"` for websøgning). Opskriften står i `AGENTS.md`
   under "Environment facts".
-- Fase 0 er formelt lukket på den nye maskine. Fase 1 skal begynde ved trin 1,
-  fordi Jenkins' admin-secret, release og PVC endnu ikke findes her.
+- Fase 0 er formelt lukket på den nye maskine. Fase 1, trin 1 er genskabt her;
+  dokumentationsomstruktureringen pauses før trin 2, så lærebogens næste trin
+  ikke skrives ind i den gamle blandede dokumentstruktur.
 
 ## Start-prompt til næste session
 
 > *"Læs `~/projects/jenkins/PLAN.md`, `TODO.md`, `README.md`,
+> `docs/beslutninger/0001-mdbook-dokumentationsmodel.md`,
 > `docs/faser/fase-0.md`, `docs/referencer/README.md` og derefter
 > `docs/faser/fase-1.md`, før du ændrer noget. Tjek først `git status`, arbejd
-> på `trunk`, og start kun med et rent arbejdstræ.*
+> på `docs/mdbook-omstrukturering`, og start kun med et rent arbejdstræ.*
 >
 > *Aktuel status: Projektet kører på en erstatningsmaskine med Debian 13,
 > x86_64 og 3,7 GiB RAM. Fase 0 er færdig med k3s/kubectl v1.37.3, Helm
@@ -74,14 +83,18 @@ beviserne skal genskabes på den nye maskine.
 > forståelsesspørgsmål. Beviset ligger i `docs/bevis/fase-0/`, og de uddybende
 > svar ligger i `docs/referencer/`.*
 >
-> *Næste opgave er Fase 1, trin 2: opret en throwaway `jenkins-admin`-secret i
-> namespacet `jenkins`. Kontrollér først, at namespacet findes, og at secret'en
-> ikke allerede er oprettet. Gem kun bevis for navnene på secret'ens nøgler,
-> aldrig passwordværdien. Spørg om lov, før nogen form for rigtig rollback
-> køres.*
+> *Næste opgave er første trin af mdBook-migreringen: opret bogens
+> `book.toml`, `docs/SUMMARY.md` og forside uden at flytte fagligt indhold.
+> Følg migreringsplanen i ADR 0001 ét trin ad gangen. Efter
+> dokumentationsgrundlaget genoptages Fase 1, trin 2: opret en throwaway
+> `jenkins-admin`-secret i namespacet `jenkins`. Kontrollér først, at
+> namespacet findes, og at secret'en ikke allerede er oprettet. Gem kun bevis
+> for navnene på secret'ens nøgler, aldrig passwordværdien. Spørg om lov, før
+> nogen form for rigtig rollback køres.*
 >
-> *Fase 1 fortsætter ved trin 2, ikke trin 6. Den oprindelige maskine nåede trin
-> 1–5 med chart 5.9.68, controller `2.580.1-jdk21` og agent
+> *Fase 1 fortsætter ved trin 2 efter dokumentationsmigreringen, ikke trin 6.
+> Den oprindelige maskine nåede trin 1–5 med chart 5.9.68, controller
+> `2.580.1-jdk21` og agent
 > `3385.vf1123fb_515da_-1-jdk21`, men erstatningsmaskinen har endnu ingen
 > Jenkins-secret, PVC eller Helm-release. Gamle Fase 1-beviser er historiske og
 > skal genskabes. Det samme gælder `rendered.yaml`, som også kan ændre én linje

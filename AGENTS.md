@@ -118,9 +118,14 @@ Put new work in the directory that matches its kind, following the tree in
 - `docs/referencer/` – durable, topic-based references for daily lookup. Each
   document explains how a component works, how it is used in this lab, which
   failure modes matter and which evidence supports it.
-- `docs/faser/fase-N.md` – the per-phase worksheet: task checklist, evidence
-  pointers and short answers in the owner's own words, linked to the deeper
-  topic references.
+- `docs/beslutninger/` – Architecture Decision Records (ADRs) for durable
+  choices, alternatives and consequences. ADR prose follows the documentation
+  language, while filenames and identifiers remain stable.
+- `docs/faser/fase-N.md` – the current per-phase worksheet format: task
+  checklist, evidence pointers and short answers in the owner's own words,
+  linked to the deeper topic references. During the mdBook migration this
+  content moves to `docs/laerebog/fase-N/`, where theory is replaced by links
+  to dedicated topic chapters.
   The sheets are built to PDF for reading away from the machine (PDFs are
   excluded in `.gitignore`, the recipe is not):
 
@@ -137,13 +142,21 @@ Put new work in the directory that matches its kind, following the tree in
   ready-to-paste start prompt. It deliberately does **not** repeat status; that
   lives in `PLAN.md`.
 
+The target documentation model is defined in
+[ADR 0001](docs/beslutninger/0001-mdbook-dokumentationsmodel.md). It separates
+the active learning book, theory, how-to guides, runbooks and reference into
+one mdBook. During migration, the existing `docs/faser/` and
+`docs/referencer/` paths remain canonical until their content has been moved
+and verified.
+
 ## Conventions
 
 - Docs and commit-message prose: **Danish** (the owner's working language).
 - Code, identifiers and code comments: **English**.
 - Documentation filenames follow the existing Danish documentation structure
-  (`docs/faser`, `docs/referencer`, `docs/bevis`); code and configuration
-  filenames remain English.
+  (`docs/faser`, `docs/referencer`, `docs/bevis`, `docs/beslutninger` and the
+  target directories in ADR 0001); code and configuration filenames remain
+  English.
 - Markdown is the canonical documentation format. AsciiDoc drafts may be kept
   as source material, but canonical content must not be duplicated in two
   formats.
