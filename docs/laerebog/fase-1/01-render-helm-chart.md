@@ -33,6 +33,7 @@ Helm-testpoddens tilfældige navn var der ingen forskel fra det tidligere render
 
 ## Relateret
 
+- [How-to: Render og validér Jenkins-chartet](../../howto/render-og-valider-jenkins-chart.md)
 - [Helm-chart og release](../../teori/helm-chart-og-release.md)
 - [Bevis og genopbygning fra git](../../teori/bevis-og-genopbygning.md)
 - [Næste trin](02-opret-admin-secret.md)

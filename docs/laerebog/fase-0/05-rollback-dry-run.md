@@ -44,5 +44,6 @@ ikke kravet om den arkiverede dry-run.
 
 ## Relateret
 
+- [How-to: Rul k3s-laboratoriet tilbage](../../howto/rul-k3s-laboratoriet-tilbage.md)
 - [Forrige trin](04-gem-bevis.md)
 - [Næste trin](06-forstaaelse-og-luk-fasen.md)

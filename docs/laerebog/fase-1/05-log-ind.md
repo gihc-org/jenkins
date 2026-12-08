@@ -39,5 +39,6 @@ når ingressen driller. Læs mere om
 
 ## Relateret
 
+- [How-to: Log ind på Jenkins](../../howto/log-ind-paa-jenkins.md)
 - [Forrige trin](04-verificer-pod.md)
 - [Næste trin](06-verificer-jcasc.md)

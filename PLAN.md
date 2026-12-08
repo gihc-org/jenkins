@@ -62,7 +62,7 @@ Og vi dokumenterer løbende fire steder:
 | --- | --- |
 | **Fase** | Fase 1 er sat på pause; Fase 0-opfølgning for dokumentation er aktiv |
 | **Arbejdsark** | [ADR 0001](docs/beslutninger/0001-mdbook-dokumentationsmodel.md) |
-| **Næste skridt** | Migrering 7: udbyg how-to- og runbookdækningen |
+| **Næste skridt** | Migrering 8: færdiggør og validér referencekapitlet |
 | **Derefter** | Genoptag Fase 1, trin 2: opret Jenkins' admin-secret |
 | **Færdig når** | Dokumentationen kan bygges som mdBook, og Fase 1 kan fortsætte uden den blandede struktur |
 

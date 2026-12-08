@@ -55,5 +55,6 @@ Den nye maskines kørsel er dokumenteret i:
 
 ## Relateret
 
+- [How-to: Indsaml kørselsbevis](../../howto/indsaml-bevis.md)
 - [Forrige trin](03-verificer-klynge-og-kubeconfig.md)
 - [Næste trin](05-rollback-dry-run.md)

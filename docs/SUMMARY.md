@@ -38,26 +38,44 @@
 # How-to
 
 - [How-to-oversigt](howto/index.md)
+- [Bootstrap laboratoriemiljøet](howto/bootstrap-laboratoriemiljoet.md)
+- [Indsaml kørselsbevis](howto/indsaml-bevis.md)
+- [Rul k3s-laboratoriet tilbage](howto/rul-k3s-laboratoriet-tilbage.md)
 - [Inspicér container-runtime](howto/inspicer-container-runtime.md)
 - [Håndter flere kubeconfigs](howto/haandter-flere-kubeconfigs.md)
 - [Opret en lokal k3d-testklynge](howto/opret-lokal-k3d-testklynge.md)
 - [Inspicér k3s på hosten](howto/inspicer-k3s-paa-hosten.md)
+- [Render og validér Jenkins-chartet](howto/render-og-valider-jenkins-chart.md)
+- [Opret Jenkins admin-secret](howto/opret-jenkins-admin-secret.md)
+- [Installér eller opdatér Jenkins](howto/installer-eller-opdater-jenkins.md)
+- [Log ind på Jenkins](howto/log-ind-paa-jenkins.md)
+- [Verificér JCasC](howto/verificer-jcasc.md)
+- [Genopbyg eller rul Jenkins tilbage](howto/genopbyg-eller-rul-jenkins-tilbage.md)
 
 # Runbooks
 
 - [Runbookoversigt](runbooks/index.md)
+- [Node NotReady](runbooks/node-notready.md)
+- [Kubernetes-API utilgængeligt](runbooks/kubernetes-api-utilgaengeligt.md)
 - [ImagePullBackOff](runbooks/imagepullbackoff.md)
 - [docker ps viser ikke klyngens containere](runbooks/docker-ps-virker-ikke-paa-k3s.md)
 - [Kubeconfig overskriver eller giver uventet adgang](runbooks/kubeconfig-overskriver-eller-giver-uventet-adgang.md)
 - [k3d kan ikke starte](runbooks/k3d-kan-ikke-starte.md)
 - [k3d-data forsvinder efter sletning](runbooks/k3d-data-forsvinder-efter-sletning.md)
 - [Port 80 eller 443 er optaget](runbooks/port-80-eller-443-optaget.md)
+- [Helm-release fejler](runbooks/helm-release-fejler.md)
+- [Jenkins PVC Pending](runbooks/jenkins-pvc-pending.md)
+- [Jenkins CrashLoopBackOff](runbooks/jenkins-crashloopbackoff.md)
+- [JCasC reload fejler](runbooks/jcasc-reload-fejler.md)
+- [Jenkins ingress utilgængelig](runbooks/jenkins-ingress-utilgaengelig.md)
+- [Jenkins-login fejler](runbooks/jenkins-login-fejler.md)
 
 # Reference
 
 - [Referenceoversigt](reference/index.md)
 - [Versioner og images](reference/versioner-og-images.md)
 - [Namespaces og endepunkter](reference/namespaces-og-endepunkter.md)
+- [Dokumentationsdækning](reference/dokumentationsdaekning.md)
 
 # Projekt
 

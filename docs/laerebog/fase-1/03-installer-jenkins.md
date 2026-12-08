@@ -39,6 +39,7 @@ supplere filen med den kanoniske status-visning.
 
 ## Relateret
 
+- [How-to: Installér eller opdatér Jenkins](../../howto/installer-eller-opdater-jenkins.md)
 - [Helm-chart og release](../../teori/helm-chart-og-release.md)
 - [Forrige trin](02-opret-admin-secret.md)
 - [Næste trin](04-verificer-pod.md)

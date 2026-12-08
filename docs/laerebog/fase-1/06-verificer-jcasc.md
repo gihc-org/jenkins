@@ -53,5 +53,6 @@ Skærmbillede i `docs/bevis/fase-1/` + log-filen.
 
 ## Relateret
 
+- [How-to: Verificér JCasC](../../howto/verificer-jcasc.md)
 - [Forrige trin](05-log-ind.md)
 - [Næste trin](07-genopbyg-fra-git.md)

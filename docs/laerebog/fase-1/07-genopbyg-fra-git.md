@@ -32,5 +32,6 @@ Notér resultatet i logbogen.
 
 ## Relateret
 
+- [How-to: Genopbyg eller rul Jenkins tilbage](../../howto/genopbyg-eller-rul-jenkins-tilbage.md)
 - [Forrige trin](06-verificer-jcasc.md)
 - [Næste trin](08-luk-fasen.md)

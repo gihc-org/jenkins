@@ -32,5 +32,6 @@ Gem den rå kørsel og de efterfølgende verifikationer i `docs/bevis/fase-0/`.
 
 ## Relateret
 
+- [How-to: Bootstrap laboratoriemiljøet](../../howto/bootstrap-laboratoriemiljoet.md)
 - [Forrige trin](01-forbered-repo-og-vaerktoejer.md)
 - [Næste trin](03-verificer-klynge-og-kubeconfig.md)

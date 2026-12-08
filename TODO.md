@@ -10,12 +10,12 @@ indgangen, så en ny session kan komme i gang på et minut.
 
 ## Næste skridt
 
-**Dokumentationsplatform, migrering 7:** Arbejd på branchen
+**Dokumentationsplatform, migrering 8:** Arbejd på branchen
 `docs/mdbook-omstrukturering`, og følg
 [ADR 0001](docs/beslutninger/0001-mdbook-dokumentationsmodel.md). mdBook-skelettet,
-læringsstien, teorien og de første how-to- og runbookkapitler er bygget og
-verificeret. Næste trin er at gennemgå dækningen og udbygge de manglende
-opgave- og symptomgange uden at duplikere teorien.
+læringsstien, teorien, how-to, runbooks og det første referencekapitel er
+bygget og verificeret. Næste trin er at færdiggøre referencekapitlet og validere
+versioner, navne, stier og endepunkter mod den aktive maskine.
 
 Når mdBook-grundlaget er stabilt, genoptages **Fase 1, trin 2** i
 [`docs/laerebog/fase-1/02-opret-admin-secret.md`](docs/laerebog/fase-1/02-opret-admin-secret.md):
@@ -88,9 +88,9 @@ beviserne skal genskabes på den nye maskine.
 > forståelsesspørgsmål. Beviset ligger i `docs/bevis/fase-0/`, og de uddybende
 > svar ligger i `docs/teori/`.*
 >
-> *Næste opgave er syvende trin af mdBook-migreringen: gennemgå dækningen af
-> how-to og runbooks og udbyg de manglende procedurer. Flyt og omskriv i små,
-> kontrollerede skridt, så hver oplysning fortsat har ét kanonisk hjem. Følg
+> *Næste opgave er ottende trin af mdBook-migreringen: færdiggør og validér
+> referencekapitlet mod den aktive maskine. Flyt og omskriv i små, kontrollerede
+> skridt, så hver oplysning fortsat har ét kanonisk hjem. Følg
 > migreringsplanen i ADR 0001 ét trin ad gangen. Efter
 > dokumentationsgrundlaget genoptages Fase 1, trin 2: opret en throwaway
 > `jenkins-admin`-secret i namespacet `jenkins`. Kontrollér først, at

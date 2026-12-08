@@ -67,6 +67,7 @@ sig. Mønstret i fuld længde står i `docs/arkitektur.md` under
 
 ## Relateret
 
+- [How-to: Opret Jenkins admin-secret](../../howto/opret-jenkins-admin-secret.md)
 - [JCasC, credentials og sikkerhedsrealm](../../teori/jcasc-credentials-og-sikkerhed.md)
 - [Forrige trin](01-render-helm-chart.md)
 - [Næste trin](03-installer-jenkins.md)

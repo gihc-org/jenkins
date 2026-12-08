@@ -347,3 +347,13 @@ forløbet og bruge det til samtaler.
 - Bevis: `docs/howto/`, `docs/runbooks/`, `docs/reference/` og
   `docs/bevis/fase-0/mdbook-build-trin-6.txt`.
 - Næste: gennemgå dækningen og udbyg de manglende how-to- og runbookgange.
+
+### 2026-12-08 – Fase 0: how-to- og runbookdækning udbygget
+- Byggede: Dækningsmatrix for Fase 0–1 samt ni nye how-to-kapitler og otte nye
+  runbooks. Lærebogens trin linker nu også til de genbrugelige procedurer.
+- Drillede: Dokumenterne skelner mellem verificeret indhold og forberedte
+  procedurer, som først kan afprøves, når den relevante Jenkins-tilstand findes
+  på erstatningsmaskinen.
+- Bevis: `docs/reference/dokumentationsdaekning.md` og
+  `docs/bevis/fase-0/mdbook-build-trin-7.txt`.
+- Næste: færdiggør og validér referencekapitlet mod den aktive maskine.

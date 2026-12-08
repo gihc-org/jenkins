@@ -1,0 +1,41 @@
+# Captured 2026-12-08 on the replacement host during mdBook migration step 7.
+# Branch: docs/mdbook-omstrukturering
+
+# mdbook --version
+mdbook v0.5.4
+
+# mdbook build
+ INFO Book building has started
+ INFO Running the html backend
+ INFO HTML book written to `/home/kristiannj/projects/jenkins/book`
+
+# Generated book
+116 files
+47 navigable chapters
+
+# Coverage additions checked in the generated TOC
+Bootstrap laboratoriemiljøet
+Indsaml kørselsbevis
+Rul k3s-laboratoriet tilbage
+Render og validér Jenkins-chartet
+Opret Jenkins admin-secret
+Installér eller opdatér Jenkins
+Log ind på Jenkins
+Verificér JCasC
+Genopbyg eller rul Jenkins tilbage
+Node NotReady
+Kubernetes-API utilgængeligt
+Helm-release fejler
+Jenkins PVC Pending
+Jenkins CrashLoopBackOff
+JCasC reload fejler
+Jenkins ingress utilgængelig
+Jenkins-login fejler
+Dokumentationsdækning
+
+# Local Markdown link checks
+Theory, how-to, runbooks, reference and both learning paths:
+No missing local link targets.
+
+# Markdown parser
+All new and changed Markdown files parsed with pandoc.

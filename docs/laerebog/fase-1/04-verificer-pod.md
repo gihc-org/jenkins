@@ -59,5 +59,6 @@ fra teorien bekræftet i virkeligheden.
 
 ## Relateret
 
+- [How-to: Installér eller opdatér Jenkins](../../howto/installer-eller-opdater-jenkins.md)
 - [Forrige trin](03-installer-jenkins.md)
 - [Næste trin](05-log-ind.md)

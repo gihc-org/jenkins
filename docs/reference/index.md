@@ -8,3 +8,4 @@ fejlfindingsprocedurer.
 
 - [Versioner og images](versioner-og-images.md)
 - [Namespaces og endepunkter](namespaces-og-endepunkter.md)
+- [Dokumentationsdækning](dokumentationsdaekning.md)
