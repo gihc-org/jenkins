@@ -8,7 +8,7 @@
 
 ```bash
 kubectl describe pod <pod> -n <namespace>
-k3s crictl images
+sudo k3s crictl images
 ```
 
 Læs poddens Events og kontrollér image-navn, tag og pull-policy.
@@ -26,8 +26,8 @@ Publicér image til et registry, som klyngen kan hente fra. I et lokalt
 testforløb kan et image-arkiv importeres:
 
 ```bash
-k3s ctr images import <image-arkiv>
-k3s crictl images
+sudo k3s ctr images import <image-arkiv>
+sudo k3s crictl images
 ```
 
 Kontrollér, at det image-navn og tag, pod-manifestet refererer til, faktisk

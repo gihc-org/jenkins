@@ -1,0 +1,45 @@
+# Captured 2026-12-08 on the replacement host during mdBook migration step 8.
+# Branch: docs/mdbook-omstrukturering
+
+# mdbook --version
+mdbook v0.5.4
+
+# mdbook build
+ INFO Book building has started
+ INFO Running the html backend
+ INFO HTML book written to `/home/kristiannj/projects/jenkins/book`
+
+# Reference pages
+book/reference/index.html
+book/reference/versioner-og-images.html
+book/reference/namespaces-og-endepunkter.html
+book/reference/jenkins-konfiguration.html
+book/reference/filer-stier-og-kommandoer.html
+book/reference/dokumentationsdaekning.html
+
+# Live reference validation
+kubectl:
+- node kristian-80xr is Ready
+- k3s v1.37.3+k3s1
+- containerd://2.3.7-k3s1
+- local-path is default StorageClass
+- no Jenkins secret, PVC or ingress exists yet
+
+helm:
+- only k3s system releases exist in kube-system
+
+host:
+- Debian GNU/Linux 13 on x86_64
+- 3.7 GiB RAM total
+- 28 GiB free on the workspace filesystem
+- /var/lib/rancher/k3s/storage does not exist until a PVC is bound
+
+sudo:
+- `sudo k3s crictl` requires an interactive password and was not used by the
+  non-interactive validation
+
+# Generated file count
+120
+
+# Local Markdown link check
+No missing local link targets.

@@ -43,7 +43,8 @@ option, som bruger `cri-dockerd` i stedet for containerd. Det er ikke den
 
 ## Relateret
 
-- [Inspicér container-runtime](../howto/inspicer-container-runtime.md)
+- [Inspicér container-runtime](../howto/inspicer-container-runtime.md), som
+  kræver interaktiv `sudo` på den nuværende maskine
 - [ImagePullBackOff](../runbooks/imagepullbackoff.md)
 - [docker ps viser ikke klyngens containere](../runbooks/docker-ps-virker-ikke-paa-k3s.md)
 - [Nodebevis: containerd-runtime](../bevis/fase-0/nodes.txt)

@@ -4,14 +4,18 @@
 
 **Forudsætninger:** k3s kører på hosten.
 
+`crictl`-kommandoerne kræver læseadgang til k3s' root-ejede runtimefiler. På
+den nuværende maskine skal de derfor køres med interaktiv `sudo`; en
+ikke-interaktiv agentproces kan ikke indtaste passwordet.
+
 ## Gør
 
 Brug CRI-grænsefladen, når problemet skal ses i Kubernetes' navnerum:
 
 ```bash
-k3s crictl ps
-k3s crictl images
-k3s crictl logs <container-id>
+sudo k3s crictl ps
+sudo k3s crictl images
+sudo k3s crictl logs <container-id>
 ```
 
 `ctr` går uden om CRI og er normalt ikke det rigtige førstevalg ved
@@ -19,7 +23,7 @@ Kubernetes-fejlfinding. Den er nyttig ved image-import og lavere niveaus
 fejlfinding:
 
 ```bash
-k3s ctr images import <image-arkiv>
+sudo k3s ctr images import <image-arkiv>
 ```
 
 ## Forventet
@@ -34,7 +38,7 @@ Krydsér med Kubernetes' syn:
 
 ```bash
 kubectl get pods -A
-k3s crictl ps
+sudo k3s crictl ps
 ```
 
 En container, som Kubernetes viser som kørende, skal kunne findes gennem CRI.

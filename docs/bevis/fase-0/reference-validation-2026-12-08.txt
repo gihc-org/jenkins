@@ -1,0 +1,58 @@
+# Captured 2026-12-08 on the replacement host for the reference chapter.
+# Commands were read-only. kubectl/helm required temporary network access.
+
+# kubectl get nodes -o wide
+NAME            STATUS   ROLES           AGE    VERSION        INTERNAL-IP     EXTERNAL-IP   OS-IMAGE                       KERNEL-VERSION                 CONTAINER-RUNTIME
+kristian-80xr   Ready    control-plane   4d1h   v1.37.3+k3s1   192.168.0.165   <none>        Debian GNU/Linux 13 (trixie)   6.12.118+deb13-amd64 (amd64)   containerd://2.3.7-k3s1
+
+# kubectl get namespaces
+NAME              STATUS   AGE
+default           Active   4d1h
+gitea             Active   4d1h
+jenkins           Active   4d1h
+kube-node-lease   Active   4d1h
+kube-public       Active   4d1h
+kube-system       Active   4d1h
+monitoring        Active   4d1h
+registry          Active   4d1h
+vault             Active   4d1h
+
+# kubectl get storageclass
+NAME                   PROVISIONER             RECLAIMPOLICY   VOLUMEBINDINGMODE      ALLOWVOLUMEEXPANSION   AGE
+local-path (default)   rancher.io/local-path   Delete          WaitForFirstConsumer   false                  4d1h
+
+# kubectl get ingress -A
+No resources found
+
+# kubectl get pvc -A
+No resources found
+
+# kubectl get secret jenkins-admin -n jenkins
+Error from server (NotFound): secrets "jenkins-admin" not found
+
+# helm list -A
+gateway-api-crd  kube-system  revision 1  deployed  gateway-api-crd-1.7.1  v1.7.0
+traefik           kube-system  revision 1  deployed  traefik-42.4.101+up42.4.1  v3.7.19
+traefik-crd       kube-system  revision 1  deployed  traefik-crd-41.6.101+up42.4.1  v3.7.1
+
+# kubectl get services -A
+Kubernetes API service: 10.43.0.1:443/TCP
+Traefik Service: LoadBalancer 10.43.157.190, external 192.168.0.165, 80/443 via node ports
+
+# kubectl config view --minify
+server: https://127.0.0.1:6443
+context: default
+namespace: default
+
+# Host checks
+Linux 6.12.118+deb13-amd64 x86_64
+Hostname: kristian-80xr
+Memory: 3.7 GiB total, 808 MiB available
+Workspace filesystem: 28 GiB available
+Kubeconfig: -rw------- kristiannj:kristiannj /home/kristiannj/.kube/config
+
+# Notes
+`sudo k3s crictl` requires an interactive password on this host and was not
+used for the automated validation. The node output supplies the runtime
+version. `/var/lib/rancher/k3s/storage` does not exist yet because no PVC has
+been bound.

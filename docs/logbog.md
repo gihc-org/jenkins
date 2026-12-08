@@ -357,3 +357,14 @@ forløbet og bruge det til samtaler.
 - Bevis: `docs/reference/dokumentationsdaekning.md` og
   `docs/bevis/fase-0/mdbook-build-trin-7.txt`.
 - Næste: færdiggør og validér referencekapitlet mod den aktive maskine.
+
+### 2026-12-08 – Fase 0: referencekapitlet valideret mod aktiv maskine
+- Byggede: Referencekapitlet har nu versioner, Jenkins-konfiguration, hosts,
+  services, filer, stier og kommandoer. Fakta blev kontrolleret med read-only
+  `kubectl`- og `helm`-kald mod den aktive klynge.
+- Drillede: `sudo k3s crictl` kræver interaktiv password på maskinen, så
+  runtimeversionen blev taget fra nodens `CONTAINER-RUNTIME`-felt. How-to- og
+  runbookkommandoerne er rettet til at vise `sudo`, hvor det er nødvendigt.
+- Bevis: `docs/bevis/fase-0/reference-validation-2026-12-08.txt` og
+  `docs/bevis/fase-0/mdbook-build-trin-8.txt`.
+- Næste: flyt relevante arkitekturvalg og logbogen til de sidste dokumentmål.

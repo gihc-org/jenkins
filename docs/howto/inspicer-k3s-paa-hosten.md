@@ -11,7 +11,7 @@ hosten.
 systemctl status k3s
 journalctl -u k3s
 ls /etc/rancher/k3s/
-k3s crictl ps
+sudo k3s crictl ps
 ```
 
 Start med de læsende kommandoer. Undgå at genstarte eller ændre

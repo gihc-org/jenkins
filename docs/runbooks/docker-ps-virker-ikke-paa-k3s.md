@@ -14,8 +14,8 @@ Kontrollér Kubernetes og CRI i stedet:
 
 ```bash
 kubectl get pods -A
-k3s crictl ps
-k3s crictl images
+sudo k3s crictl ps
+sudo k3s crictl images
 ```
 
 Det er ikke en fejl, at en podman-emulering af `docker` ikke deler image-store
@@ -23,13 +23,13 @@ eller runtime med k3s.
 
 ## Afhjælpning
 
-Brug `k3s crictl` til runtime-status og Kubernetes-kommandoer til pods. Brug
-kun `k3s ctr` ved image-import eller lavere niveaus fejlfinding.
+Brug `sudo k3s crictl` til runtime-status og Kubernetes-kommandoer til pods.
+Brug kun `sudo k3s ctr` ved image-import eller lavere niveaus fejlfinding.
 
 ## Verificér
 
 Den container, Kubernetes viser som kørende, skal kunne findes gennem
-`k3s crictl ps`.
+`sudo k3s crictl ps`.
 
 ## Relateret
 

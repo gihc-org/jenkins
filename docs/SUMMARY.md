@@ -75,6 +75,8 @@
 - [Referenceoversigt](reference/index.md)
 - [Versioner og images](reference/versioner-og-images.md)
 - [Namespaces og endepunkter](reference/namespaces-og-endepunkter.md)
+- [Jenkins-konfiguration](reference/jenkins-konfiguration.md)
+- [Filer, stier og kommandoer](reference/filer-stier-og-kommandoer.md)
 - [Dokumentationsdækning](reference/dokumentationsdaekning.md)
 
 # Projekt

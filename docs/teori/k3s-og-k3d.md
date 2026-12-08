@@ -19,7 +19,7 @@ containere.
 | Control plane | Host-process | Containeriseret node |
 | Persistens | Hostens filsystem og `local-path` | Node-containerens filsystem, medmindre der konfigureres volumes |
 | Flere noder på én maskine | Nej | Ja |
-| Fejlsøgning | `systemctl`, `journalctl`, `k3s crictl` | Ofte gennem containerlaget |
+| Fejlsøgning | `systemctl`, `journalctl`, `sudo k3s crictl` | Ofte gennem containerlaget |
 
 ## I dette laboratorium
 

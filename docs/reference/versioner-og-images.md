@@ -1,6 +1,6 @@
 # Versioner og images
 
-**Verificeret:** 2026-12-05 på erstatningsmaskinen.
+**Verificeret:** 2026-12-08 på erstatningsmaskinen.
 
 ## Platform
 
@@ -8,11 +8,15 @@
 | --- | --- |
 | OS | Debian GNU/Linux 13 `trixie` |
 | Arkitektur | `x86_64` |
-| RAM | Cirka 3,7 GiB |
+| Kernel | `6.12.118+deb13-amd64` |
+| Hostname og node | `kristian-80xr` |
+| RAM | 3,7 GiB total; 808 MiB available ved verifikationen |
+| Ledig disk på workspace | 28 GiB ved verifikationen |
 | k3s | `v1.37.3+k3s1` |
 | kubectl | `v1.37.3` |
 | Helm | `v3.22.1` |
 | mdBook | `v0.5.4` |
+| Container runtime | `containerd://2.3.7-k3s1` |
 
 ## Jenkins
 
@@ -35,3 +39,4 @@ kørsel, ikke gennem en kørende controller på denne maskine.
 - [Fase 0-værktøjsversioner](../bevis/fase-0/tool-versions.txt)
 - [Fase 0-node og runtime](../bevis/fase-0/nodes.txt)
 - [Jenkins-render](../bevis/fase-1/rendered.yaml)
+- [Referencevalidering 2026-12-08](../bevis/fase-0/reference-validation-2026-12-08.txt)
