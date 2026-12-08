@@ -1,0 +1,37 @@
+# Captured 2026-12-08 on the replacement host.
+
+# Successful documentation check
+$ ./scripts/check-docs.sh
+Building documentation with mdbook v0.5.4
+ INFO Book building has started
+ INFO Running the html backend
+ INFO HTML book written to `/home/kristiannj/projects/jenkins/book`
+Checking source and generated links
+Markdown source links: 401 checked
+Generated HTML links: 1912 checked
+Documentation checks passed.
+
+# Negative test
+A temporary document containing:
+[Brudt link](findes-ikke.md)
+
+made the same command exit with code 1:
+Markdown source link errors:
+- docs/ci-broken-link-test.md: missing source target findes-ikke.md
+
+The temporary file was removed after the test.
+
+# Static workflow validation
+$ bash -n scripts/check-docs.sh
+No output: syntax OK.
+
+$ python3 -m py_compile scripts/check_docs_links.py
+No output: syntax OK.
+
+$ python3 -c 'import yaml; yaml.safe_load(...)'
+workflow YAML parsed
+
+# Remaining verification
+The GitHub Actions workflow has not yet run on GitHub. Its first remote run is
+the final proof that the hosted runner can install mdBook 0.5.4 and execute the
+workflow.

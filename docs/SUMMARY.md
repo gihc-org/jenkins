@@ -51,6 +51,7 @@
 - [Log ind på Jenkins](howto/log-ind-paa-jenkins.md)
 - [Verificér JCasC](howto/verificer-jcasc.md)
 - [Genopbyg eller rul Jenkins tilbage](howto/genopbyg-eller-rul-jenkins-tilbage.md)
+- [Check dokumentationen](howto/check-dokumentationen.md)
 
 # Runbooks
 
@@ -78,11 +79,12 @@
 - [Jenkins-konfiguration](reference/jenkins-konfiguration.md)
 - [Filer, stier og kommandoer](reference/filer-stier-og-kommandoer.md)
 - [Dokumentationsdækning](reference/dokumentationsdaekning.md)
+- [Dokumentationskontrol](reference/dokumentationskontrol.md)
 
 # Projekt
 
 - [Arkitektur](arkitektur.md)
-- [Beslutninger](beslutninger/README.md)
+- [Beslutninger](beslutninger/index.md)
   - [ADR 0001 – mdBook-dokumentation](beslutninger/0001-mdbook-dokumentationsmodel.md)
   - [ADR 0002 – k3s på hosten](beslutninger/0002-k3s-direkte-paa-hosten.md)
   - [ADR 0003 – Helm og JCasC adskilt](beslutninger/0003-helm-og-jcasc-adskilt.md)

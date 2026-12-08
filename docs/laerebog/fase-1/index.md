@@ -57,8 +57,9 @@ Efter fasen kan du:
 
 ## Bevis
 
-Beviser lægges i [`docs/bevis/fase-1/`](../../bevis/fase-1/). Gamle beviser fra
-den oprindelige maskine er historiske og skal genskabes på erstatningsmaskinen.
+Beviser lægges i [`docs/bevis/fase-1/`](../../bevis/fase-1/rendered.yaml).
+Gamle beviser fra den oprindelige maskine er historiske og skal genskabes på
+erstatningsmaskinen.
 
 ## Fasen er færdig når
 

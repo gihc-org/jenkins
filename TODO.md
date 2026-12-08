@@ -10,15 +10,11 @@ indgangen, så en ny session kan komme i gang på et minut.
 
 ## Næste skridt
 
-**Dokumentationsplatform, migrering 10:** Arbejd på branchen
-`docs/mdbook-omstrukturering`, og følg
-[ADR 0001](docs/beslutninger/0001-mdbook-dokumentationsmodel.md). mdBook-skelettet,
-læringsstien, teorien, how-to, runbooks og referencekapitlet er bygget og
-verificeret, og arkitekturvalgene er formaliseret i ADR 0002–0004. Næste trin
-er at tilføje CI/linkkontrol og kontrollere, at dokumentationen kan bygges fra
-et rent checkout.
+Dokumentationsplatformen er bygget og verificeret med lokal linkkontrol og
+GitHub Actions-workflowen `.github/workflows/docs.yml`. Før næste session
+kontrolleres den første remote workflow-kørsel, når branchen er pushet.
 
-Når mdBook-grundlaget er stabilt, genoptages **Fase 1, trin 2** i
+**Næste skridt er Fase 1, trin 2** i
 [`docs/laerebog/fase-1/02-opret-admin-secret.md`](docs/laerebog/fase-1/02-opret-admin-secret.md):
 opret den throwaway
 `jenkins-admin`-secret. Admin-secret, Helm-release, PVC og Jenkins-data findes
@@ -89,11 +85,7 @@ beviserne skal genskabes på den nye maskine.
 > forståelsesspørgsmål. Beviset ligger i `docs/bevis/fase-0/`, og de uddybende
 > svar ligger i `docs/teori/`.*
 >
-> *Næste opgave er tiende trin af mdBook-migreringen: tilføj CI/linkkontrol og
-> kontrollér, at bogen kan bygges fra et rent checkout. Flyt og omskriv i små,
-> kontrollerede skridt, så hver oplysning fortsat har ét kanonisk hjem. Følg
-> migreringsplanen i ADR 0001 ét trin ad gangen. Efter
-> dokumentationsgrundlaget genoptages Fase 1, trin 2: opret en throwaway
+> *Næste opgave er at genoptage Fase 1, trin 2: opret en throwaway
 > `jenkins-admin`-secret i namespacet `jenkins`. Kontrollér først, at
 > namespacet findes, og at secret'en ikke allerede er oprettet. Gem kun bevis
 > for navnene på secret'ens nøgler, aldrig passwordværdien. Spørg om lov, før

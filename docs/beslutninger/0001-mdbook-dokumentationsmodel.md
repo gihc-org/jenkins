@@ -189,9 +189,8 @@ minimum angive maskine, værktøjsversioner, git-commit, kommando og resultat.
 Bogen bygges fra repositoryets `docs/`-mappe med `book.toml` i roden.
 Genereret output skal ligge i `book/` og være ignoreret i git.
 
-`mdbook` er ikke installeret på maskinen i øjeblikket. Installation og
-CI-opsætning vælges som en del af migreringen og skal pinnes, ligesom chart- og
-image-versioner.
+`mdbook` `v0.5.4` er installeret lokalt. CI installerer samme version, og både
+lokal og automatisk kontrol kører `./scripts/check-docs.sh`.
 
 ## Migrering
 
@@ -247,8 +246,8 @@ Migreringen er færdig, når:
 
 ## Relaterede dokumenter
 
-- [PLAN.md](../../PLAN.md)
-- [TODO.md](../../TODO.md)
-- [README.md](../../README.md)
-- [AGENTS.md](../../AGENTS.md)
+- [PLAN.md](https://github.com/gihc-org/jenkins/blob/trunk/PLAN.md)
+- [TODO.md](https://github.com/gihc-org/jenkins/blob/trunk/TODO.md)
+- [README.md](https://github.com/gihc-org/jenkins/blob/trunk/README.md)
+- [AGENTS.md](https://github.com/gihc-org/jenkins/blob/trunk/AGENTS.md)
 - [Arkitektur](../arkitektur.md)

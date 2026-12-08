@@ -25,3 +25,4 @@ Når en kommando fejler, findes den symptomdrevne procedure i
 - [Log ind på Jenkins](log-ind-paa-jenkins.md)
 - [Verificér JCasC](verificer-jcasc.md)
 - [Genopbyg eller rul Jenkins tilbage](genopbyg-eller-rul-jenkins-tilbage.md)
+- [Check dokumentationen](check-dokumentationen.md)

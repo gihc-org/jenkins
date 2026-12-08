@@ -14,7 +14,7 @@ konsekvenser og hvornår et valg skal tages op igen.
 
 ## Skabelon
 
-Nye ADR’er følger denne rækkefølge:
+Nye ADR'er følger denne rækkefølge:
 
 ```markdown
 # ADR NNNN: Titel

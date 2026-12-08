@@ -1,0 +1,64 @@
+name: Documentation
+
+on:
+  push:
+    branches:
+      - trunk
+    paths:
+      - ".github/workflows/docs.yml"
+      - "book.toml"
+      - "docs/**"
+      - "scripts/check-docs.sh"
+      - "scripts/check_docs_links.py"
+  pull_request:
+    paths:
+      - ".github/workflows/docs.yml"
+      - "book.toml"
+      - "docs/**"
+      - "scripts/check-docs.sh"
+      - "scripts/check_docs_links.py"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: docs-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build and check links
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Cache Cargo installation
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/bin
+            ~/.cargo/registry
+            ~/.cargo/git
+          key: ${{ runner.os }}-mdbook-0.5.4
+
+      - name: Install mdBook
+        run: cargo install mdbook --version 0.5.4 --locked
+
+      - name: Build and check documentation
+        run: ./scripts/check-docs.sh
+
+      - name: Upload generated book
+        uses: actions/upload-artifact@v4
+        with:
+          name: documentation-book
+          path: book/
+          if-no-files-found: error

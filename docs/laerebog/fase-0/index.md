@@ -46,8 +46,8 @@ Efter fasen kan du:
 
 ## Bevis
 
-De rå kørsler ligger i [`docs/bevis/fase-0/`](../../bevis/fase-0/). Noden er
-`Ready`, systempods kører, og de fem lab-namespaces findes.
+De rå kørsler ligger i [`docs/bevis/fase-0/`](../../bevis/fase-0/nodes.txt).
+Noden er `Ready`, systempods kører, og de fem lab-namespaces findes.
 
 ## Fasen er færdig når
 

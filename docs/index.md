@@ -35,7 +35,7 @@ symptomer og alarmer.
 - [Arkitektur](arkitektur.md) forklarer, hvordan k3s-laboratoriet hænger sammen.
 - [Teorien](teori/index.md) forklarer begreber, samspil og tradeoffs.
 - [Reference](reference/index.md) samler præcise versioner, navne og endpoints.
-- [Beslutninger](beslutninger/README.md) dokumenterer
+- [Beslutninger](beslutninger/index.md) dokumenterer
   varige valg og deres begrundelser.
 - [Logbogen](historik/logbog.md) viser, hvad der blev gjort, og hvorfor.
 

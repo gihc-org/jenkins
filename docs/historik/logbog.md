@@ -378,3 +378,15 @@ forløbet og bruge det til samtaler.
 - Bevis: `docs/beslutninger/`, `docs/historik/logbog.md` og
   `docs/bevis/fase-0/mdbook-build-trin-9.txt`.
 - Næste: tilføj CI/linkkontrol og kontrollér build fra et rent checkout.
+
+### 2026-12-08 – Fase 0: dokumentationskontrol og CI tilføjet
+- Byggede: `scripts/check-docs.sh` bygger bogen og kalder en selvstændig
+  linkchecker for både Markdown og genereret HTML. GitHub Actions-workflowen
+  kører samme kontrol ved push, pull request og manuel start.
+- Drillede: Første kørsel fandt reelle links til filer uden for bogen,
+  `README.md`-sti og mappe-links uden `index.html`. Kilderne og checkerens
+  håndtering af mdBooks `print.html`/`404.html` blev rettet.
+- Tjekket: positiv kørsel med 393 Markdown-links og 1.863 HTML-links samt en
+  negativ test, hvor et midlertidigt brudt link gav exitkode 1.
+- Bevis: `docs/bevis/fase-0/docs-ci-validation-2026-12-08.txt`.
+- Næste: genoptag Fase 1, trin 2, og opret den throwaway admin-secret.

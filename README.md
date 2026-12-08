@@ -16,6 +16,8 @@ Jobopslaget er den faglige kravbaseline, og CV'et viser udgangspunktet.
 | [`TODO.md`](TODO.md) | Indgang for en ny session: næste skridt, fælder og en start-prompt. **Start her.** |
 | [`PLAN.md`](PLAN.md) | Overblik: mål, status, fase-tabel og kravmapping fra opslaget. |
 | [`book.toml`](book.toml) | mdBook-konfiguration og indgang til dokumentationsbogen. |
+| [`scripts/check-docs.sh`](scripts/check-docs.sh) | Lokal build- og linkkontrol af dokumentationen. |
+| [`.github/workflows/docs.yml`](.github/workflows/docs.yml) | GitHub Actions-workflow til dokumentationskontrol. |
 | [`docs/laerebog/`](docs/laerebog) | Læringsstien med faseoversigter og selvstændige trinsider. |
 | [`docs/teori/`](docs/teori) | Emneopdelt teori om k3s, Jenkins, Helm, JCasC og kørselsbevis. |
 | [`docs/howto/`](docs/howto) | Målrettede og genbrugelige opgaveinstruktioner. |
@@ -41,11 +43,13 @@ nuværende model og migreringsplanen står i
 [ADR 0001](docs/beslutninger/0001-mdbook-dokumentationsmodel.md).
 
 ```bash
-mdbook build
+./scripts/check-docs.sh
 mdbook serve --open
 ```
 
-Genereret output ligger i `book/` og versioneres ikke.
+`check-docs.sh` bygger bogen og kontrollerer både Markdown-kilder og genererede
+HTML-links. Genereret output ligger i `book/` og versioneres ikke. GitHub
+Actions kører samme kontrol ved push og pull request.
 
 ## Kerneidé
 
