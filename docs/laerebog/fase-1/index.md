@@ -1,12 +1,16 @@
 # Fase 1 – Jenkins på k3s med JCasC
 
-Fase 1 forbinder Jenkins-konfigurationen i git med en kørende controller i
-k3s. Målet er et Jenkins-miljø, som kan genopbygges fra git uden manuelle klik
-i UI'et.
+Tilbage til [Læringsstien](../index.md).
 
-> **Migreringsstatus:** Dette er en ny faseindgang. Det fulde, nuværende faseark
-> ligger fortsat i [faser/fase-1.md](../../faser/fase-1.md) og er den kanoniske
-> arbejdsinstruktion, indtil trinnene er opdelt.
+**Målet med fasen:** Jenkins kører i klyngen, og hele dets konfiguration kommer
+fra git via JCasC. Når fasen er slut, kan vi slette deploymentet og bygge det op
+igen fra git alene — uden at klikke i UI'et.
+
+> **Maskinskifte:** Trin 1–5 blev gennemført på den oprindelige laptop. Den
+> aktuelle maskine har klynge og kubeconfig, men hverken admin-secret, PVC eller
+> Jenkins-release. [Fase 0](../fase-0/index.md) er lukket, og trin 1 er
+> valideret igen her. Trin 2–5 skal gentages, før trin 6 forsøges. De øvrige
+> gamle beviser dokumenterer stadig den oprindelige maskine.
 
 Fasen er midlertidigt sat på pause under dokumentationsmigreringen. Aktuel
 status og næste faglige handling står i `PLAN.md` og `TODO.md`.
@@ -30,27 +34,37 @@ Efter fasen kan du:
 - `jenkins/helm-values.yaml` og `jenkins/casc/jenkins.yaml` er tilgængelige
 - der er tilstrækkelig CPU, RAM og diskplads til controlleren
 
-## Trinoversigt
+## Baggrund
 
-1. Validér chartet med `helm template`.
-2. Opret admin-secret uden for git.
-3. Installér eller opdatér Jenkins-releasen.
-4. Følg StatefulSet-podden til `Running`.
-5. Log ind gennem ingress eller port-forward.
-6. Bekræft systembeskeden fra JCasC-filen.
-7. Genopbyg fra git alene efter kontrolleret rollback.
-8. Besvar forståelsesspørgsmål, dokumentér og luk fasen.
+Teorien ligger midlertidigt i tre baggrundssider, indtil den senere flyttes til
+`docs/teori/`:
 
-Trinnene ovenfor er kun et overblik. Kommandoer, forventet output og
-beviskrav står i det fulde faseark.
+- [Komponenter og inputfiler](baggrund/overblik.md)
+- [Trinmekanik](baggrund/trin-mekanik.md)
+- [Bevis og idempotens](baggrund/bevis-og-idempotens.md)
+
+## Trin
+
+| Trin | Handling | Status |
+| --- | --- | --- |
+| [1](01-render-helm-chart.md) | Validér chartet med `helm template` | Gennemført på ny maskine 2026-12-05 |
+| [2](02-opret-admin-secret.md) | Opret admin-secret uden for git | Skal gentages på ny maskine |
+| [3](03-installer-jenkins.md) | Installér eller opdatér Jenkins-releasen | Skal gentages på ny maskine |
+| [4](04-verificer-pod.md) | Følg StatefulSet-podden til `Running` | Skal gentages på ny maskine |
+| [5](05-log-ind.md) | Log ind gennem ingress eller port-forward | Skal gentages på ny maskine |
+| [6](06-verificer-jcasc.md) | Bekræft systembeskeden fra JCasC-filen | Ikke gennemført |
+| [7](07-genopbyg-fra-git.md) | Genopbyg fra git efter kontrolleret rollback | Ikke gennemført |
+| [8](08-luk-fasen.md) | Besvar spørgsmål, dokumentér og luk fasen | Ikke gennemført |
 
 ## Bevis
 
 Beviser lægges i [`docs/bevis/fase-1/`](../../bevis/fase-1/). Gamle beviser fra
 den oprindelige maskine er historiske og skal genskabes på erstatningsmaskinen.
 
-## Gå til den fulde instruktion
+## Fasen er færdig når
 
-- [Fase 1 – Jenkins på k3s med JCasC](../../faser/fase-1.md)
-- [Arkitektur](../../arkitektur.md)
-- [Beslutningen om mdBook-dokumentation](../../beslutninger/0001-mdbook-dokumentationsmodel.md)
+- trin 1–8 er gennemført og har kørselsbevis;
+- forståelsesspørgsmålene i [trin 8](08-luk-fasen.md) er besvaret med egne ord;
+- den uddybende viden er placeret i relevante referencer;
+- Jenkins kan genopbygges fra git efter den kontrollerede rollback;
+- `PLAN.md` og logbogen er opdateret, og ændringerne er committet.

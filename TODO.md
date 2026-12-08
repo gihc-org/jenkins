@@ -1,32 +1,34 @@
 # TODO — indgang for en ny session
 
 Den autoritative status står i [`PLAN.md`](PLAN.md) under "Hvor er vi nu".
-Forudsætningerne står i [`README.md`](README.md), og teori og skridt står i
-`docs/faser/fase-0.md` og `docs/faser/fase-1.md`. Dokumentationens målform står
-i [ADR 0001](docs/beslutninger/0001-mdbook-dokumentationsmodel.md). Denne fil er
+Forudsætningerne står i [`README.md`](README.md). Fase 0's nuværende arbejdsark
+ligger i `docs/faser/fase-0.md`, mens Fase 1's læringssti og trinsider ligger i
+`docs/laerebog/fase-1/`. Dokumentationens målform står i
+[ADR 0001](docs/beslutninger/0001-mdbook-dokumentationsmodel.md). Denne fil er
 indgangen, så en ny session kan komme i gang på et minut.
 
 ## Næste skridt
 
-**Dokumentationsplatform, migrering 3:** Arbejd på branchen
+**Dokumentationsplatform, migrering 4:** Arbejd på branchen
 `docs/mdbook-omstrukturering`, og følg
 [ADR 0001](docs/beslutninger/0001-mdbook-dokumentationsmodel.md). mdBook-skelettet,
-læringsstien og faseindgangene er bygget og verificeret. Næste trin er at
-opdele `docs/faser/fase-1.md` i en kort faseindgang og små trinsider under
-`docs/laerebog/fase-1/`.
+læringsstien og Fase 1 er bygget og verificeret. Næste trin er at opdele
+`docs/faser/fase-0.md` i en kort faseoversigt og små trinsider under
+`docs/laerebog/fase-0/`.
 
 Når mdBook-grundlaget er stabilt, genoptages **Fase 1, trin 2** i
-[`docs/faser/fase-1.md`](docs/faser/fase-1.md): opret den throwaway
+[`docs/laerebog/fase-1/02-opret-admin-secret.md`](docs/laerebog/fase-1/02-opret-admin-secret.md):
+opret den throwaway
 `jenkins-admin`-secret. Admin-secret, Helm-release, PVC og Jenkins-data findes
 kun på den gamle maskine og skal ikke forventes på den nye.
 
 Besluttet 2026-10-11: `controller.image.tag` er pinnet til `2.580.1-jdk21`
 (nyeste LTS = chartets `appVersion`) og agent-imaget tilsvarende. Tilbage som
 flydende akse: plugin-versionerne. Se "Idempotens" i
-[`docs/faser/fase-1.md`](docs/faser/fase-1.md).
+[`docs/laerebog/fase-1/baggrund/bevis-og-idempotens.md`](docs/laerebog/fase-1/baggrund/bevis-og-idempotens.md).
 
 Trin 1–5 er historisk afkrydset på den oprindelige maskine. Kommandoerne står
-med forventet output i [`docs/faser/fase-1.md`](docs/faser/fase-1.md), men
+med forventet output i [`docs/laerebog/fase-1/`](docs/laerebog/fase-1/), men
 beviserne skal genskabes på den nye maskine.
 
 ## Fælder, som en ny session skal kende
@@ -51,7 +53,8 @@ beviserne skal genskabes på den nye maskine.
 - `docs/bevis/fase-1/rendered.yaml` er ikke byte-stabil: `helm test`-poddens navn
   får fire tilfældige tegn ved hver render, så en ny `helm template` giver
   altid én ændret linje i `git diff`. Filtrér den linje væk (kommandoen står i
-  `docs/faser/fase-1.md`), før du konkluderer at noget reelt er ændret.
+  `docs/laerebog/fase-1/baggrund/bevis-og-idempotens.md`), før du konkluderer
+  at noget reelt er ændret.
 - Maskinen har en **JRE**, men ingen `javac` eller Maven. Fase 2's
   `mvn -f tests/pom.xml test` kræver derfor
   `sudo apt install openjdk-21-jdk-headless maven`. Java i klyngen kommer fra
@@ -73,8 +76,8 @@ beviserne skal genskabes på den nye maskine.
 > *"Læs `~/projects/jenkins/PLAN.md`, `TODO.md`, `README.md`,
 > `docs/beslutninger/0001-mdbook-dokumentationsmodel.md`,
 > `docs/faser/fase-0.md`, `docs/referencer/README.md` og derefter
-> `docs/faser/fase-1.md`, før du ændrer noget. Tjek først `git status`, arbejd
-> på `docs/mdbook-omstrukturering`, og start kun med et rent arbejdstræ.*
+> `docs/laerebog/fase-1/index.md`, før du ændrer noget. Tjek først `git status`,
+> arbejd på `docs/mdbook-omstrukturering`, og start kun med et rent arbejdstræ.*
 >
 > *Aktuel status: Projektet kører på en erstatningsmaskine med Debian 13,
 > x86_64 og 3,7 GiB RAM. Fase 0 er færdig med k3s/kubectl v1.37.3, Helm
@@ -83,7 +86,7 @@ beviserne skal genskabes på den nye maskine.
 > forståelsesspørgsmål. Beviset ligger i `docs/bevis/fase-0/`, og de uddybende
 > svar ligger i `docs/referencer/`.*
 >
-> *Næste opgave er tredje trin af mdBook-migreringen: split Fase 1 i en kort
+> *Næste opgave er fjerde trin af mdBook-migreringen: split Fase 0 i en kort
 > faseoversigt og små trinsider. Flyt indhold mekanisk først, og undgå at ændre
 > den faglige betydning i samme skridt. Følg migreringsplanen i ADR 0001 ét
 > trin ad gangen. Efter
@@ -101,9 +104,9 @@ beviserne skal genskabes på den nye maskine.
 > skal genskabes. Det samme gælder `rendered.yaml`, som også kan ændre én linje
 > på grund af det tilfældige navn på Helm-testpodden.*
 >
-> *Arbejdsformen er ét skridt ad gangen. Hvert faseark starter med Teori om
-> komponenterne og deres samspil, derefter følger Gør / Forventet / Hvorfor /
-> Skriv. Kørslen er beviset, ikke konfigurationen. Læg nyt output i
+> *Arbejdsformen er ét skridt ad gangen. Læringsforløbet bruger Gør / Forventet
+> / Hvorfor / Skriv, mens den uddybende teori ligger i selvstændige kapitler.
+> Kørslen er beviset, ikke konfigurationen. Læg nyt output i
 > `docs/bevis/fase-N/`, skriv en kort linje i `docs/logbog.md`, og commit med
 > fasepræfiks. `.githooks/commit-msg` tilføjer traileren
 > `Assisted-by: Codex (deepseek-flash)`.*

@@ -57,7 +57,7 @@ Og vi dokumenterer løbende fire steder:
 | --- | --- |
 | **Fase** | Fase 1 er sat på pause; Fase 0-opfølgning for dokumentation er aktiv |
 | **Arbejdsark** | [ADR 0001](docs/beslutninger/0001-mdbook-dokumentationsmodel.md) |
-| **Næste skridt** | Migrering 3: split Fase 1 i faseoversigt og små trinsider |
+| **Næste skridt** | Migrering 4: split Fase 0 på samme måde som Fase 1 |
 | **Derefter** | Genoptag Fase 1, trin 2: opret Jenkins' admin-secret |
 | **Færdig når** | Dokumentationen kan bygges som mdBook, og Fase 1 kan fortsætte uden den blandede struktur |
 
@@ -75,7 +75,7 @@ vilje, så planen ikke vokser foran arbejdet.
 | Fase | Tema | Ark | Status |
 | --- | --- | --- | --- |
 | 0 | Miljø, git og grundlag | [fase-0.md](docs/faser/fase-0.md) | færdig 2026-12-05 |
-| 1 | Jenkins på k3s med JCasC | [fase-1.md](docs/faser/fase-1.md) | pause; trin 1 færdig, næste er trin 2 |
+| 1 | Jenkins på k3s med JCasC | [fase-1/index.md](docs/laerebog/fase-1/index.md) | pause; trin 1 færdig, næste er trin 2 |
 | 2 | Pipelines og shared libraries | – | senere |
 | 3 | Kubernetes-agenter og container-images | – | senere |
 | 4 | Git & GitHub-integration (webhooks) | – | senere |

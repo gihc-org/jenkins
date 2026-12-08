@@ -306,3 +306,14 @@ forløbet og bruge det til samtaler.
   ikke som et krav om fire separate mapper.
 - Bevis: `docs/beslutninger/0001-mdbook-dokumentationsmodel.md`.
 - Næste: split `docs/faser/fase-1.md` i faseoversigt og små trinsider.
+
+### 2026-12-08 – Fase 1: lærebogen opdelt i trinsider
+- Byggede: Det 630 linjer store Fase 1-ark blev opdelt i en faseoversigt, tre
+  midlertidige baggrundssider og otte selvstændige trinsider. Den gamle sti er
+  nu kun en kompatibilitetssti.
+- Drillede: Indholdet blev flyttet mekanisk, mens status og navigation blev
+  gjort tydeligere. Teorien ligger stadig under Fase 1 og flyttes først senere
+  til `docs/teori/`.
+- Bevis: `docs/laerebog/fase-1/` og
+  `docs/bevis/fase-0/mdbook-build-trin-3.txt`.
+- Næste: split Fase 0 på samme måde, så begge faser følger samme lærebogsform.

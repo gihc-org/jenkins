@@ -122,15 +122,13 @@ Put new work in the directory that matches its kind, following the tree in
   choices, alternatives and consequences. ADR prose follows the documentation
   language, while filenames and identifiers remain stable.
 - `docs/laerebog/` – the mdBook learning path. Each phase entry explains goals
-  and prerequisites and links to the canonical phase worksheet during the
-  migration.
-- `docs/faser/fase-N.md` – the current per-phase worksheet format: task
-  checklist, evidence pointers and short answers in the owner's own words,
-  linked to the deeper topic references. During the mdBook migration this
-  content moves to `docs/laerebog/fase-N/`, where theory is replaced by links
-  to dedicated topic chapters.
-  The sheets are built to PDF for reading away from the machine (PDFs are
-  excluded in `.gitignore`, the recipe is not):
+  and prerequisites. Fase 1 has dedicated pages for each step and temporary
+  background chapters; theory will later move to `docs/teori/`.
+- `docs/faser/fase-N.md` – legacy phase worksheets still awaiting migration.
+  Fase 1 now uses `docs/laerebog/fase-1/`; its old path is only a compatibility
+  redirect. Fase 0 is split in the next migration step.
+  Legacy sheets can still be built to PDF for reading away from the machine
+  (PDFs are excluded in `.gitignore`, the recipe is not):
 
   `pandoc --pdf-engine=xelatex -V mainfont="DejaVu Sans" -V monofont="DejaVu Sans Mono" docs/faser/fase-N.md -o docs/faser/fase-N.pdf`
 

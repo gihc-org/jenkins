@@ -16,8 +16,8 @@ Jobopslaget er den faglige kravbaseline, og CV'et viser udgangspunktet.
 | [`TODO.md`](TODO.md) | Indgang for en ny session: næste skridt, fælder og en start-prompt. **Start her.** |
 | [`PLAN.md`](PLAN.md) | Overblik: mål, status, fase-tabel og kravmapping fra opslaget. |
 | [`book.toml`](book.toml) | mdBook-konfiguration og indgang til dokumentationsbogen. |
-| [`docs/laerebog/`](docs/laerebog) | Læringsstien med faseindgange og links til de fulde faseark. |
-| [`docs/faser/`](docs/faser) | Arbejdsarkene, ét pr. fase: først teori om komponenterne, derefter de præcise skridt. |
+| [`docs/laerebog/`](docs/laerebog) | Læringsstien; Fase 1 er opdelt i trinsider, mens Fase 0 stadig bruger det fulde legacy-ark. |
+| [`docs/faser/`](docs/faser) | Legacy-faseark under migrering; Fase 1 er flyttet til lærebogen. |
 | [`docs/referencer/`](docs/referencer) | Emneopdelt opslagsværk med årsager, fælder, kommandoer og kilder. |
 | [`docs/beslutninger/`](docs/beslutninger) | Arkitekturbeslutninger og begrundelser, inklusive målet for mdBook-omstruktureringen. |
 | [`AGENTS.md`](AGENTS.md) | Instruktioner til coding agents, der arbejder i dette repo. |
@@ -120,6 +120,6 @@ helm version
 ```
 
 Jenkins installeres ikke af Fase 0; se den pinnede installationskommando i
-[`docs/faser/fase-1.md`](docs/faser/fase-1.md).
+[`docs/laerebog/fase-1/`](docs/laerebog/fase-1).
 
 Se [`PLAN.md`](PLAN.md) for status og den fulde rækkefølge.

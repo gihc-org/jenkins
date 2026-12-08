@@ -8,7 +8,17 @@
   - [Fase 0 – Miljø, git og grundlag](laerebog/fase-0/index.md)
     - [Fuldt faseark](faser/fase-0.md)
   - [Fase 1 – Jenkins på k3s med JCasC](laerebog/fase-1/index.md)
-    - [Fuldt faseark](faser/fase-1.md)
+    - [Baggrund: komponenter og inputfiler](laerebog/fase-1/baggrund/overblik.md)
+    - [Baggrund: trinmekanik](laerebog/fase-1/baggrund/trin-mekanik.md)
+    - [Baggrund: bevis og idempotens](laerebog/fase-1/baggrund/bevis-og-idempotens.md)
+    - [Trin 1 – Validér chartet](laerebog/fase-1/01-render-helm-chart.md)
+    - [Trin 2 – Opret admin-secret](laerebog/fase-1/02-opret-admin-secret.md)
+    - [Trin 3 – Installér Jenkins](laerebog/fase-1/03-installer-jenkins.md)
+    - [Trin 4 – Verificér podden](laerebog/fase-1/04-verificer-pod.md)
+    - [Trin 5 – Log ind](laerebog/fase-1/05-log-ind.md)
+    - [Trin 6 – Verificér JCasC](laerebog/fase-1/06-verificer-jcasc.md)
+    - [Trin 7 – Genopbyg fra git](laerebog/fase-1/07-genopbyg-fra-git.md)
+    - [Trin 8 – Luk fasen](laerebog/fase-1/08-luk-fasen.md)
 
 # Referencer
 

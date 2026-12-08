@@ -37,7 +37,8 @@ senere faser; se fase-tabellen i `PLAN.md`.
 ├── docs/
 │   ├── arkitektur.md     # dette dokument
 │   ├── logbog.md         # hvad blev gjort, og hvorfor
-│   ├── faser/            # ét arbejdsark pr. fase: fase-0.md, fase-1.md, …
+│   ├── laerebog/         # aktiv læringssti med faseoversigter og trinsider
+│   ├── faser/            # legacy-faseark under gradvis migrering
 │   ├── referencer/       # emneopdelt opslagsværk og fejlfinding
 │   ├── bevis/            # fase-N/ med logs, renderede manifester, skærmbilleder
 │   └── runbooks/         # fejlfindingstrin pr. game day (Fase 7)
