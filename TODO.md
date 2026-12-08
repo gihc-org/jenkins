@@ -1,115 +1,130 @@
 # TODO — indgang for en ny session
 
-Den autoritative status står i [`PLAN.md`](PLAN.md) under "Hvor er vi nu".
-Forudsætningerne står i [`README.md`](README.md). Fase 0 og Fase 1's
-læringsstier og trinsider ligger i `docs/laerebog/`, og teorien ligger i
-`docs/teori/`. Opgaver, fejlfinding og opslagsdata ligger i `docs/howto/`,
-`docs/runbooks/` og `docs/reference/`. Dokumentationens målform står i
-[ADR 0001](docs/beslutninger/0001-mdbook-dokumentationsmodel.md). Denne fil er
-indgangen, så en ny session kan komme i gang på et minut.
+Den autoritative projektstatus står i [`PLAN.md`](PLAN.md). Denne fil er kun
+indgangen for næste session: næste handling, kendte fælder og en start-prompt.
 
 ## Næste skridt
 
-Dokumentationsplatformen er bygget og verificeret med lokal linkkontrol og
-GitHub Actions-workflowen `.github/workflows/docs.yml`. Før næste session
-kontrolleres den første remote workflow-kørsel, når branchen er pushet.
+**Fase 1, trin 2:** Opret throwaway-secret'en `jenkins-admin` i namespacet
+`jenkins`.
 
-**Næste skridt er Fase 1, trin 2** i
-[`docs/laerebog/fase-1/02-opret-admin-secret.md`](docs/laerebog/fase-1/02-opret-admin-secret.md):
-opret den throwaway
-`jenkins-admin`-secret. Admin-secret, Helm-release, PVC og Jenkins-data findes
-kun på den gamle maskine og skal ikke forventes på den nye.
+Dokumentationsmigreringen er afsluttet. `trunk` står på `f295db5`, og GitHub
+Actions-workflowen **Documentation** er grøn:
+<https://github.com/gihc-org/jenkins/actions/runs/48176550621>.
 
-Besluttet 2026-10-11: `controller.image.tag` er pinnet til `2.580.1-jdk21`
-(nyeste LTS = chartets `appVersion`) og agent-imaget tilsvarende. Tilbage som
-flydende akse: plugin-versionerne. Se "Idempotens" i
-[`docs/teori/helm-chart-og-release.md`](docs/teori/helm-chart-og-release.md).
+Følg den kanoniske procedure i
+[`docs/laerebog/fase-1/02-opret-admin-secret.md`](docs/laerebog/fase-1/02-opret-admin-secret.md).
 
-Trin 1–5 er historisk afkrydset på den oprindelige maskine. Kommandoerne står
-med forventet output i [`docs/laerebog/fase-1/`](docs/laerebog/fase-1/), men
-beviserne skal genskabes på den nye maskine.
+### Kontrollér først
 
-## Fælder, som en ny session skal kende
+```bash
+git status --short --branch
+kubectl get namespace jenkins
+kubectl get secret jenkins-admin -n jenkins
+```
 
-- `lab/k3s/bootstrap.sh` installerer k3s og Helm og opretter namespaces, men
-  ikke Jenkins. Det kræver `kubectl` og `curl`; scriptet stopper nu, hvis en af
-  dem mangler.
-- `~/.kube/config` er host-lokal og oprettes af bootstrap ud fra den nye k3s.
-  Kopiér den ikke fra den gamle maskine.
-- `kubectl get pods -n jenkins -w` blokerer, indtil du trykker `Ctrl-C`. Det er
-  en watch, ikke en fejl.
-- Credentials-blokken i `jenkins/casc/jenkins.yaml` er bevidst kommenteret ud.
-  Den refererer `${REGISTRY_PASSWORD}` og skal først aktiveres i Fase 3;
-  aktiverer man den nu, fejler JCasC ved opstart.
-- `lab/k3s/rollback.sh --keep-k3s` bevarer klyngen, men sletter stadig
-  lab-namespaces — og dermed Helm-releasen, fordi release-tilstanden bor i
-  namespacet. Vil man kun fjerne Jenkins, er det `lab/jenkins/rollback.sh`.
-- Commits GPG-signeres. `~/.gnupg/gpg-agent.conf` holder nøglen låst op i otte
-  timer; baggrunden står i noten i `~/projects/maskine/`.
-- **Konfiguration er input, kørslen er beviset.** Nye beviser lægges i
-  `docs/bevis/fase-N/`.
-- `docs/bevis/fase-1/rendered.yaml` er ikke byte-stabil: `helm test`-poddens navn
-  får fire tilfældige tegn ved hver render, så en ny `helm template` giver
-  altid én ændret linje i `git diff`. Filtrér den linje væk (kommandoen står i
-  `docs/teori/helm-chart-og-release.md`), før du konkluderer at noget reelt er
-  ændret.
-- Maskinen har en **JRE**, men ingen `javac` eller Maven. Fase 2's
-  `mvn -f tests/pom.xml test` kræver derfor
-  `sudo apt install openjdk-21-jdk-headless maven`. Java i klyngen kommer fra
-  image-taggene og er upåvirket af maskinens Java; se "Java: tre runtimes, tre
-  steder" i `docs/arkitektur.md`.
-- **Agentens shell har ingen netadgang som standard.** Sandkassen afviser al
-  netværkstrafik, også loopback til k3s-API'et på `127.0.0.1:6443`, og
-  godkendelser pr. kommando overlever ikke mellem ture. Enten kører ejeren
-  klynge-kommandoerne selv, eller netadgang slås til med
-  `[sandbox_workspace_write] network_access = true` i `~/.codex/config.toml`
-  (og `web_search = "live"` for websøgning). Opskriften står i `AGENTS.md`
-  under "Environment facts".
-- Fase 0 er formelt lukket på den nye maskine. Fase 1, trin 1 er genskabt her;
-  dokumentationsomstruktureringen pauses før trin 2, så lærebogens næste trin
-  ikke skrives ind i den gamle blandede dokumentstruktur.
+Forventet:
+
+- branch er `trunk`, og arbejdstræet er rent;
+- namespacet `jenkins` er `Active`;
+- Secret'en findes ikke (`NotFound`);
+- Jenkins-release, PVC og ingress findes heller ikke på erstatningsmaskinen.
+
+### Gør
+
+```bash
+kubectl create secret generic jenkins-admin -n jenkins \
+  --from-literal=jenkins-admin-user=admin \
+  --from-literal=jenkins-admin-password="$(openssl rand -base64 18)"
+```
+
+### Bevis
+
+Gem kun nøglenavnene, aldrig passwordværdien:
+
+```bash
+kubectl get secret jenkins-admin -n jenkins \
+  -o go-template='{{range $k,$v := .data}}{{$k}}{{"\n"}}{{end}}' \
+  > docs/bevis/fase-1/secret-keys.txt
+```
+
+Filen skal vise:
+
+```text
+jenkins-admin-user
+jenkins-admin-password
+```
+
+### Afslut trinnet
+
+1. Opdater trin 2 i
+   [`docs/laerebog/fase-1/index.md`](docs/laerebog/fase-1/index.md) og
+   [`02-opret-admin-secret.md`](docs/laerebog/fase-1/02-opret-admin-secret.md).
+2. Skriv en kort, datoateret note i
+   [`docs/historik/logbog.md`](docs/historik/logbog.md). Passwordet må ikke
+   nævnes.
+3. Kør `./scripts/check-docs.sh`.
+4. Commit med en fasepræfikset besked, fx
+   `fase 1: opret admin-secret på erstatningsmaskinen`.
+
+## Aktuel status
+
+- Fase 0 er færdig og lukket 2026-12-05.
+- Node `kristian-80xr` er `Ready` med k3s/kubectl `v1.37.3` og containerd
+  `2.3.7-k3s1`.
+- Helm er `v3.22.1`, og Jenkins-chart `5.9.68` er tilføjet som Helm-repo.
+- De fem lab-namespaces findes.
+- Der findes ingen `jenkins-admin`-secret, Jenkins-PVC, Ingress eller
+  Jenkins-release på erstatningsmaskinen.
+- Fase 1, trin 1 er genskabt på erstatningsmaskinen: chartet renderer med
+  controller `2.580.1-jdk21`.
+- Den gamle maskines trin 1–5 er historik og skal ikke bruges som bevis for den
+  aktuelle maskine.
+
+## Kendte fælder
+
+- `kubectl get pods -n jenkins -w` blokerer, indtil du trykker `Ctrl-C`.
+- `~/.kube/config` er host-lokal og må ikke kopieres fra en anden maskine.
+- `lab/k3s/rollback.sh --keep-k3s` bevarer k3s, men sletter stadig
+  lab-namespaces og dermed Helm-releases.
+- `lab/jenkins/rollback.sh --delete-data` er destruktivt og sletter
+  Jenkins-hjemmet med jobs, builds og historik. Vis altid `--dry-run` først, og
+  få eksplicit godkendelse.
+- Credentials-blokken i `jenkins/casc/jenkins.yaml` er kommenteret ud. Den må
+  først aktiveres, når den nødvendige credential findes i Fase 3.
+- `docs/bevis/fase-1/rendered.yaml` er ikke byte-stabil på grund af Helm-testens
+  tilfældige podnavn. Filtrér den linje væk ved diff.
+- `sudo k3s crictl` kræver interaktiv password på denne maskine. Brug
+  ikke-interaktive runtimefakta fra node-output, eller lad ejeren køre
+  kommandoen.
+- Maskinen har kun cirka 0,8 GiB tilgængelig RAM ved seneste kontrol. Tjek
+  `free -h`, og luk tunge programmer før Jenkins startes.
+- Der findes ingen Docker-daemon. Image-builds skal senere ske med Kaniko eller
+  BuildKit i pods.
+- Agentens sandkasse har som standard ikke adgang til internettet eller k3s-API'et
+  på `127.0.0.1:6443`. Read-only klyngekald kan kræve midlertidig godkendelse.
+- Commit-hook tilføjer traileren `Assisted-by: Codex (deepseek-flash)`.
 
 ## Start-prompt til næste session
 
 > *"Læs `~/projects/jenkins/PLAN.md`, `TODO.md`, `README.md`,
-> `docs/beslutninger/0001-mdbook-dokumentationsmodel.md`,
-> `docs/laerebog/fase-0/index.md`, `docs/laerebog/fase-1/index.md`,
-> `docs/teori/index.md`, `docs/howto/index.md`, `docs/runbooks/index.md` og
-> `docs/reference/index.md`, før du ændrer noget. Tjek først `git status`, arbejd
-> på `docs/mdbook-omstrukturering`, og start kun med et rent arbejdstræ.*
+> `docs/laerebog/fase-1/index.md`, `docs/laerebog/fase-1/02-opret-admin-secret.md`,
+> `docs/howto/opret-jenkins-admin-secret.md` og eventuelt relevant teori, før du
+> ændrer noget. Tjek først `git status`: arbejd på `trunk`, og start kun med et
+> rent arbejdstræ. `trunk` står på `f295db5`, og dokumentations-CI er grøn.*
 >
-> *Aktuel status: Projektet kører på en erstatningsmaskine med Debian 13,
-> x86_64 og 3,7 GiB RAM. Fase 0 er færdig med k3s/kubectl v1.37.3, Helm
-> v3.22.1, en Ready node, fungerende systempods, fem namespaces, kubeconfig,
-> `*.lab.local` i `/etc/hosts`, bevaret rollback-dry-run og besvarede
-> forståelsesspørgsmål. Beviset ligger i `docs/bevis/fase-0/`, og de uddybende
-> svar ligger i `docs/teori/`.*
+> *Aktuel klynge: Debian 13, x86_64, cirka 3,7 GiB RAM. Noden `kristian-80xr`
+> er `Ready` med k3s/kubectl `v1.37.3`, containerd `2.3.7-k3s1` og Helm
+> `v3.22.1`. De fem lab-namespaces findes. Der findes ingen `jenkins-admin`-secret,
+> Jenkins-PVC, Ingress eller Jenkins-release på erstatningsmaskinen.*
 >
-> *Næste opgave er at genoptage Fase 1, trin 2: opret en throwaway
-> `jenkins-admin`-secret i namespacet `jenkins`. Kontrollér først, at
-> namespacet findes, og at secret'en ikke allerede er oprettet. Gem kun bevis
-> for navnene på secret'ens nøgler, aldrig passwordværdien. Spørg om lov, før
-> nogen form for rigtig rollback køres.*
+> *Næste opgave er Fase 1, trin 2: kontrollér, at namespacet `jenkins` findes,
+> og at `jenkins-admin` ikke findes. Opret derefter en throwaway Secret med
+> `jenkins-admin-user=admin` og et tilfældigt password via `openssl`. Gem kun
+> bevis for nøglenavnene i `docs/bevis/fase-1/secret-keys.txt`. Passwordværdien
+> må aldrig i terminalreferat, git eller dokumentation.*
 >
-> *Fase 1 fortsætter ved trin 2 efter dokumentationsmigreringen, ikke trin 6.
-> Den oprindelige maskine nåede trin 1–5 med chart 5.9.68, controller
-> `2.580.1-jdk21` og agent
-> `3385.vf1123fb_515da_-1-jdk21`, men erstatningsmaskinen har endnu ingen
-> Jenkins-secret, PVC eller Helm-release. Gamle Fase 1-beviser er historiske og
-> skal genskabes. Det samme gælder `rendered.yaml`, som også kan ændre én linje
-> på grund af det tilfældige navn på Helm-testpodden.*
->
-> *Arbejdsformen er ét skridt ad gangen. Læringsforløbet bruger Gør / Forventet
-> / Hvorfor / Skriv, mens den uddybende teori ligger i selvstændige kapitler.
-> Kørslen er beviset, ikke konfigurationen. Læg nyt output i
-> `docs/bevis/fase-N/`, skriv en kort linje i `docs/historik/logbog.md`, og commit med
-> fasepræfiks. `.githooks/commit-msg` tilføjer traileren
-> `Assisted-by: Codex (deepseek-flash)`.*
->
-> *Maskinen har begrænset RAM. Tjek `free -h`, luk tunge programmer før Jenkins,
-> og juster ikke ressourcer uden at forklare konsekvenserne. Der er ingen
-> Docker-daemon; image-builds skal senere ske med Kaniko eller BuildKit i pods.*
->
-> *Agentens sandkasse kan ikke nå k3s-API'et på `127.0.0.1:6443` eller internettet
-> som standard. Brug læsende klyngekommandoer med midlertidig adgang, eller lad
-> ejeren køre dem i sin terminal og give output videre."*
+> *Afslut med opdateret trinstatus, en kort note i `docs/historik/logbog.md`,
+> `./scripts/check-docs.sh` og et commit med fasepræfiks. Spørg om lov, før
+> nogen form for rigtig rollback køres. Arbejd ét skridt ad gangen med
+> Gør / Forventet / Hvorfor / Skriv, og behandl kørslen som beviset."*

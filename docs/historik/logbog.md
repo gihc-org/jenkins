@@ -386,7 +386,16 @@ forløbet og bruge det til samtaler.
 - Drillede: Første kørsel fandt reelle links til filer uden for bogen,
   `README.md`-sti og mappe-links uden `index.html`. Kilderne og checkerens
   håndtering af mdBooks `print.html`/`404.html` blev rettet.
-- Tjekket: positiv kørsel med 393 Markdown-links og 1.863 HTML-links samt en
+- Tjekket: positiv kørsel med 401 Markdown-links og 1.912 HTML-links samt en
   negativ test, hvor et midlertidigt brudt link gav exitkode 1.
 - Bevis: `docs/bevis/fase-0/docs-ci-validation-2026-12-08.txt`.
 - Næste: genoptag Fase 1, trin 2, og opret den throwaway admin-secret.
+
+### 2026-12-08 – Handover til Fase 1, trin 2
+- Byggede: `TODO.md` er skrevet som en komplet handover for næste session med
+  den aktuelle `trunk`-status, grøn dokumentations-CI og den verificerede
+  klyngetilstand.
+- Drillede: Handoveren fjerner den gamle migreringskontekst og gør
+  secret-oprettelsen, beviskravet og de vigtigste fælder til næste konkrete
+  arbejdsgang.
+- Bevis: `TODO.md` og den grønne GitHub Actions-kørsel `48176550621`.
