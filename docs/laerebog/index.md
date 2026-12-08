@@ -30,8 +30,8 @@ laboratoriet og undgår detaljerede instruktioner, som endnu ikke er afprøvet.
 ## Faseindgangene
 
 En faseindgang beskriver læringsmål, forudsætninger og sammenhængen mellem
-trinnene. Under migreringen har Fase 1 egne trinsider, mens Fase 0 fortsat
-linker til det eksisterende faseark med den fulde arbejdsinstruktion.
+trinnene. Fase 0 og 1 har nu egne trinsider. De gamle faseark bevares kun som
+kompatibilitetsstier, indtil migreringen er afsluttet.
 
 Efter opdelingen vil hvert trin få sin egen side. Teorien flyttes til
 `docs/teori/`, mens konkrete genbrugelige opgaver og symptomer flyttes til

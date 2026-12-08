@@ -16,8 +16,8 @@ Jobopslaget er den faglige kravbaseline, og CV'et viser udgangspunktet.
 | [`TODO.md`](TODO.md) | Indgang for en ny session: næste skridt, fælder og en start-prompt. **Start her.** |
 | [`PLAN.md`](PLAN.md) | Overblik: mål, status, fase-tabel og kravmapping fra opslaget. |
 | [`book.toml`](book.toml) | mdBook-konfiguration og indgang til dokumentationsbogen. |
-| [`docs/laerebog/`](docs/laerebog) | Læringsstien; Fase 1 er opdelt i trinsider, mens Fase 0 stadig bruger det fulde legacy-ark. |
-| [`docs/faser/`](docs/faser) | Legacy-faseark under migrering; Fase 1 er flyttet til lærebogen. |
+| [`docs/laerebog/`](docs/laerebog) | Læringsstien med faseoversigter, baggrund og selvstændige trinsider. |
+| [`docs/faser/`](docs/faser) | Kompatibilitetsstier for de tidligere samlede faseark. |
 | [`docs/referencer/`](docs/referencer) | Emneopdelt opslagsværk med årsager, fælder, kommandoer og kilder. |
 | [`docs/beslutninger/`](docs/beslutninger) | Arkitekturbeslutninger og begrundelser, inklusive målet for mdBook-omstruktureringen. |
 | [`AGENTS.md`](AGENTS.md) | Instruktioner til coding agents, der arbejder i dette repo. |

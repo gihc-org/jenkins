@@ -98,7 +98,7 @@ en Docker-daemon er ekstra overhead på en k3s-node.
 
 ## Verifikation og kilder
 
-- [Fase 0, forståelsesspørgsmål 1](../faser/fase-0.md#forståelsesspørgsmål)
+- [Fase 0, forståelsesspørgsmål 1](../laerebog/fase-0/06-forstaaelse-og-luk-fasen.md)
 - [Nodebevis: containerd-runtime](../bevis/fase-0/nodes.txt)
 - [Arkitektur og runtime-lag](../arkitektur.md)
 - [k3s-dokumentation](https://docs.k3s.io/)

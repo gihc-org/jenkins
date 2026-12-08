@@ -127,7 +127,7 @@ derfor host-lokal.
 
 ## Verifikation og kilder
 
-- [Fase 0, forståelsesspørgsmål 2](../faser/fase-0.md#forståelsesspørgsmål)
+- [Fase 0, forståelsesspørgsmål 2](../laerebog/fase-0/06-forstaaelse-og-luk-fasen.md)
 - [Kubeconfig-bevis](../bevis/fase-0/kubeconfig.txt)
 - [`bootstrap.sh`, kubeconfig-kopien](../../lab/k3s/bootstrap.sh)
 - [`rollback.sh`, kubeconfig-håndteringen](../../lab/k3s/rollback.sh)

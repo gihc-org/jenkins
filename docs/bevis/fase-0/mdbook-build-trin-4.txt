@@ -1,0 +1,31 @@
+# Captured 2026-12-08 on the replacement host during mdBook migration step 4.
+# Branch: docs/mdbook-omstrukturering
+
+# mdbook --version
+mdbook v0.5.4
+
+# mdbook build
+ INFO Book building has started
+ INFO Running the html backend
+ INFO HTML book written to `/home/kristiannj/projects/jenkins/book`
+
+# Generated Fase 0 chapters
+book/laerebog/fase-0/index.html
+book/laerebog/fase-0/baggrund/overblik.html
+book/laerebog/fase-0/01-forbered-repo-og-vaerktoejer.html
+book/laerebog/fase-0/02-bootstrap-k3s.html
+book/laerebog/fase-0/03-verificer-klynge-og-kubeconfig.html
+book/laerebog/fase-0/04-gem-bevis.html
+book/laerebog/fase-0/05-rollback-dry-run.html
+book/laerebog/fase-0/06-forstaaelse-og-luk-fasen.html
+
+# Updated reference links resolve to the new chapter
+book/referencer/containerd-og-docker.html:
+../laerebog/fase-0/06-forstaaelse-og-luk-fasen.html
+book/referencer/kubeconfig.html:
+../laerebog/fase-0/06-forstaaelse-og-luk-fasen.html
+book/referencer/k3s-og-k3d.html:
+../laerebog/fase-0/06-forstaaelse-og-luk-fasen.html
+
+# Generated file count
+78

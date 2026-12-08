@@ -317,3 +317,13 @@ forløbet og bruge det til samtaler.
 - Bevis: `docs/laerebog/fase-1/` og
   `docs/bevis/fase-0/mdbook-build-trin-3.txt`.
 - Næste: split Fase 0 på samme måde, så begge faser følger samme lærebogsform.
+
+### 2026-12-08 – Fase 0: lærebogen opdelt i trinsider
+- Byggede: Det samlede Fase 0-ark blev opdelt i en faseoversigt, en
+  baggrundsside og seks trinsider. Referencerne peger nu på det nye
+  spørgsmålskapitel i stedet for det gamle faseark.
+- Drillede: Det praktiske forløb blev gjort eksplicit med Gør / Forventet /
+  Hvorfor / Skriv, mens teori og kørselsbevis blev adskilt.
+- Bevis: `docs/laerebog/fase-0/` og
+  `docs/bevis/fase-0/mdbook-build-trin-4.txt`.
+- Næste: flyt teori fra fasebaggrunden til `docs/teori/`.

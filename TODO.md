@@ -1,20 +1,19 @@
 # TODO — indgang for en ny session
 
 Den autoritative status står i [`PLAN.md`](PLAN.md) under "Hvor er vi nu".
-Forudsætningerne står i [`README.md`](README.md). Fase 0's nuværende arbejdsark
-ligger i `docs/faser/fase-0.md`, mens Fase 1's læringssti og trinsider ligger i
-`docs/laerebog/fase-1/`. Dokumentationens målform står i
+Forudsætningerne står i [`README.md`](README.md). Fase 0 og Fase 1's
+læringsstier og trinsider ligger i `docs/laerebog/`. Dokumentationens målform står i
 [ADR 0001](docs/beslutninger/0001-mdbook-dokumentationsmodel.md). Denne fil er
 indgangen, så en ny session kan komme i gang på et minut.
 
 ## Næste skridt
 
-**Dokumentationsplatform, migrering 4:** Arbejd på branchen
+**Dokumentationsplatform, migrering 5:** Arbejd på branchen
 `docs/mdbook-omstrukturering`, og følg
 [ADR 0001](docs/beslutninger/0001-mdbook-dokumentationsmodel.md). mdBook-skelettet,
-læringsstien og Fase 1 er bygget og verificeret. Næste trin er at opdele
-`docs/faser/fase-0.md` i en kort faseoversigt og små trinsider under
-`docs/laerebog/fase-0/`.
+læringsstien og begge faser er bygget og verificeret. Næste trin er at flytte
+teorien fra faseoversigterne og baggrundssiderne til `docs/teori/` og opdele
+den efter emne.
 
 Når mdBook-grundlaget er stabilt, genoptages **Fase 1, trin 2** i
 [`docs/laerebog/fase-1/02-opret-admin-secret.md`](docs/laerebog/fase-1/02-opret-admin-secret.md):
@@ -75,7 +74,7 @@ beviserne skal genskabes på den nye maskine.
 
 > *"Læs `~/projects/jenkins/PLAN.md`, `TODO.md`, `README.md`,
 > `docs/beslutninger/0001-mdbook-dokumentationsmodel.md`,
-> `docs/faser/fase-0.md`, `docs/referencer/README.md` og derefter
+> `docs/laerebog/fase-0/index.md`, `docs/referencer/README.md` og derefter
 > `docs/laerebog/fase-1/index.md`, før du ændrer noget. Tjek først `git status`,
 > arbejd på `docs/mdbook-omstrukturering`, og start kun med et rent arbejdstræ.*
 >
@@ -86,10 +85,10 @@ beviserne skal genskabes på den nye maskine.
 > forståelsesspørgsmål. Beviset ligger i `docs/bevis/fase-0/`, og de uddybende
 > svar ligger i `docs/referencer/`.*
 >
-> *Næste opgave er fjerde trin af mdBook-migreringen: split Fase 0 i en kort
-> faseoversigt og små trinsider. Flyt indhold mekanisk først, og undgå at ændre
-> den faglige betydning i samme skridt. Følg migreringsplanen i ADR 0001 ét
-> trin ad gangen. Efter
+> *Næste opgave er femte trin af mdBook-migreringen: flyt teori fra lærebogen
+> til emneopdelte sider under `docs/teori/`. Flyt og omskriv i små, kontrollerede
+> skridt, så lærebogen fortsat linker til den kanoniske forklaring. Følg
+> migreringsplanen i ADR 0001 ét trin ad gangen. Efter
 > dokumentationsgrundlaget genoptages Fase 1, trin 2: opret en throwaway
 > `jenkins-admin`-secret i namespacet `jenkins`. Kontrollér først, at
 > namespacet findes, og at secret'en ikke allerede er oprettet. Gem kun bevis

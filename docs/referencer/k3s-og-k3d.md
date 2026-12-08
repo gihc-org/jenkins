@@ -119,7 +119,7 @@ fejlsøgning, der ligner en rigtig node.
 
 ## Verifikation og kilder
 
-- [Fase 0, forståelsesspørgsmål 3](../faser/fase-0.md#forståelsesspørgsmål)
+- [Fase 0, forståelsesspørgsmål 3](../laerebog/fase-0/06-forstaaelse-og-luk-fasen.md)
 - [Node- og runtimebevis](../bevis/fase-0/nodes.txt)
 - [Maskinforudsætninger i README](../../README.md#forudsætninger-og-ny-maskine)
 - [Arkitektur og komponentplacering](../arkitektur.md)
