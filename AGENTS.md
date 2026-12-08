@@ -172,7 +172,9 @@ and verified.
 - Lint what can be linted before declaring work done:
   `yamllint jenkins/`, `shellcheck -x lab/**/*.sh` (`-x` is required so
   shellcheck follows the sourced `lab/lib/common.sh`), and
-  `mvn -f tests/pom.xml test` (JenkinsPipelineUnit) once those exist.
+  `mvn -f tests/pom.xml test` (JenkinsPipelineUnit) once those exist. Build the
+  documentation with `mdbook build` when changing files listed in
+  `docs/SUMMARY.md`.
 
 ## Testing expectations
 

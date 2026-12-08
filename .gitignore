@@ -11,6 +11,7 @@ kubeconfig
 target/
 build/
 dist/
+book/
 .venv/
 __pycache__/
 *.class

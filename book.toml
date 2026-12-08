@@ -1,0 +1,16 @@
+[book]
+title = "Jenkins & Kubernetes-laboratoriet"
+authors = ["Kristian Nygaard Jensen"]
+description = "En aktiv lærebog og driftshåndbog for Jenkins på k3s."
+src = "docs"
+language = "da"
+
+[build]
+create-missing = false
+build-dir = "book"
+
+[output.html]
+git-repository-url = "https://github.com/gihc-org/jenkins"
+edit-url-template = "https://github.com/gihc-org/jenkins/edit/trunk/docs/{path}"
+default-theme = "light"
+preferred-dark-theme = "navy"

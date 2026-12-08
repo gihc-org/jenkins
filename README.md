@@ -15,6 +15,7 @@ Jobopslaget er den faglige kravbaseline, og CV'et viser udgangspunktet.
 | --- | --- |
 | [`TODO.md`](TODO.md) | Indgang for en ny session: næste skridt, fælder og en start-prompt. **Start her.** |
 | [`PLAN.md`](PLAN.md) | Overblik: mål, status, fase-tabel og kravmapping fra opslaget. |
+| [`book.toml`](book.toml) | mdBook-konfiguration og indgang til dokumentationsbogen. |
 | [`docs/faser/`](docs/faser) | Arbejdsarkene, ét pr. fase: først teori om komponenterne, derefter de præcise skridt. |
 | [`docs/referencer/`](docs/referencer) | Emneopdelt opslagsværk med årsager, fælder, kommandoer og kilder. |
 | [`docs/beslutninger/`](docs/beslutninger) | Arkitekturbeslutninger og begrundelser, inklusive målet for mdBook-omstruktureringen. |
@@ -25,6 +26,20 @@ Jobopslaget er den faglige kravbaseline, og CV'et viser udgangspunktet.
 De to kildefiler er offentligt tilgængelige og versioneres derfor sammen med
 repoet. Det gør kravmappingen og erfaringsgrundlaget efterprøveligt og gør det
 muligt at genskabe projektets udgangspunkt fra git.
+
+## Dokumentationsbogen
+
+Dokumentationen bygges med mdBook fra [`docs/`](docs), og navigationen styres af
+[`docs/SUMMARY.md`](docs/SUMMARY.md). Bogen er under omstrukturering; den
+nuværende model og migreringsplanen står i
+[ADR 0001](docs/beslutninger/0001-mdbook-dokumentationsmodel.md).
+
+```bash
+mdbook build
+mdbook serve --open
+```
+
+Genereret output ligger i `book/` og versioneres ikke.
 
 ## Kerneidé
 
@@ -54,6 +69,7 @@ Følgende skal være på plads før Fase 0:
 | `kubectl` | Verificerer noden og opretter namespaces | **Nej** |
 | `openssl` | Genererer throwaway-password i Fase 1 | Nej |
 | `git` og eventuelt GPG | Klone, commits og signerede commits | Nej |
+| `mdbook` `v0.5.4` | Bygger lærings- og referencebogen | Nej |
 | `k3s` | Enkelt-node Kubernetes | Ja, hvis den mangler |
 | `helm` | Installerer Jenkins-chartet | Ja, i `~/.local/bin` |
 | CPU, RAM og disk | Jenkins kræver plads til controller, PVC og systempods | Nej |

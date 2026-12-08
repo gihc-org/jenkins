@@ -276,3 +276,15 @@ forløbet og bruge det til samtaler.
 - Bevis: `docs/beslutninger/0001-mdbook-dokumentationsmodel.md` og
   `git diff`.
 - Næste: opret `book.toml`, `docs/SUMMARY.md` og bogens forside.
+
+### 2026-12-08 – Fase 0: mdBook-skelet oprettet
+- Byggede: `book.toml`, `docs/SUMMARY.md`, bogens forside og et ignoreret
+  `book/`-output. Den første navigation bruger de eksisterende fase- og
+  referencedokumenter uden at flytte indhold.
+- Drillede: `mdbook` var ikke installeret. Efter installation af `v0.5.4` via
+  Cargo skulle `build-dir` flyttes fra `[book]` til `[build]` i forhold til
+  ældre konfigurationseksempler.
+- Bevis: `book.toml`, `docs/SUMMARY.md`, `docs/index.md` og en vellykket
+  `mdbook build` med versionsoutput gemt i
+  `docs/bevis/fase-0/mdbook-build.txt`.
+- Næste: opret lærebogens faseindgange uden at omskrive fagligt indhold.

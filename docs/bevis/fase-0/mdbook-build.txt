@@ -1,0 +1,31 @@
+# Captured 2026-12-08 on the replacement host during the mdBook migration.
+
+# mdbook --version
+mdbook v0.5.4
+
+# mdbook build
+ INFO Book building has started
+ INFO Running the html backend
+ INFO HTML book written to `/home/kristiannj/projects/jenkins/book`
+
+# rg --files book | wc -l
+56
+
+# Generated chapters checked
+book/index.html
+book/faser/fase-0.html
+book/faser/fase-1.html
+book/referencer/containerd-og-docker.html
+book/referencer/k3s-og-k3d.html
+book/referencer/kubeconfig.html
+book/arkitektur.html
+book/beslutninger/0001-mdbook-dokumentationsmodel.html
+book/logbog.html
+
+# rg -n '<title>|<h1' book/index.html
+<title>Introduktion - Jenkins &amp; Kubernetes-laboratoriet</title>
+<h1 class="menu-title">Jenkins &amp; Kubernetes-laboratoriet</h1>
+<h1 id="jenkins--kubernetes-laboratoriet">Jenkins &amp; Kubernetes-laboratoriet</h1>
+
+# git check-ignore -v book
+.gitignore:14:book/	book
