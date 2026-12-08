@@ -59,6 +59,6 @@ De rå kørsler ligger i [`docs/bevis/fase-0/`](../../bevis/fase-0/). Noden er
 
 ## Relateret
 
-- [Containerd og Docker](../../referencer/containerd-og-docker.md)
-- [Kubeconfig](../../referencer/kubeconfig.md)
-- [k3s og k3d](../../referencer/k3s-og-k3d.md)
+- [Containerd og Docker](../../teori/containerd-og-docker.md)
+- [Kubeconfig](../../teori/kubeconfig.md)
+- [k3s og k3d](../../teori/k3s-og-k3d.md)

@@ -22,20 +22,19 @@ Faserne bevarer arbejdsformen **Gør / Forventet / Hvorfor / Skriv**.
 
 ### Jeg skal udføre en opgave
 
-Brug det aktuelle trin i lærebogen som procedure. Efterhånden udtrækkes de
-genbrugelige opgaver til `howto/`, så de kan bruges uden at læse hele
-faseforløbet.
+Brug [how-to-oversigten](howto/index.md) til planlagte og genbrugelige opgaver.
+Det aktuelle trin i lærebogen kan stadig bruges som en del af læringsforløbet.
 
 ### Jeg fejlfinder
 
-Brug foreløbig afsnittene om symptomer og fælder i
-[referenceoversigten](referencer/README.md). De udvides senere til
-symptomdrevne runbooks.
+Begynd i [runbookoversigten](runbooks/index.md), som tager udgangspunkt i
+symptomer og alarmer.
 
 ### Jeg slår op eller vil forstå
 
 - [Arkitektur](arkitektur.md) forklarer, hvordan k3s-laboratoriet hænger sammen.
-- [Referencerne](referencer/README.md) går i dybden med enkelte emner.
+- [Teorien](teori/index.md) forklarer begreber, samspil og tradeoffs.
+- [Reference](reference/index.md) samler præcise versioner, navne og endpoints.
 - [Beslutninger](beslutninger/0001-mdbook-dokumentationsmodel.md) dokumenterer
   varige valg og deres begrundelser.
 - [Logbogen](logbog.md) viser, hvad der blev gjort, og hvorfor.

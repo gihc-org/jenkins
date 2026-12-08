@@ -10,11 +10,14 @@ konkret symptom.
 ## Emner
 
 - [Kubernetes, k3s og runtime](kubernetes-k3s-og-runtime.md)
+- [Containerd og Docker](containerd-og-docker.md)
+- [Kubeconfig](kubeconfig.md)
+- [k3s og k3d](k3s-og-k3d.md)
 - [Jenkins-arkitektur og inputfiler](jenkins-arkitektur-og-inputfiler.md)
 - [Helm-chart og release](helm-chart-og-release.md)
 - [JCasC, credentials og sikkerhedsrealm](jcasc-credentials-og-sikkerhed.md)
 - [StatefulSet, PVC og ingress](statefulset-pvc-og-ingress.md)
 - [Bevis og genopbygning fra git](bevis-og-genopbygning.md)
 
-De eksisterende emneartikler i `docs/referencer/` bliver opdelt i teori,
-how-to og runbooks i næste migreringstrin.
+Konkrete opgaver findes under `docs/howto/`, og symptomdrevne procedurer findes
+under `docs/runbooks/`.

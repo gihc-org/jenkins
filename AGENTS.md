@@ -115,9 +115,8 @@ Put new work in the directory that matches its kind, following the tree in
 - `shared-library/` – Groovy shared library (`vars/` and `src/`).
 - `apps/` – small sample applications used as build targets.
 - `tests/` – JenkinsPipelineUnit tests for the shared library.
-- `docs/referencer/` – durable, topic-based references for daily lookup. Each
-  document explains how a component works, how it is used in this lab, which
-  failure modes matter and which evidence supports it.
+- `docs/referencer/` – compatibility redirects for the former mixed reference
+  articles. New content must be placed in theory, how-to, runbooks or reference.
 - `docs/beslutninger/` – Architecture Decision Records (ADRs) for durable
   choices, alternatives and consequences. ADR prose follows the documentation
   language, while filenames and identifiers remain stable.
@@ -125,6 +124,10 @@ Put new work in the directory that matches its kind, following the tree in
   and prerequisites and links to dedicated pages for each step.
 - `docs/teori/` – durable explanation chapters. They describe how components
   work and why the lab uses them, independently of the phase sequence.
+- `docs/howto/` – goal-oriented, reusable procedures with prerequisites,
+  verification and rollback.
+- `docs/reference/` – terse lookup material such as versions, names, paths,
+  namespaces and endpoints.
 - `docs/faser/fase-N.md` – compatibility redirects for phase worksheets that
   have moved. Fase 0 and 1 now live under `docs/laerebog/fase-N/`.
   Legacy sheets can still be built to PDF for reading away from the machine
@@ -137,8 +140,8 @@ Put new work in the directory that matches its kind, following the tree in
 - `docs/bevis/fase-N/` – captured evidence (logs, rendered manifests,
   screenshots). Plain output; safe to commit, see `.gitignore`.
 - `docs/runbooks/` – diagnosis and recovery procedures for concrete operational
-  symptoms. Runbooks answer "what do I do now?", while references answer "how
-  does this work and why?".
+  symptoms. Runbooks answer "what do I do now?", theory answers "how does this
+  work and why?", and reference contains exact facts.
 - `TODO.md` – the entry point for a new session: next step, known traps and a
   ready-to-paste start prompt. It deliberately does **not** repeat status; that
   lives in `PLAN.md`.
@@ -147,17 +150,17 @@ The target documentation model is defined in
 [ADR 0001](docs/beslutninger/0001-mdbook-dokumentationsmodel.md). It separates
 the active learning book, theory, how-to guides, runbooks and reference into
 one mdBook. During migration, the existing `docs/faser/` and
-`docs/referencer/` paths remain canonical until their content has been moved
-and verified.
+`docs/referencer/` paths are compatibility redirects; the new directories are
+canonical.
 
 ## Conventions
 
 - Docs and commit-message prose: **Danish** (the owner's working language).
 - Code, identifiers and code comments: **English**.
 - Documentation filenames follow the existing Danish documentation structure
-  (`docs/faser`, `docs/referencer`, `docs/bevis`, `docs/beslutninger` and the
-  target directories in ADR 0001); code and configuration filenames remain
-  English.
+  (`docs/laerebog`, `docs/teori`, `docs/howto`, `docs/runbooks`,
+  `docs/reference`, `docs/bevis` and `docs/beslutninger`); code and
+  configuration filenames remain English.
 - Markdown is the canonical documentation format. AsciiDoc drafts may be kept
   as source material, but canonical content must not be duplicated in two
   formats.

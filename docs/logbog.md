@@ -337,3 +337,13 @@ forløbet og bruge det til samtaler.
 - Bevis: `docs/teori/` og
   `docs/bevis/fase-0/mdbook-build-trin-5.txt`.
 - Næste: opdel de nuværende referenceartikler i teori, how-to og runbooks.
+
+### 2026-12-08 – Fase 0: referencer opdelt efter dokumentformål
+- Byggede: De tre blandede referenceartikler blev opdelt i teori, fire
+  how-to-kapitler, seks runbooks og et referencekapitel med versioner,
+  namespaces og endepunkter.
+- Drillede: Gamle links bevares som kompatibilitetsstier, mens nyt indhold nu
+  skal placeres efter ét kanonisk formål.
+- Bevis: `docs/howto/`, `docs/runbooks/`, `docs/reference/` og
+  `docs/bevis/fase-0/mdbook-build-trin-6.txt`.
+- Næste: gennemgå dækningen og udbyg de manglende how-to- og runbookgange.

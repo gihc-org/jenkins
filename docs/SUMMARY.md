@@ -26,18 +26,38 @@
 
 - [Teorioversigt](teori/index.md)
 - [Kubernetes, k3s og runtime](teori/kubernetes-k3s-og-runtime.md)
+- [Containerd og Docker](teori/containerd-og-docker.md)
+- [Kubeconfig](teori/kubeconfig.md)
+- [k3s og k3d](teori/k3s-og-k3d.md)
 - [Jenkins-arkitektur og inputfiler](teori/jenkins-arkitektur-og-inputfiler.md)
 - [Helm-chart og release](teori/helm-chart-og-release.md)
 - [JCasC, credentials og sikkerhedsrealm](teori/jcasc-credentials-og-sikkerhed.md)
 - [StatefulSet, PVC og ingress](teori/statefulset-pvc-og-ingress.md)
 - [Bevis og genopbygning fra git](teori/bevis-og-genopbygning.md)
 
-# Referencer
+# How-to
 
-- [Referanseoversigt](referencer/README.md)
-- [Containerd og Docker](referencer/containerd-og-docker.md)
-- [Kubeconfig](referencer/kubeconfig.md)
-- [k3s og k3d](referencer/k3s-og-k3d.md)
+- [How-to-oversigt](howto/index.md)
+- [Inspicér container-runtime](howto/inspicer-container-runtime.md)
+- [Håndter flere kubeconfigs](howto/haandter-flere-kubeconfigs.md)
+- [Opret en lokal k3d-testklynge](howto/opret-lokal-k3d-testklynge.md)
+- [Inspicér k3s på hosten](howto/inspicer-k3s-paa-hosten.md)
+
+# Runbooks
+
+- [Runbookoversigt](runbooks/index.md)
+- [ImagePullBackOff](runbooks/imagepullbackoff.md)
+- [docker ps viser ikke klyngens containere](runbooks/docker-ps-virker-ikke-paa-k3s.md)
+- [Kubeconfig overskriver eller giver uventet adgang](runbooks/kubeconfig-overskriver-eller-giver-uventet-adgang.md)
+- [k3d kan ikke starte](runbooks/k3d-kan-ikke-starte.md)
+- [k3d-data forsvinder efter sletning](runbooks/k3d-data-forsvinder-efter-sletning.md)
+- [Port 80 eller 443 er optaget](runbooks/port-80-eller-443-optaget.md)
+
+# Reference
+
+- [Referenceoversigt](reference/index.md)
+- [Versioner og images](reference/versioner-og-images.md)
+- [Namespaces og endepunkter](reference/namespaces-og-endepunkter.md)
 
 # Projekt
 

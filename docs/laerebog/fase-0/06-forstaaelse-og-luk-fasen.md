@@ -18,7 +18,7 @@ fejlfindingen ligger i de emneopdelte referencer.
 bruger runtime-delen gennem CRI, og k3s har containerd indbygget. En separat
 Docker-daemon ville derfor være et ekstra lag uden værdi for kubelet.
 
-**Uddybning:** [Containerd og Docker](../../referencer/containerd-og-docker.md)
+**Uddybning:** [Containerd og Docker](../../teori/containerd-og-docker.md)
 
 ### 2. Hvad er `kubeconfig` for noget, og hvad peger `~/.kube/config` på efter bootstrap?
 
@@ -26,7 +26,7 @@ Docker-daemon ville derfor være et ekstra lag uden værdi for kubelet.
 users og contexts. Bootstrap kopierer k3s' admin-kubeconfig til
 `~/.kube/config`, og den peger på `https://127.0.0.1:6443`.
 
-**Uddybning:** [Kubeconfig](../../referencer/kubeconfig.md)
+**Uddybning:** [Kubeconfig](../../teori/kubeconfig.md)
 
 ### 3. Hvorfor er k3s et bedre valg end k3d på netop denne maskine?
 
@@ -34,7 +34,7 @@ users og contexts. Bootstrap kopierer k3s' admin-kubeconfig til
 k3s på hosten bruger mindre RAM, bevarer PVC-data på hostens disk og giver en
 fejlsøgning, der ligner en rigtig Kubernetes-node.
 
-**Uddybning:** [k3s og k3d](../../referencer/k3s-og-k3d.md)
+**Uddybning:** [k3s og k3d](../../teori/k3s-og-k3d.md)
 
 ## Skriv
 

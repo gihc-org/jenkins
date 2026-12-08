@@ -2,8 +2,10 @@
 
 Kort notatbog om, hvordan laboratoriets k3s-klynge hænger sammen. Dokumentet
 beskriver den aktuelle arkitektur og de komponenter, som senere faser bygger
-oven på. Uddybende emneforklaringer og fejlfinding ligger i
-[`docs/referencer/`](referencer/README.md).
+oven på. Uddybende forklaringer ligger i [`docs/teori/`](teori/index.md),
+konkrete opgaver i [`docs/howto/`](howto/index.md), fejlfinding i
+[`docs/runbooks/`](runbooks/index.md), og præcise fakta i
+[`docs/reference/`](reference/index.md).
 
 ## Målarkitektur
 
@@ -39,8 +41,11 @@ senere faser; se fase-tabellen i `PLAN.md`.
 │   ├── logbog.md         # hvad blev gjort, og hvorfor
 │   ├── laerebog/         # aktiv læringssti med faseoversigter og trinsider
 │   ├── teori/            # emneopdelt forklaring og arkitektur
+│   ├── howto/            # målrettede og genbrugelige opgaveinstruktioner
+│   ├── runbooks/         # symptomdrevne diagnose- og recoveryprocedurer
+│   ├── reference/        # versioner, navne, stier og endepunkter
 │   ├── faser/            # kompatibilitetsstier for flyttede faseark
-│   ├── referencer/       # emneopdelt opslagsværk og fejlfinding
+│   ├── referencer/       # kompatibilitetsstier for flyttede artikler
 │   ├── bevis/            # fase-N/ med logs, renderede manifester, skærmbilleder
 │   └── runbooks/         # fejlfindingstrin pr. game day (Fase 7)
 ├── lab/

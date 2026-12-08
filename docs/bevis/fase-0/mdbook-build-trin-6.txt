@@ -1,0 +1,40 @@
+# Captured 2026-12-08 on the replacement host during mdBook migration step 6.
+# Branch: docs/mdbook-omstrukturering
+
+# mdbook --version
+mdbook v0.5.4
+
+# mdbook build
+ INFO Book building has started
+ INFO Running the html backend
+ INFO HTML book written to `/home/kristiannj/projects/jenkins/book`
+
+# Generated chapters
+book/teori/containerd-og-docker.html
+book/teori/kubeconfig.html
+book/teori/k3s-og-k3d.html
+book/howto/index.html
+book/howto/inspicer-container-runtime.html
+book/howto/haandter-flere-kubeconfigs.html
+book/howto/opret-lokal-k3d-testklynge.html
+book/howto/inspicer-k3s-paa-hosten.html
+book/runbooks/index.html
+book/runbooks/imagepullbackoff.html
+book/runbooks/docker-ps-virker-ikke-paa-k3s.html
+book/runbooks/kubeconfig-overskriver-eller-giver-uventet-adgang.html
+book/runbooks/k3d-kan-ikke-starte.html
+book/runbooks/k3d-data-forsvinder-efter-sletning.html
+book/runbooks/port-80-eller-443-optaget.html
+book/reference/index.html
+book/reference/versioner-og-images.html
+book/reference/namespaces-og-endepunkter.html
+
+# Local Markdown link checks
+Canonical theory, how-to, runbook, reference and learning paths:
+No missing local link targets.
+
+Compatibility redirects under docs/referencer:
+No missing local link targets.
+
+# Generated file count
+97

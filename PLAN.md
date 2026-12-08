@@ -30,24 +30,29 @@ Der er tre begreber, der går igen:
 
 - **Forståelsesspørgsmål** er spørgsmål i fase-arket, som du besvarer kort med
   egne ord til sidst i fasen. De bevarer den personlige genkaldelse og linker
-  til den uddybende reference.
+  til den uddybende teori.
 
-- **Reference** er en varig, emneopdelt forklaring, som kan slås op uafhængigt
-  af fasen. Den beskriver samspil, beslutninger, fælder og kommandoer.
+- **Teori** forklarer hvordan og hvorfor.
+- **How-to** beskriver en konkret, genbrugelig opgave.
+- **Runbook** beskriver diagnose og recovery ved et symptom.
+- **Reference** samler præcise versioner, navne, stier og endepunkter.
 
 Du behøver ikke læse hele planen. Du bruger kun:
 
 1. **Denne fil** til overblikket og til at se, hvor du er.
-2. **Ét fase-ark** i `docs/faser/` ad gangen — der står teori og skridt.
-3. **Én reference** i `docs/referencer/`, når et begreb skal forstås dybere
-   eller bruges under fejlfinding.
+2. **Ét fasespor** i `docs/laerebog/` ad gangen.
+3. **Teori, how-to eller runbook** afhængigt af, om du vil forstå, udføre eller
+   fejlfinde.
+4. **Reference** når du skal slå en præcis værdi op.
 
 Og vi dokumenterer løbende fire steder:
 
 | Hvor | Hvad |
 | --- | --- |
-| `docs/faser/fase-N.md` | Skridtene: afkrydsning, bevis og korte svar i egne ord. |
-| `docs/referencer/` | Varig viden om emner, beslutninger, fælder og fejlfinding. |
+| `docs/laerebog/` | Faser, trin, bevis og korte svar i egne ord. |
+| `docs/teori/` | Varig viden om komponenter, samspil og tradeoffs. |
+| `docs/howto/` og `docs/runbooks/` | Opgavegange og symptomdrevne procedurer. |
+| `docs/reference/` | Præcise versioner, navne, stier og endepunkter. |
 | `docs/bevis/fase-N/` | Det rå output, der beviser at skridtet virkede. |
 | `docs/logbog.md` | Korte, daterede noter om *hvad* vi gjorde og *hvorfor*. |
 
@@ -57,7 +62,7 @@ Og vi dokumenterer løbende fire steder:
 | --- | --- |
 | **Fase** | Fase 1 er sat på pause; Fase 0-opfølgning for dokumentation er aktiv |
 | **Arbejdsark** | [ADR 0001](docs/beslutninger/0001-mdbook-dokumentationsmodel.md) |
-| **Næste skridt** | Migrering 6: opdel de nuværende referencer i teori, how-to og runbooks |
+| **Næste skridt** | Migrering 7: udbyg how-to- og runbookdækningen |
 | **Derefter** | Genoptag Fase 1, trin 2: opret Jenkins' admin-secret |
 | **Færdig når** | Dokumentationen kan bygges som mdBook, og Fase 1 kan fortsætte uden den blandede struktur |
 
