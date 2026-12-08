@@ -288,3 +288,13 @@ forløbet og bruge det til samtaler.
   `mdbook build` med versionsoutput gemt i
   `docs/bevis/fase-0/mdbook-build.txt`.
 - Næste: opret lærebogens faseindgange uden at omskrive fagligt indhold.
+
+### 2026-12-08 – Fase 0: læringssti og faseindgange oprettet
+- Byggede: `docs/laerebog/` med en læringsstiforside og tynde indgange til
+  Fase 0 og 1. Indgangene beskriver læringsmål og forløb og linker til de
+  eksisterende, kanoniske faseark.
+- Drillede: indholdet er bevidst ikke flyttet endnu. Det holder de nuværende
+  links og beviser stabile, mens mdBook-navigationen kommer på plads.
+- Bevis: `docs/laerebog/` og
+  `docs/bevis/fase-0/mdbook-build-trin-2.txt`.
+- Næste: split `docs/faser/fase-1.md` i faseoversigt og små trinsider.

@@ -4,8 +4,11 @@
 
 # Lærebog
 
-- [Fase 0 – Miljø, git og grundlag](faser/fase-0.md)
-- [Fase 1 – Jenkins på k3s med JCasC](faser/fase-1.md)
+- [Læringssti](laerebog/index.md)
+  - [Fase 0 – Miljø, git og grundlag](laerebog/fase-0/index.md)
+    - [Fuldt faseark](faser/fase-0.md)
+  - [Fase 1 – Jenkins på k3s med JCasC](laerebog/fase-1/index.md)
+    - [Fuldt faseark](faser/fase-1.md)
 
 # Referencer
 

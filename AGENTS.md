@@ -121,6 +121,9 @@ Put new work in the directory that matches its kind, following the tree in
 - `docs/beslutninger/` – Architecture Decision Records (ADRs) for durable
   choices, alternatives and consequences. ADR prose follows the documentation
   language, while filenames and identifiers remain stable.
+- `docs/laerebog/` – the mdBook learning path. Each phase entry explains goals
+  and prerequisites and links to the canonical phase worksheet during the
+  migration.
 - `docs/faser/fase-N.md` – the current per-phase worksheet format: task
   checklist, evidence pointers and short answers in the owner's own words,
   linked to the deeper topic references. During the mdBook migration this

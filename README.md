@@ -16,6 +16,7 @@ Jobopslaget er den faglige kravbaseline, og CV'et viser udgangspunktet.
 | [`TODO.md`](TODO.md) | Indgang for en ny session: næste skridt, fælder og en start-prompt. **Start her.** |
 | [`PLAN.md`](PLAN.md) | Overblik: mål, status, fase-tabel og kravmapping fra opslaget. |
 | [`book.toml`](book.toml) | mdBook-konfiguration og indgang til dokumentationsbogen. |
+| [`docs/laerebog/`](docs/laerebog) | Læringsstien med faseindgange og links til de fulde faseark. |
 | [`docs/faser/`](docs/faser) | Arbejdsarkene, ét pr. fase: først teori om komponenterne, derefter de præcise skridt. |
 | [`docs/referencer/`](docs/referencer) | Emneopdelt opslagsværk med årsager, fælder, kommandoer og kilder. |
 | [`docs/beslutninger/`](docs/beslutninger) | Arkitekturbeslutninger og begrundelser, inklusive målet for mdBook-omstruktureringen. |

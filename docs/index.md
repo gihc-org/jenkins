@@ -14,8 +14,9 @@ reference senere bliver selvstændige dele med hvert sit ansvar.
 
 Følg laboratoriet i den rækkefølge, kompetencerne bygges op:
 
-1. [Fase 0 – Miljø, git og grundlag](faser/fase-0.md)
-2. [Fase 1 – Jenkins på k3s med JCasC](faser/fase-1.md)
+1. [Læringsstien](laerebog/index.md)
+2. [Fase 0 – Miljø, git og grundlag](laerebog/fase-0/index.md)
+3. [Fase 1 – Jenkins på k3s med JCasC](laerebog/fase-1/index.md)
 
 Faserne bevarer arbejdsformen **Gør / Forventet / Hvorfor / Skriv**.
 
